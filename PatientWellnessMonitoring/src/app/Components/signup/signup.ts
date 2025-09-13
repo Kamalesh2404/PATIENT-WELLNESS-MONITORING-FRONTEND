@@ -5,6 +5,8 @@ import {
   FormControl,
   Validators,
   ReactiveFormsModule,
+  ValidationErrors,
+  AbstractControl,
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Authentication } from '../../Services/authentication';
@@ -27,23 +29,36 @@ export class Signup {
   doctorSignUpForm = new FormGroup({
     fname: new FormControl('', [Validators.required, Validators.pattern(/^[A-Za-z]+$/)]),
     lname: new FormControl('', [Validators.pattern(/^[A-Za-z]+$/)]),
-    phone: new FormControl('', [Validators.required, Validators.pattern(/^\d{10}$/)]),
+    totalExperience: new FormControl('', [Validators.required, Validators.min(0)]),
+    mobile: new FormControl('', [Validators.required, Validators.pattern(/^\d{10}$/)]),
     password: new FormControl('', [Validators.required, Validators.minLength(6)]),
-  });
+    cpassword: new FormControl('', [Validators.required]),
+  }, {validators: this.matchPasswords});
 
   patientSignUpForm = new FormGroup({
     fname: new FormControl('', [Validators.required, Validators.pattern(/^[A-Za-z]+$/)]),
     lname: new FormControl('', [Validators.pattern(/^[A-Za-z]+$/)]),
-    phone: new FormControl('', [Validators.required, Validators.pattern(/^\d{10}$/)]),
+    age: new FormControl('', [Validators.required, Validators.min(0)]),
+    mobile: new FormControl('', [Validators.required, Validators.pattern(/^\d{10}$/)]),
     password: new FormControl('', [Validators.required, Validators.minLength(6)]),
-  });
+    cpassword: new FormControl('', [Validators.required]),
+    medicalHistory: new FormControl(''),
+  }, {validators: this.matchPasswords});
+
+  matchPasswords(form: AbstractControl): ValidationErrors | null{
+    const password = form.get('password')?.value;
+    const cpassword = form.get('cpassword')?.value;
+    if(password && cpassword && password!==cpassword)
+      return {passwordsMismatch: true};
+    return null; 
+  }
 
   msg = '';
 
   onDoctorSubmit() {
     const newDoctor = this.doctorSignUpForm.value;
     this.userService.getDoctors().subscribe((users) => {
-      const msg = users.some((user: any) => user.phone === newDoctor.phone);
+      const msg = users.some((user: any) => user.mobile === newDoctor.mobile);
 
       if (msg) {
         this.msg = 'Doctor already exists!';
@@ -59,7 +74,7 @@ export class Signup {
   onPatientSubmit() {
     const newPatient = this.patientSignUpForm.value;
     this.userService.getPatients().subscribe((users) => {
-      const msg = users.some((user: any) => user.phone === newPatient.phone);
+      const msg = users.some((user: any) => user.mobile === newPatient.mobile);
 
       if (msg) {
         this.msg = 'Patient already exists!';
