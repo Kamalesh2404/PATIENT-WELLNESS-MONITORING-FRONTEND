@@ -1,1 +1,50 @@
-<p>patient-profile-edit works!</p>
+<div class="container p-6 flex flex-col align-top h-auto w-[60vw] my-10 mx-auto bg-[#ebe6d5] rounded-lg shadow-md">
+  <form [formGroup]="profileForm" class="flex flex-col gap-4" (ngSubmit)="onSubmit()">
+    <p style="text-align: center;"><strong>Patient Profile Edit</strong></p>
+    <div class="flex flex-row gap-4">
+      <div class="flex flex-col w-1/2">
+        <label>First Name</label>
+        <input formControlName="fname" class="p-2 border rounded"  value="Aryan"/>
+        
+      </div>
+      <div class="flex flex-col w-1/2">
+        <label>Last Name</label>
+        <input formControlName="lname" class="p-2 border rounded" value="Goel" />
+      </div> 
+    </div>
+
+    <div class="flex flex-row gap-4">
+      <div class="flex flex-col w-1/2">
+        <label>AGE</label>
+        <input formControlName ="age" class="p-2 border rounded" value="21"/>
+      </div>
+      <div class="flex flex-col w-1/2">
+        <label>Mobile Number</label>
+        <input formControlName="mobile" class="p-2 border rounded" value="7428846274"/>
+      </div>
+    </div>
+
+    <div class="flex flex-row gap-4">
+      <div class="flex flex-col w-1/2">
+        <label>Email</label>
+        <input formControlName="email" type="email" class="p-2 border rounded" value="aryan@gmail.com" />
+      </div>
+       <div class="flex flex-col w-1/2">
+        <label for="medicalHistory">Medical History</label>
+        <textarea formControlName="medicalHistory" rows="1" class="p-2 border rounded resize-none" 
+        value="xyz,abc"></textarea>
+      </div>
+      
+    </div>
+
+    
+    <div class="mt-4 flex gap-4">
+      <button type="button" (click)="onEdit()" class="bg-green-500 text-white px-6 py-3 text-lg rounded-md">Edit</button>
+      
+       <button type="submit" class="bg-blue-500 text-white px-6 py-3 text-lg rounded-md">Done</button>
+
+    </div>
+  </form>
+</div>
+
+

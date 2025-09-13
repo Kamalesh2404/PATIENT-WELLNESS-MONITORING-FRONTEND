@@ -1,11 +1,101 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
+import { CommonModule } from '@angular/common';
+import { Patient, Patientservices } from '../services/patientservices';
+
 
 @Component({
   selector: 'app-patient-profile-edit',
-  imports: [],
+  standalone:true,
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './patient-profile-edit.html',
-  styleUrl: './patient-profile-edit.css'
+  styleUrls: ['./patient-profile-edit.css']
 })
-export class PatientProfileEdit {
+export class PatientProfileEditComponent implements OnInit{
 
-}
+  profileForm!: FormGroup;
+  isEditMode = false;
+  patientId :string="8649" ;
+
+  constructor(private fb: FormBuilder, private http: HttpClient,private Patientservice: Patientservices) {
+    this.profileForm=this.fb.group({
+      fname:['',Validators.required],
+      lname:['',Validators.required],
+      age:['',Validators.required],
+      mobile:['',[Validators.required,Validators.maxLength(10)]],
+      email:['',[Validators.required,Validators.email]],
+    
+      medicalHistory:['',Validators.required]
+
+    });
+  
+   
+  }
+  ngOnInit(): void {
+    this.loadPatient();
+  }
+  
+  loadPatient(){
+    this.Patientservice.getPatient(this.patientId).subscribe(data=>{
+      console.log(data);
+      this.profileForm.patchValue(data);
+      this.profileForm.disable();
+
+    });
+   
+  }
+  
+  onEdit()
+  {
+    // this.profileForm.enable();
+    this.isEditMode=true;
+    this.profileForm.get('mobile')?.enable();
+    this.profileForm.get('email')?.enable();
+    this.profileForm.get('medicalHistory')?.enable();
+
+
+  }
+  onSubmit(){
+    if (this.profileForm.valid) {
+          const updatedPatient: Patient = {
+            id: this.patientId,
+            ...this.profileForm.getRawValue()
+          };
+    
+          this.Patientservice.updatePatient(this.patientId, updatedPatient).subscribe(() => {
+            console.log('Patient profile updated successfully');
+            this.loadPatient();
+            console.log(this.profileForm.value);
+            this.profileForm.disable();
+            this.isEditMode=true;
+            
+          });
+        } else {
+          console.log('Form is Invalid');
+        }
+       
+      }
+    }
+  
+
+
+
+
+
+  
+ 
+
+  
+
+ 
+  
+
+
+  
+
+
+
+
+
+
