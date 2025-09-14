@@ -5,6 +5,6 @@ export interface SignUpPatientModel{
   age:number;
   mobile:string;
   password:string;
-  medicalHistory:string;
+  medicalHistory:string | null;
 //   doctor:string
 }

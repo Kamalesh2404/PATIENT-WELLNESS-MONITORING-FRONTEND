@@ -5,5 +5,6 @@ export interface SignUpDoctorModel{
   totalExperience:number;
   mobile:string;
   password:string;
+  cpassword:string;
 //   patientIds:string[];
 }

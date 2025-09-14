@@ -56,15 +56,21 @@ export class Signup {
   msg = '';
 
   onDoctorSubmit() {
+    if (!this.doctorSignUpForm.valid) return;
     const newDoctor = this.doctorSignUpForm.value;
+    delete newDoctor.password;
+    delete newDoctor.cpassword;
     this.userService.getDoctors().subscribe((users) => {
-      const msg = users.some((user: any) => user.mobile === newDoctor.mobile);
+      const exists = users.some((user: any) => user.mobile === newDoctor.mobile);
 
-      if (msg) {
+      if (exists) {
         this.msg = 'Doctor already exists!';
       } else {
-        this.userService.addDoctor(newDoctor).subscribe(() => {
+        this.userService.addDoctor(this.doctorSignUpForm.value).subscribe(() => {
           this.msg = 'Doctor registered successfully!';
+
+          localStorage.setItem('currentDoctor', JSON.stringify(newDoctor));
+
           this.doctorSignUpForm.reset();
         });
       }
@@ -72,15 +78,21 @@ export class Signup {
   }
 
   onPatientSubmit() {
+    if (!this.patientSignUpForm.valid) return;
     const newPatient = this.patientSignUpForm.value;
+    delete newPatient.password;
+    delete newPatient.cpassword;
     this.userService.getPatients().subscribe((users) => {
-      const msg = users.some((user: any) => user.mobile === newPatient.mobile);
+      const exists = users.some((user: any) => user.mobile === newPatient.mobile);
 
-      if (msg) {
+      if (exists) {
         this.msg = 'Patient already exists!';
       } else {
-        this.userService.addPatient(newPatient).subscribe(() => {
+        this.userService.addPatient(this.patientSignUpForm.value).subscribe(() => {
           this.msg = 'Patient registered successfully!';
+
+          localStorage.setItem('currentPatient', JSON.stringify(newPatient));
+
           this.patientSignUpForm.reset();
         });
       }
