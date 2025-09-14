@@ -47,7 +47,7 @@
         First Name is required
       </div>
 
-      <!-- Age + Phone -->
+      <!-- Age + Mobile -->
       <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded col-span-1">
         <legend class="text-[10px] text-[#00B050]">Age</legend>
         <input
@@ -59,7 +59,7 @@
       <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded col-span-1">
         <legend class="text-[10px] text-[#00B050]">Phone Number</legend>
         <input
-          formControlName="phone"
+          formControlName="mobile"
           type="tel"
           class="w-full p-[4px] text-sm text-black focus:outline-none"
         />
@@ -72,7 +72,7 @@
       </div>
       <div
         class="col-span-2 text-red-500 text-xs"
-        *ngIf="patientSignUpForm.get('phone')?.invalid && patientSignUpForm.get('phone')?.touched"
+        *ngIf="patientSignUpForm.get('mobile')?.invalid && patientSignUpForm.get('mobile')?.touched"
       >
         Invalid Phone Number
       </div>
@@ -90,7 +90,7 @@
         <legend class="text-[10px] text-[#00B050]">Confirm Password</legend>
         <input
           formControlName="cpassword"
-          type="password"
+          type="cpassword"
           class="w-full p-[4px] text-sm text-black focus:outline-none"
         />
       </fieldset>
@@ -109,6 +109,12 @@
         "
       >
         Confirm Password is required
+      </div>
+      
+      <div 
+        class="col-span-2 text-red-500 text-xs"
+        *ngIf="patientSignUpForm.hasError('passwordsMismatch')">
+        Passwords don't match
       </div>
 
       <!-- Medical History -->
@@ -165,7 +171,7 @@
       <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded col-span-1">
         <legend class="text-[10px] text-[#00B050]">Total Experience (Years)</legend>
         <input
-          formControlName="experience"
+          formControlName="totalExperience"
           type="number"
           class="w-full p-[4px] text-sm text-black focus:outline-none"
         />
@@ -173,7 +179,7 @@
       <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded col-span-1">
         <legend class="text-[10px] text-[#00B050]">Phone Number</legend>
         <input
-          formControlName="phone"
+          formControlName="mobile"
           type="tel"
           class="w-full p-[4px] text-sm text-black focus:outline-none"
         />
@@ -181,14 +187,14 @@
       <div
         class="col-span-2 text-red-500 text-xs"
         *ngIf="
-          doctorSignUpForm.get('experience')?.invalid && doctorSignUpForm.get('experience')?.touched
+          doctorSignUpForm.get('totalExperience')?.invalid && doctorSignUpForm.get('totalExperience')?.touched
         "
       >
         Invalid Input
       </div>
       <div
         class="col-span-2 text-red-500 text-xs"
-        *ngIf="doctorSignUpForm.get('phone')?.invalid && doctorSignUpForm.get('phone')?.touched"
+        *ngIf="doctorSignUpForm.get('mobile')?.invalid && doctorSignUpForm.get('mobile')?.touched"
       >
         Invalid Phone Number
       </div>
@@ -206,7 +212,7 @@
         <legend class="text-[10px] text-[#00B050]">Confirm Password</legend>
         <input
           formControlName="cpassword"
-          type="password"
+          type="cpassword"
           class="w-full p-[4px] text-sm text-black focus:outline-none"
         />
       </fieldset>
@@ -225,6 +231,12 @@
         "
       >
         Confirm Password is required
+      </div>
+
+      <div 
+        class="col-span-2 text-red-500 text-xs"
+        *ngIf="doctorSignUpForm.hasError('passwordsMismatch')">
+        Passwords don't match
       </div>
 
       <!-- Submit -->
