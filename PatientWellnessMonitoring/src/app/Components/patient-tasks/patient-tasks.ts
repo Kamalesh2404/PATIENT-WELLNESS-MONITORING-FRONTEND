@@ -2,6 +2,8 @@ import { Component, inject } from '@angular/core';
 import { PatientService } from '../../Services/patient-service';
 import { Patient } from '../../Models/Patient';
 import { Progres } from '../../Models/Progress';
+import { DoctorService } from '../../Services/doctor-service';
+import { GeneralService } from '../../Services/general-service';
 
 @Component({
   selector: 'app-patient-tasks',
@@ -10,8 +12,10 @@ import { Progres } from '../../Models/Progress';
   styleUrl: './patient-tasks.css',
 })
 export class PatientTasks {
-  patientService: PatientService = inject(PatientService);
   patientDetails: Patient = JSON.parse(localStorage.getItem('currentPatient')!);
+  patientService = inject(PatientService);
+  doctorService = inject(DoctorService);
+  generalService = inject(GeneralService);
   patientId: string = this.patientDetails.id;
   loading: boolean = true;
   isSubmitting: boolean = false;
