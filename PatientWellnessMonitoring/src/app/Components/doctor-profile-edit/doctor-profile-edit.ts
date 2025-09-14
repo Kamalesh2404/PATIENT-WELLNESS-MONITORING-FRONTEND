@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Component } from '@angular/core';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-
-import {DoctorSer}
+import { Doctor } from '../../Models/Doctor';
+import { DoctorService } from '../../Services/doctor-service';
 
 
 
