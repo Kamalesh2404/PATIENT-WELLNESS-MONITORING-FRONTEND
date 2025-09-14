@@ -9,6 +9,7 @@ import { Router, RouterModule } from '@angular/router';
 })
 export class Navbar {
   route = inject(Router);
+  isLogged = localStorage.getItem('currentDoctor') || localStorage.getItem('currentPatient') || '0';
   logout() {
     localStorage.removeItem('currentDoctor');
     localStorage.removeItem('currentPatient');
