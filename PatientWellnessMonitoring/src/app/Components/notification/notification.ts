@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { NotificationServices } from '../services/notification-services';
 import { CommonModule } from '@angular/common';
+import { GeneralService } from '../../Services/general-service';
 @Component({
   selector: 'app-notification',
   imports: [CommonModule],
@@ -12,14 +12,14 @@ export class Notification implements OnInit {
   notification:any[]=[];
   patientId="5";
  
-  constructor(private service:NotificationServices){}
+  constructor(private generalService:GeneralService){}
   ngOnInit(): void {
 
     this.getData();
     
   }
   getData() {
-  this.service.getnotification(this.patientId).subscribe((res: any[]) => {
+  this.generalService.getnotification(this.patientId).subscribe((res: any[]) => {
     this.notification=res;
    
     
