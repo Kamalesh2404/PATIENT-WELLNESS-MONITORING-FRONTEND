@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { Doctor } from '../Models/Doctor';
 
 @Injectable({
   providedIn: 'root'
@@ -11,8 +12,8 @@ export class DoctorService {
   private api = 'http://localhost:3000';
 
 
-  getDoctorById(id: string): Observable<any> {
-    return this.http.get<any>(`${this.api}/doctors/${id}`);
+  getDoctorById(id: string): Observable<Doctor> {
+    return this.http.get<Doctor>(`${this.api}/doctors/${id}`);
   }
   updateDoctor(id:string,doctordata:Doctor):Observable<Doctor> {
     return this.http.put<Doctor>(`${this.api}/${id}`, doctordata);

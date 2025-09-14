@@ -1,11 +1,14 @@
 import { Component, inject } from '@angular/core';
-import { patient } from '../../models/patient';
-import { Doctor } from '../../service/doctor';
-import { Patient } from '../../service/patient';
 import { CommonModule, NgFor } from '@angular/common';
 import { Observable } from 'rxjs';
-import { wellnessPlan } from '../../models/wellnessPlan';
-import { Progress } from '../../models/progress';
+import { ActivatedRoute } from '@angular/router';
+import { DoctorService } from '../../Services/doctor-service';
+import { PatientService } from '../../Services/patient-service';
+import { GeneralService } from '../../Services/general-service';
+import { Tracker } from '../../Models/Tracker';
+import { Progres } from '../../Models/Progress';
+import { WellnessPlan } from '../../Models/WellnessPlan';
+import { Patient } from '../../Models/Patient';
 
 @Component({
   selector: 'app-patient-overview',
@@ -14,129 +17,76 @@ import { Progress } from '../../models/progress';
   styleUrl: './patient-overview.css',
 })
 export class PatientOverview {
-  currentProgress: string[][] | undefined = [];
-  buttonText: string = 'Select Patient';
-  planName: string = '';
-  patientService = inject(Patient);
-  doctorService = inject(Doctor);
-  unAssigned: patient[] = [];
-  assigned: patient[] = [];
-  patients: patient[] = [];
-  data: any;
+  route: ActivatedRoute = inject(ActivatedRoute);
+  patientService = inject(PatientService);
+  doctorService = inject(DoctorService);
+  generalService = inject(GeneralService);
   selectedPatient: string = '';
-  isPatientSelected: boolean = false;
-  currentPatientProgress: number = 0;
-  progress: string = 'width:0%';
-  viewOrAssign: string = 'View Plan';
-  isSelected: boolean = true;
-  isSelectedBar: boolean = false;
-  eachDay: string[] | undefined = [];
+  wellnessPlans: WellnessPlan[] = [];
+  progressRecord: Progres = {} as Progres;
+  currentPatientWellnessPlan: WellnessPlan = {} as WellnessPlan;
+  currentPlanTracker: string[][] | undefined = [];
+  noPlanFound: boolean = false;
+  eachDayTasks: string[] | undefined = [];
+  eachDayTracker: string[] | undefined = [];
   tasks: string[][] | undefined = [];
-  tasksProgress: string[][] | undefined = [];
-  doctorId: string | null = localStorage.getItem('doctorId');
-  day: number = 0;
-  daysDone: number = 0;
-  wellnessPlans: wellnessPlan[] = [];
-  currentPatientWellnessPlans: wellnessPlan[] = [];
-  selectedPlan: string = '';
-  allProgress: Progress[] = [];
-  eachDayProgress: string[] | undefined = [];
+  progressBarWidth: string = 'width:0%';
+  dayNumber: number = 0;
 
-  setDay(eachDay: string[], i: number) {
-    this.eachDay = eachDay;
-    this.eachDayProgress = this.currentProgress![i];
-  }
   ngOnInit() {
-    this.getPatients(this.doctorId);
-    this.getWellnessPlans();
-    this.getPlanProgress();
+    this.route.queryParams.subscribe((params) => {
+      this.selectedPatient = params['patient'];
+       this.getPlanProgress(this.selectedPatient);
+    });
+
+   
   }
-  getWellnessPlans() {
-    this.doctorService.getWellnessPlans().subscribe({
-      next: (result: any) => {
-        this.wellnessPlans = result;
+
+  getPlanProgress(patientId: string) {
+    this.patientService.getProgressByPatientId(patientId).subscribe({
+      next: (result: Progres) => {
+        this.progressRecord = result;
+        if (this.getDaysDifference(this.progressRecord.endDate) > 0) {
+          this.noPlanFound = true;
+        } else {
+          this.generalService.getTracker(this.progressRecord.trackerId).subscribe({
+            next: (result: Tracker) => {
+              this.currentPlanTracker = result.track;
+            },
+          });
+          this.generalService.getWellnessPlanById(this.progressRecord.planId).subscribe({
+            next: (result: WellnessPlan) => {
+              this.currentPatientWellnessPlan = result;
+              this.tasks = this.currentPatientWellnessPlan.tasks;
+              this.dayNumber =
+                this.getDaysDifference(this.progressRecord.assignedDate) >
+                this.currentPatientWellnessPlan.days
+                  ? this.currentPatientWellnessPlan.days
+                  : this.getDaysDifference(this.progressRecord.assignedDate);
+
+              this.progressBarWidth = `width:${
+                (this.dayNumber / this.currentPatientWellnessPlan.days) * 100
+              };`;
+            },
+          });
+        }
       },
     });
   }
-  getPlanProgress() {
-    this.doctorService.getPlanProgress().subscribe({
-      next: (result: any) => {
-        this.allProgress = result;
-      },
-    });
-  }
-  getPatients(doctorId: string | null) {
-    this.doctorService.getAssignedPatients(this.doctorId).subscribe({
-      next: (result: any) => {
-        this.assigned = result;
-        this.patients.push(...this.assigned);
-      },
-    });
-  }
-  setPlan(event: Event) {
-    this.selectedPlan = (event.target as HTMLSelectElement).value;
-    if (this.selectedPlan == '') {
-      this.isPatientSelected = false;
-      this.progress = 'width:0%';
-      this.isSelected = true;
-      this.isSelectedBar = false;
-      this.tasks = [];
-      this.eachDay = [];
-      this.currentProgress = [];
-      this.eachDayProgress = [];
-      return;
+
+  getAdherencePercentage(dayNumber: number) {
+    let totalTasks = 0,
+      completedTasks = 0;
+    for (let i: number = 0; i < dayNumber; i++) {
+      totalTasks += this.currentPlanTracker![i].length - 1;
+      for (let j: number = 1; j < this.currentPlanTracker![i].length; j++) {
+        if (this.currentPlanTracker![i][j] == '1') {
+          completedTasks += 1;
+        }
+      }
     }
-
-    this.currentProgress = this.allProgress.find(
-      (progress) =>
-        progress.patientId == this.selectedPatient && progress.planId == this.selectedPlan
-    )?.tracker;
-    const assignedDate = this.allProgress.find(
-      (progress) =>
-        progress.patientId == this.selectedPatient && progress.planId == this.selectedPlan
-    )?.assignedDate;
-    this.daysDone = this.getDaysDifference(assignedDate!);
-    this.getPatientReports();
-    this.isSelectedBar = true;
-    this.isPatientSelected = true;
-    this.tasks = this.wellnessPlans.find((plan) => plan.id == this.selectedPlan)?.tasks;
-    this.progress = `width:${(this.daysDone / this.tasks!.length) * 100}%`;
+    return `${(completedTasks / totalTasks) * 100}`;
   }
-  setPatient(event: Event) {
-    this.selectedPatient = (event.target as HTMLSelectElement).value;
-    this.tasks = [];
-    this.eachDay = [];
-    this.buttonText = 'Select Patient';
-    if (this.selectedPatient == '') {
-      this.isPatientSelected = false;
-
-      this.progress = `width:${(this.daysDone / this.tasks!.length) * 100}%`;
-      this.isSelected = true;
-      this.isSelectedBar = false;
-      return;
-    }
-    this.currentPatientWellnessPlans = this.wellnessPlans.filter((plan) =>
-      plan.patientIds.includes(parseInt(this.selectedPatient))
-    );
-    if (this.currentPatientWellnessPlans.length == 0) {
-      this.buttonText = 'Track Plan';
-      this.isSelectedBar = false;
-      this.progress = 'width:0%';
-    } else {
-      this.buttonText = 'View Progress';
-    }
-
-    this.isSelected = false;
-    this.currentPatientProgress = this.patientService.getPatientPlanProgress(1);
-  }
-  getPatientReports() {
-    this.doctorService.getWellnessPlans().subscribe({
-      next: (result: any) => {
-        this.wellnessPlans = result;
-      },
-    });
-  }
-
   getDaysDifference(dateString: string): number {
     const today = new Date();
     const assignedDate = new Date(dateString);
@@ -145,5 +95,10 @@ export class PatientOverview {
     const differenceInMilliseconds = today.getTime() - assignedDate.getTime();
     const millisecondsPerDay = 1000 * 60 * 60 * 24;
     return differenceInMilliseconds / millisecondsPerDay;
+  }
+
+  setDay(eachDayTasks: string[], i: number) {
+    this.eachDayTasks = eachDayTasks;
+    this.eachDayTracker = this.currentPlanTracker![i];
   }
 }
