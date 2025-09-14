@@ -33,7 +33,10 @@ export class AssignPlan implements OnInit {
     tasks: [] as { day: number, tasks: string[] }[]
   };
 
-  clearForm() { }
+  clearForm() { 
+    this.selectedId='';
+    this.newPlan.planName='';
+  }
 
   ngOnInit(): void {
     const patientId = this.route.snapshot.paramMap.get('patientId');
