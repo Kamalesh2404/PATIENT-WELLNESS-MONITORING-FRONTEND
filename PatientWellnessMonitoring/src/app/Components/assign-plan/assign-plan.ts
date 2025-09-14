@@ -7,6 +7,7 @@ import { switchMap } from 'rxjs/operators';
 import { DoctorService } from '../../Services/doctor-service';
 import { PatientService } from '../../Services/patient-service';
 import { GeneralService } from '../../Services/general-service';
+import { WellnessPlan } from '../../models/wellnessPlan';
 
 @Component({
   selector: 'app-assign-plan',
@@ -23,7 +24,7 @@ export class AssignPlan implements OnInit {
   route = inject(ActivatedRoute);
   patientDetail: any;
   planType: "existing" | "new" = 'existing';
-  wellnessPlan: any[] = [];
+  wellnessPlan: WellnessPlan | null = null;
   doctorId: string | null = null;
 
   // Added the newPlan property here to fix the error
@@ -80,7 +81,7 @@ export class AssignPlan implements OnInit {
         return this.genApi.getWellnessPlan();
       })
     ).subscribe({
-      next: (plans: any) => {
+      next: (plans: WellnessPlan) => {
         this.wellnessPlan = plans;
         this.updatePatient();
       },
