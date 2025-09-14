@@ -6,6 +6,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { DoctorService } from '../../Services/doctor-service';
 import { PatientDetails } from '../patient-details/patient-details';
 import { PatientService } from '../../Services/patient-service';
+import { Doctor } from '../../Models/Doctor';
+import { Patient } from '../../models/patient';
 
 @Component({
   selector: 'app-dashboard-doctor',
@@ -14,9 +16,9 @@ import { PatientService } from '../../Services/patient-service';
   styleUrl: './dashboard-doctor.css'
 })
 export class DashboardDoctor implements OnInit {
-  doctorInfo: any;
-  patientDetails: any[] = [];
-  unassigned: any[] = [];
+  doctorInfo!: Doctor;
+  patientDetails!: Patient;
+  unassigned: Patient|null=null;
   http = inject(HttpClient);
   docApi = inject(DoctorService);
   patApi= inject(PatientService)
@@ -34,8 +36,8 @@ export class DashboardDoctor implements OnInit {
     });
 
     this.patApi.getPatient().subscribe(data => {
-      this.patientDetails = data.filter((p: any) => p.doctor === "3148")
-      this.unassigned = data.filter((an: any) => an.doctor === null)
+      this.patientDetails = data.filter(( p: Patient) => p.doctor === "3148")
+      this.unassigned = data.filter((an: Patient) => an.doctor === null)
       console.log(this.unassigned)
       console.log(this.patientDetails)
     })
@@ -47,6 +49,6 @@ export class DashboardDoctor implements OnInit {
 
   assignPlan(patientId:string) {
     console.log(this.docId)
-    this.route.navigate(['doctor',patientId,this.docId]) //i needed docId in assignpaln so i make this easy
+    this.route.navigate(['doctor',patientId,this.docId]) 
   }
 }

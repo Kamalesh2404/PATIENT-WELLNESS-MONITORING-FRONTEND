@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 import { Login } from './Components/login/login';
 import { Signup } from './Components/signup/signup';
+import { PatientDetails } from './Components/patient-details/patient-details';
+import { AssignPlan } from './Components/assign-plan/assign-plan';
 
 export const routes: Routes = [
     {
@@ -10,38 +12,13 @@ export const routes: Routes = [
     {
         path: 'signup',
         component: Signup,
+    },{
+        path: 'patientinfo/:id',
+        component:PatientDetails
     },
-    // {
-    //     path: 'doctor',
-    //     // canActivate: [authGuard, doctorGuard],
-    //     component: DoctorDashboard
-    // },
-    // {
-    //     path: 'doctor/assign-plans',
-    //     component: WellnessPlan
-    // },
-    // {
-    //     path: 'doctor/create-plan',
-    //     canActivate: [authGuard, doctorGuard],
-    //     component: CreatePlanPageComponent
-    // },
-    // {
-    //     path: 'doctor/patient-progress/:id',
-    //     canActivate: [authGuard, doctorGuard],
-    //     component: PatientProgressPageComponent
-    // },
-    // {
-    //     path: 'patient',
-    //     component: PatientDashboard
-    // },
-    // {
-    //     path: '',
-    //     redirectTo: 'login',
-    //     pathMatch: 'full'
-    // },
-    // {
-    //     path: '**',
-    //     redirectTo: 'login' // Redirect to login for any unknown paths
-    // }
+    {
+        path:'doctor/:patientId/:doctorId',
+        component: AssignPlan
+    },
 ];
 
