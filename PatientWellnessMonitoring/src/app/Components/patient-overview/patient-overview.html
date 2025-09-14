@@ -1,0 +1,83 @@
+<div class="container p-5 flex flex-col align-top h-[70vh] w-[60vw] my-20 mx-auto bg-[#ebe6d5]">
+  <h1 class="text-center text-4xl">Select Patient</h1>
+  <div class="flex flex-row justify-center">
+    <div>
+      <select
+        class="my-2 mx-auto text-center h-10"
+        name="patientSelect"
+        id="patientSelect"
+        (change)="setPatient($event)"
+      >
+        <option value="" class="bg-black text-amber-300">Select a patient from the list</option>
+        <option class="bg-black text-amber-300" *ngFor="let b of patients" value="{{ b.id }}">
+          {{ b.fname }} {{ b.lname }}
+        </option>
+      </select>
+    </div>
+    <div class="m-3 rounded-2xl">
+      <input
+        class="bg-amber-200 p-1.5"
+        type="submit"
+        [value]="buttonText"
+        [disabled]="isSelected"
+        (click)="getPatientReports()"
+      />
+    </div>
+  </div>
+  <div class="w-3/4 mx-auto my-4 h-[15px] flex bg-black">
+    <div class="h-[15px] bg-green-500" [style]="progress">
+      <p class="text-[10px] text-center my-auto text-white" *ngIf="isSelectedBar">
+        Plan Completed : {{ daysDone }}/{{ tasks?.length }} (days)
+      </p>
+    </div>
+  </div>
+  <div class="mx-auto">
+    <select
+      class="my-2 mx-auto text-center h-10"
+      name="patientPlanSelect"
+      id="patientPlanSelect"
+      (change)="setPlan($event)"
+    >
+      <option value="" class="bg-black text-amber-300">Select a plan from the list</option>
+      <option
+        class="bg-black text-amber-300"
+        *ngFor="let plan of currentPatientWellnessPlans"
+        value="{{ plan.id }}"
+      >
+        {{ plan.planName }}
+      </option>
+    </select>
+  </div>
+
+  <div class="w-full h-[400px] p-5 flex flex-row">
+    <div class="bg-white w-1/2 m-2 pb-2">
+      <h2 class="text-center font-bold">Tasks</h2>
+      <div class="bg-gray-200 h-[180px] w-[90%] mx-auto overflow-scroll p-2">
+        <div *ngFor="let task of eachDay; let j = index">
+          <div class="h-auto w-[98%] flex align-middle bg-amber-100 my-[2px]" *ngIf="j != 0">
+            <h3 class="text-[15px] ml-[5px] my-auto">
+              {{ task }}
+              @if(eachDayProgress![j] == "1"){
+              <span class="text-[10px] text-green-500">Completed</span>
+              }@else{
+              <span class="text-[10px] text-red-500">Not Completed</span>
+              }
+            </h3>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white w-1/2 m-2 p-2 flex flex-col justify-start">
+      <div class="grid grid-cols-6 max-w-[98%] max-h-[98%] overflow-scroll" id="eachRow">
+        <div
+          *ngFor="let task of tasks; let i = index"
+          class="flex flex-col my-[2px] w-10 h-10 justify-center text-center p-1 bg-blue-500 cursor-pointer"
+          (click)="setDay(task, i)"
+        >
+          <p class="text-[12px]">Day</p>
+          <p class="text-[12px]">{{ task[0] }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
