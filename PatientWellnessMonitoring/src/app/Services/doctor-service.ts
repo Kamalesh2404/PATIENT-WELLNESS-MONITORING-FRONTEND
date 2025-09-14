@@ -14,6 +14,13 @@ export class DoctorService {
   getDoctorById(id: string): Observable<any> {
     return this.http.get<any>(`${this.api}/doctors/${id}`);
   }
+  updateDoctor(id:string,doctordata:Doctor):Observable<Doctor> {
+    return this.http.put<Doctor>(`${this.api}/${id}`, doctordata);
+  }
+  getAllDoctors():Observable<Doctor[]> {
+    return this.http.get<Doctor[]>(this.api);
+
+  }
 
   
 }

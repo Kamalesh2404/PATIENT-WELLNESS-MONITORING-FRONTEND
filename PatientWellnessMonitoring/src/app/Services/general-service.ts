@@ -33,4 +33,7 @@ export class GeneralService {
   getTracker(id: string): Observable<any> {
     return this.http.get(`${this.api}/tracker/${id}`);
   }
+  getnotification(id:string){
+    return this.http.get<Notification[]>(`${this.api}?patientId=${id}`);
+  }
 }
