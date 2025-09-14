@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { WellnessPlan } from '../Models/WellnessPlan';
+import { Notification, NotificationModel } from '../Models/NotificationModel';
 
 @Injectable({
   providedIn: 'root',
@@ -39,16 +40,21 @@ export class GeneralService {
       track: updatedTrack,
     });
   }
-  getNotificationByPatientId(id: string) {
-    return this.http.get(`http://localhost:3000/notifications?doctorId=${id}`);
+  getNotificationByPatientId(id: string): Observable<NotificationModel[]> {
+    return this.http.get<NotificationModel[]>(`http://localhost:3000/notifications?doctorId=${id}`);
   }
-  getNotificationByDoctorId(id: string) {
-    return this.http.get(`http://localhost:3000/notifications?patientId=${id}`);
+  getNotificationByDoctorId(id: string): Observable<NotificationModel[]> {
+    return this.http.get<NotificationModel[]>(
+      `http://localhost:3000/notifications?patientId=${id}`
+    );
   }
   setNotification(patientId: string, doctorId: string, text: string) {
-    this.http.put(`http://localhost:3000/notifications`, this.record);
-  }
-  getnotification(id: string) {
-    return this.http.get<Notification[]>(`${this.api}?patientId=${id}`);
+    const payLoad: NotificationModel = {
+      patientId: patientId,
+      doctorId: doctorId,
+      description: text,
+      isSeen: false,
+    };
+    this.http.put<NotificationModel>(`http://localhost:3000/notifications`, payLoad);
   }
 }

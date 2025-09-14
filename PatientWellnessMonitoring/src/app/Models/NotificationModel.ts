@@ -1,5 +1,4 @@
-export interface Notification {
-  id: string;
+export interface NotificationModel {
   description: string;
   patientId: string;
   doctorId: string;
