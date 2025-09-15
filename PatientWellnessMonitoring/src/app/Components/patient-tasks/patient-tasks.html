@@ -1,4 +1,4 @@
-<p>patient-tasks works!</p>
+
 <div
   class="container p-5 flex flex-col align-top h-[70vh] w-[60vw] my-20 mx-auto bg-[#ebe6d5] shadow-2xl rounded-2xl"
 >
@@ -29,7 +29,8 @@
       <p class="mt-2 text-sm">You are all caught up or a plan has not been assigned.</p>
     </div>
     <div *ngIf="!loading && !errorMessage && todaysTasks.length > 0" class="space-y-4">
-      <div
+     @if(!isSubmitted){
+         <div
         *ngFor="let task of todaysTasks; let i = index"
         class="flex items-center space-x-4 bg-[#333] p-4 rounded-xl border border-amber-200 shadow-sm"
       >
@@ -44,6 +45,7 @@
           {{ task }}
         </label>
       </div>
+     }
     </div>
   </div>
 

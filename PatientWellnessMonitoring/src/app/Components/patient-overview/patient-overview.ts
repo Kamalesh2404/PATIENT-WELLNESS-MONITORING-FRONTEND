@@ -32,14 +32,13 @@ export class PatientOverview {
   tasks: string[][] | undefined = [];
   progressBarWidth: string = 'width:0%';
   dayNumber: number = 0;
+  adherenceText: string = 'Not Yet Started';
 
   ngOnInit() {
     this.route.queryParams.subscribe((params) => {
       this.selectedPatient = params['patient'];
-       this.getPlanProgress(this.selectedPatient);
+      this.getPlanProgress(this.selectedPatient);
     });
-
-   
   }
 
   getPlanProgress(patientId: string) {
@@ -47,7 +46,7 @@ export class PatientOverview {
       next: (result: Progres[]) => {
         this.progressRecord = result[0];
         console.log(this.progressRecord);
-        
+
         if (this.getDaysDifference(this.progressRecord.endDate) > 0) {
           this.noPlanFound = true;
         } else {
@@ -55,17 +54,16 @@ export class PatientOverview {
             next: (result: Tracker) => {
               this.currentPlanTracker = result.track;
               console.log(this.currentPlanTracker);
-              
             },
           });
           this.generalService.getWellnessPlanById(this.progressRecord.planId).subscribe({
             next: (result: WellnessPlan) => {
               this.currentPatientWellnessPlan = result;
               console.log(this.currentPatientWellnessPlan);
-              
+
               this.tasks = this.currentPatientWellnessPlan.tasks;
               console.log(this.tasks);
-              
+
               this.dayNumber =
                 this.getDaysDifference(this.progressRecord.assignedDate) >
                 this.currentPatientWellnessPlan.days
@@ -93,6 +91,7 @@ export class PatientOverview {
         }
       }
     }
+    this.adherenceText = `${(completedTasks / totalTasks) * 100}`;
     return `${(completedTasks / totalTasks) * 100}`;
   }
   getDaysDifference(dateString: string): number {
