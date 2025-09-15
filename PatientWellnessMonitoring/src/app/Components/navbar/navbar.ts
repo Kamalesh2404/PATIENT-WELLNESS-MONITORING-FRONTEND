@@ -10,9 +10,19 @@ import { Router, RouterModule } from '@angular/router';
 export class Navbar {
   route = inject(Router);
   isLogged = localStorage.getItem('currentDoctor') || localStorage.getItem('currentPatient') || '0';
+  isPatient = localStorage.getItem('currentPatient');
+  isDoctor = localStorage.getItem('currentDoctor');
+
   logout() {
     localStorage.removeItem('currentDoctor');
     localStorage.removeItem('currentPatient');
     this.route.navigateByUrl('login');
+  }
+  editProfile() {
+    if (this.isDoctor != null) {
+      this.route.navigateByUrl('doctor-edit');
+    } else {
+      this.route.navigateByUrl('patient-edit');
+    }
   }
 }
