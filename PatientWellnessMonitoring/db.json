@@ -1,221 +1,208 @@
 {
-    "doctors": [
-        {
-            "id": "3148",
-            "fname": "Harpreet",
-            "lname": "Singh",
-            "totalExperience": 5,
-            "mobile": "8888888888",
-            "password": "Harpreet1",
-            "patientIds": []
-        },
-        {
-            "id": "06f0",
-            "fname": "Aryan",
-            "lname": "G",
-            "totalExperience": 24,
-            "mobile": "8888889999",
-            "patientIds": []
-        }
-    ],
-    "patients": [
-        {
-            "id": "8649",
-            "fname": "Aryan",
-            "lname": "Goel",
-            "age": 21,
-            "mobile": "7428846274",
-            "password": "Aryan1",
-            "medicalHistory": "xyz,abc",
-            "doctor": "3148"
-        },
-        {
-            "id": "b683",
-            "fname": "Aryan",
-            "lname": "Goell",
-            "age": 21,
-            "mobile": "8888888888",
-            "medicalHistory": "Nothing",
-            "doctor": "0"
-        },
-        {
-            "id": "b9ef",
-            "fname": "Kamal",
-            "lname": "",
-            "age": 21,
-            "mobile": "8888888889",
-            "medicalHistory": "Nothing",
-            "doctor": "0"
-        },
-        {
-            "id": "7d81",
-            "fname": "Harpreet",
-            "lname": "",
-            "age": 23,
-            "mobile": "8888888899",
-            "medicalHistory": "sdkjfd",
-            "doctor": "0"
-        },
-        {
-            "id": "ca91",
-            "fname": "Kusuma",
-            "lname": "",
-            "age": 23,
-            "mobile": "8888888999",
-            "password": "Kusuma",
-            "cpassword": "Kusuma",
-            "medicalHistory": "skjdfks",
-            "doctor": "0"
-        },
-        {
-            "id": "8aeb",
-            "fname": "Aryan",
-            "lname": "",
-            "age": 5,
-            "mobile": "8888889999",
-            "password": "Aryan1",
-            "medicalHistory": "ljsdlfs",
-            "doctor": "0"
-        }
-    ],
-    "wellnessPlans": [
-        {
-            "id": "1",
-            "planName": "Cardio Health Plan",
-            "days": 5,
-            "tasks": [
-                [
-                    "1",
-                    "Morning walk at 5",
-                    "Take xyz medicine"
-                ],
-                [
-                    "2",
-                    "20-minute stretching session",
-                    "Drink 8 glasses of water"
-                ],
-                [
-                    "3",
-                    "30-minute meditation",
-                    "Call a family member"
-                ],
-                [
-                    "4",
-                    "Go grocery shopping",
-                    "Prepare a healthy dinner"
-                ],
-                [
-                    "5",
-                    "Yoga for 30 minutes",
-                    "Take vitamins"
-                ]
-            ]
-        },
-        {
-            "id": "2f29",
-            "planName": "Sample Plan",
-            "tasks": [
-                {
-                    "day": 1,
-                    "tasks": [
-                        "jhagdasyd",
-                        "jhdahda"
-                    ]
-                }
-            ]
-        }
-    ],
-    "progress": [
-      
-        {
-            "id": "progress_1757877431664",
-            "assignedDate": "2025-09-14",
-            "endDate": "2025-09-19",
-            "patientId": "8649",
-            "planId": "1",
-            "doctorId": "3148",
-            "trackerId": "tracker_1757877364311"
-        }
-    ],
-    "tracker": [
-        {
-            "id": "tracker_1757877236997",
-            "track": [
-                [
-                    "1",
-                    "0",
-                    "0"
-                ],
-                [
-                    "2",
-                    "1",
-                    "0"
-                ],
-                [
-                    "3",
-                    "0",
-                    "0"
-                ],
-                [
-                    "4",
-                    "0",
-                    "1"
-                ],
-                [
-                    "5",
-                    "0",
-                    "1"
-                ]
-            ]
-        },
-        {
-            "id": "tracker_1757877364311",
-            "track": [
-                [
-                    "1",
-                    "1",
-                    "0"
-                ],
-                [
-                    "2",
-                    "0",
-                    "0"
-                ],
-                [
-                    "3",
-                    "1",
-                    "0"
-                ],
-                [
-                    "4",
-                    "0",
-                    "0"
-                ],
-                [
-                    "5",
-                    "1",
-                    "0"
-                ]
-            ]
-        },
-        {
-            "id": "tracker_1757877431664",
-            "track": [
-                [
-                    "1",
-                    "0",
-                    "0"
-                ]
-            ]
-        }
-    ],
-    "notifications": [
-        {
-            "id": "1",
-            "description": "New wellness plan assigned.",
-            "patientId": 1,
-            "doctorId": 1,
-            "isSeen": false
-        }
-    ]
+  "doctors": [
+    {
+      "id": "3148",
+      "fname": "Harpreet",
+      "lname": "Singh",
+      "totalExperience": 5,
+      "mobile": "8888888888",
+      "password": "Harpreet1",
+      "patientIds": []
+    },
+    {
+      "id": "06f0",
+      "fname": "Aryan",
+      "lname": "G",
+      "totalExperience": 24,
+      "mobile": "8888889999",
+      "patientIds": []
+    }
+  ],
+  "patients": [
+    {
+      "id": "8649",
+      "fname": "Aryan",
+      "lname": "Goel",
+      "age": 21,
+      "mobile": "7428846274",
+      "password": "Aryan1",
+      "medicalHistory": "xyz,abc",
+      "doctor": "3148"
+    },
+    {
+      "id": "b683",
+      "fname": "Aryan",
+      "lname": "Goell",
+      "age": 21,
+      "mobile": "8888888888",
+      "medicalHistory": "Nothing",
+      "doctor": "0"
+    },
+    {
+      "id": "b9ef",
+      "fname": "Kamal",
+      "lname": "",
+      "age": 21,
+      "mobile": "8888888889",
+      "medicalHistory": "Nothing",
+      "doctor": "0"
+    },
+    {
+      "id": "7d81",
+      "fname": "Harpreet",
+      "lname": "",
+      "age": 23,
+      "mobile": "8888888899",
+      "medicalHistory": "sdkjfd",
+      "doctor": "3148"
+    },
+    {
+      "id": "ca91",
+      "fname": "Kusuma",
+      "lname": "",
+      "age": 23,
+      "mobile": "8888888999",
+      "password": "Kusuma",
+      "cpassword": "Kusuma",
+      "medicalHistory": "skjdfks",
+      "doctor": "0"
+    },
+    {
+      "id": "8aeb",
+      "fname": "Aryan",
+      "lname": "",
+      "age": 5,
+      "mobile": "8888889999",
+      "password": "Aryan1",
+      "medicalHistory": "ljsdlfs",
+      "doctor": "0"
+    }
+  ],
+  "wellnessPlans": [
+    {
+      "id": "1",
+      "planName": "Cardio Health Plan",
+      "days": 5,
+      "tasks": [
+        [
+          "1",
+          "Morning walk at 5",
+          "Take xyz medicine"
+        ],
+        [
+          "2",
+          "20-minute stretching session",
+          "Drink 8 glasses of water"
+        ],
+        [
+          "3",
+          "30-minute meditation",
+          "Call a family member"
+        ],
+        [
+          "4",
+          "Go grocery shopping",
+          "Prepare a healthy dinner"
+        ],
+        [
+          "5",
+          "Yoga for 30 minutes",
+          "Take vitamins"
+        ]
+      ]
+    },
+    {
+      "id": "cd3a",
+      "planName": "Plan is created",
+      "days": 2,
+      "tasks": [
+        [
+          "1",
+          "added my task 1",
+          "and my 2nd task"
+        ],
+        [
+          "2",
+          "Pdk",
+          "fasdfd"
+        ]
+      ]
+    }
+  ],
+  "progress": [
+    {
+      "id": "progress_1757877431664",
+      "assignedDate": "2025-09-14",
+      "endDate": "2025-09-19",
+      "patientId": "8649",
+      "planId": "1",
+      "doctorId": "3148",
+      "trackerId": "tracker_1757877364311"
+    },
+    {
+      "id": "progress_1757925364577",
+      "assignedDate": "2025-09-15",
+      "endDate": "2025-09-17",
+      "patientId": "7d81",
+      "planId": "cd3a",
+      "doctorId": "3148",
+      "trackerId": "tracker_1757925364577"
+    }
+  ],
+  "tracker": [
+    {
+      "id": "tracker_1757877236997",
+      "track": [
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "2",
+          "1",
+          "0"
+        ],
+        [
+          "3",
+          "0",
+          "0"
+        ],
+        [
+          "4",
+          "0",
+          "1"
+        ],
+        [
+          "5",
+          "0",
+          "1"
+        ]
+      ]
+    },
+    {
+      "id": "tracker_1757925364577",
+      "track": [
+        [
+          "1",
+          "0",
+          2
+        ],
+        [
+          "2",
+          "0",
+          2
+        ]
+      ]
+    }
+  ],
+  "notifications": [
+    {
+      "id": "1",
+      "description": "New wellness plan assigned.",
+      "patientId": 1,
+      "doctorId": 1,
+      "isSeen": false
+    }
+  ]
 }

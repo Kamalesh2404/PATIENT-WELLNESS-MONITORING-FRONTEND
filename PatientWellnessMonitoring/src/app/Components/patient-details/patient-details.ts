@@ -46,7 +46,7 @@ export class PatientDetails implements OnInit {
   showPlan(id: string) {
     this.router.navigateByUrl(`doctor/patient-overview?patient=${this.patientsDetail.id}`)
     this.wellApi.getWellnessPlanById(id).subscribe((data) => {
-      this.wellnessPlanAssigned = [data]; // Fixed: Wrap the object in an array
+      this.wellnessPlanAssigned = [data];
       console.log(this.wellnessPlanAssigned);
     });
   }
@@ -58,14 +58,13 @@ export class PatientDetails implements OnInit {
     });
   }
 
-  // This function will fetch the tracker details and then perform the logic
+
   getStatus(day: any) {
     this.wellApi.getTracker(this.patientProgress.trackerId).subscribe((data: any) => {
       this.trackerDetails = data;
       console.log(`Getting status for day: ${day}`);
       console.log('Full tracker details:', this.trackerDetails);
-      // Now you can add your logic to find the status for the given day.
-      // For example, you can loop through this.trackerDetails.track to find the matching day.
+      
     });
   }
 }
