@@ -25,30 +25,25 @@ export class Login {
     this.router.navigate(['signup']);
   }
 
-  // loginForm = new FormGroup({
-  //   phone: new FormControl('', [Validators.minLength(10), Validators.required, Validators.maxLength(10)]),
-  //   password: new FormControl('', [Validators.required])
-  // });
-
   doctorLoginForm = new FormGroup({
-    phone: new FormControl('', [Validators.required, Validators.pattern(/^\d{10}$/)]),
+    mobile: new FormControl('', [Validators.required, Validators.pattern(/^\d{10}$/)]),
     password: new FormControl('', [Validators.required]),
   });
 
   patientLoginForm = new FormGroup({
-    phone: new FormControl('', [Validators.required, Validators.pattern(/^\d{10}$/)]),
+    mobile: new FormControl('', [Validators.required, Validators.pattern(/^\d{10}$/)]),
     password: new FormControl('', [Validators.required]),
   });
 
   onDoctorSubmit() {
-    const { phone, password } = this.doctorLoginForm.value;
+    const { mobile, password } = this.doctorLoginForm.value;
 
     this.http.get<any[]>('http://localhost:3000/doctors').subscribe((users) => {
-      const user = users.find((u) => u.mobile === phone && u.password === password);
+      const user = users.find((u) => u.mobile === mobile && u.password === password);
 
       if (user) {
-        localStorage.setItem('currentDoctor', JSON.stringify(user));
         this.msg = 'Login successful!';
+        localStorage.setItem('currentDoctor', JSON.stringify(user));
         setTimeout(() => {
           this.router.navigate(['doctor']);
         }, 500);
@@ -59,14 +54,14 @@ export class Login {
   }
 
   onPatientSubmit() {
-    const { phone, password } = this.patientLoginForm.value;
+    const { mobile, password } = this.patientLoginForm.value;
 
     this.http.get<any[]>('http://localhost:3000/patients').subscribe((users) => {
-      const user = users.find((u) => u.phone === phone || u.password === password);
+      const user = users.find((u) => u.mobile === mobile && u.password === password);
 
       if (user) {
-        localStorage.setItem('currentPatient', JSON.stringify(user));
         this.msg = 'Login successful!';
+        localStorage.setItem('currentPatient', JSON.stringify(user));
         setTimeout(() => {
           this.router.navigate(['patient']);
         }, 500);
