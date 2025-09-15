@@ -1,36 +1,41 @@
 import { Component, OnInit } from '@angular/core';
-import { NotificationServices } from '../services/notification-services';
 import { CommonModule } from '@angular/common';
+import { GeneralService } from '../../Services/general-service';
+import { NotificationModel } from '../../Models/NotificationModel';
 @Component({
   selector: 'app-notification',
   imports: [CommonModule],
   templateUrl: './notification.html',
-  styleUrl: './notification.css'
+  styleUrl: './notification.css',
 })
-
 export class Notification implements OnInit {
-  notification:any[]=[];
-  patientId="5";
- 
-  constructor(private service:NotificationServices){}
-  ngOnInit(): void {
+  notification: NotificationModel[] = [];
+  patientId = localStorage.getItem('currentPatient') || '0';
+  doctorId = localStorage.getItem('currentDoctor') || '0';
 
+  constructor(private generalService: GeneralService) {}
+  ngOnInit(): void {
     this.getData();
-    
   }
   getData() {
-  this.service.getnotification(this.patientId).subscribe((res: any[]) => {
-    this.notification=res;
-   
-    
-  });
+    if (this.patientId != '0') {
+      this.generalService.getNotificationByPatientId(this.patientId).subscribe({
+        next: (value) => {
+          this.notification = value;
+        },
+        error: (err) => {
+          console.log(err);
+        },
+      });
+    } else {
+      this.generalService.getNotificationByDoctorId(this.doctorId).subscribe({
+        next: (value) => {
+          this.notification = value;
+        },
+        error: (err) => {
+          console.log(err);
+        },
+      });
+    }
+  }
 }
-
-
-}
-
-
-
-
-
-

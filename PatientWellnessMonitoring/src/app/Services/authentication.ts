@@ -18,7 +18,7 @@ export class Authentication {
   }
 
   addDoctor(doctor: SignUpDoctorModel): Observable<SignUpDoctorModel> {
-    return this.http.put<SignUpDoctorModel>(this.doctorApiUrl, doctor);
+    return this.http.post<SignUpDoctorModel>(this.doctorApiUrl, doctor);
 
   }
 
@@ -27,6 +27,6 @@ export class Authentication {
   }
 
   addPatient(patient: SignUpPatientModel): Observable<SignUpPatientModel> {
-    return this.http.put<SignUpPatientModel>(this.patientApiUrl, patient);
+    return this.http.post<SignUpPatientModel>(this.patientApiUrl, patient);
   }
 }

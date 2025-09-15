@@ -10,8 +10,6 @@
       </p>
     </div>
 
-    <div class="flex-1"></div>
-
     <div
       class="user-profile"
       routerLinkActive="router-link-active"
@@ -26,7 +24,6 @@
         </p>
       </div>
     </div>
-
     <div
       class="user-profile"
       routerLinkActive="router-link-active"
@@ -41,5 +38,11 @@
         </p>
       </div>
     </div>
+     @if(isLogged != '0'){
+  <div class="flex-1">
+    <button (click)="logout()">Logout🚪</button>
   </div>
+  }
+  </div>
+ 
 </div>

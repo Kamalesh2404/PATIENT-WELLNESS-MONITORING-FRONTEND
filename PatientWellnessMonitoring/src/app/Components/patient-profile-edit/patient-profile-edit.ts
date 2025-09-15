@@ -2,7 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
-import { Patient, Patientservices } from '../services/patientservices';
+import { PatientService } from '../../Services/patient-service';
+import { Patient } from '../../Models/Patient';
 
 
 @Component({
@@ -18,7 +19,7 @@ export class PatientProfileEditComponent implements OnInit{
   isEditMode = false;
   patientId :string="8649" ;
 
-  constructor(private fb: FormBuilder, private http: HttpClient,private Patientservice: Patientservices) {
+  constructor(private fb: FormBuilder, private http: HttpClient,private Patientservice: PatientService) {
     this.profileForm=this.fb.group({
       fname:['',Validators.required],
       lname:['',Validators.required],
@@ -37,7 +38,7 @@ export class PatientProfileEditComponent implements OnInit{
   }
   
   loadPatient(){
-    this.Patientservice.getPatient(this.patientId).subscribe(data=>{
+    this.Patientservice.getPatientById(this.patientId).subscribe(data=>{
       console.log(data);
       this.profileForm.patchValue(data);
       this.profileForm.disable();
@@ -63,7 +64,7 @@ export class PatientProfileEditComponent implements OnInit{
             ...this.profileForm.getRawValue()
           };
     
-          this.Patientservice.updatePatient(this.patientId, updatedPatient).subscribe(() => {
+          this.Patientservice.updatePatient(updatedPatient).subscribe(() => {
             console.log('Patient profile updated successfully');
             this.loadPatient();
             console.log(this.profileForm.value);

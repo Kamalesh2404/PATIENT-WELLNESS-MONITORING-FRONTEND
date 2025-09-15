@@ -1,17 +1,18 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { WellnessPlan } from '../Models/WellnessPlan';
+import { NotificationModel } from '../Models/NotificationModel';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class GeneralService {
-
   http = inject(HttpClient);
   private api = 'http://localhost:3000';
 
-  getWellnessPlanById(id: string): Observable<any> {
-    return this.http.get(`${this.api}/wellnessPlans/${id}`);
+  getWellnessPlanById(id: string): Observable<WellnessPlan> {
+    return this.http.get<WellnessPlan>(`${this.api}/wellnessPlans/${id}`);
   }
 
   addTracker(newTracker: any): Observable<any> {
@@ -25,7 +26,7 @@ export class GeneralService {
   addWellnessPlan(newPlan: any): Observable<any> {
     return this.http.post(`${this.api}/wellnessPlans`, newPlan);
   }
-  
+
   getWellnessPlan(): Observable<any> {
     return this.http.get(`${this.api}/wellnessPlans/`);
   }
@@ -33,7 +34,27 @@ export class GeneralService {
   getTracker(id: string): Observable<any> {
     return this.http.get(`${this.api}/tracker/${id}`);
   }
-  getnotification(id:string){
-    return this.http.get<Notification[]>(`${this.api}?patientId=${id}`);
+
+  updateTracker(trackerId: string, updatedTrack: string[][]): Observable<any> {
+    return this.http.patch(`${this.api}/trackers/${trackerId}`, {
+      track: updatedTrack,
+    });
+  }
+  getNotificationByPatientId(id: string): Observable<NotificationModel[]> {
+    return this.http.get<NotificationModel[]>(`http://localhost:3000/notifications?doctorId=${id}`);
+  }
+  getNotificationByDoctorId(id: string): Observable<NotificationModel[]> {
+    return this.http.get<NotificationModel[]>(
+      `http://localhost:3000/notifications?patientId=${id}`
+    );
+  }
+  setNotification(patientId: string, doctorId: string, text: string) {
+    const payLoad: NotificationModel = {
+      patientId: patientId,
+      doctorId: doctorId,
+      description: text,
+      isSeen: false,
+    };
+    this.http.put<NotificationModel>(`http://localhost:3000/notifications`, payLoad);
   }
 }

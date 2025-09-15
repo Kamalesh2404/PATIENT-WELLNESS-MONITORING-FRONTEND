@@ -27,8 +27,8 @@ export class PatientOverview {
   currentPatientWellnessPlan: WellnessPlan = {} as WellnessPlan;
   currentPlanTracker: string[][] | undefined = [];
   noPlanFound: boolean = false;
-  eachDayTasks: string[] | undefined = [];
-  eachDayTracker: string[] | undefined = [];
+  eachDayTasks: string[] = [];
+  eachDayTracker: string[] = [];
   tasks: string[][] | undefined = [];
   progressBarWidth: string = 'width:0%';
   dayNumber: number = 0;
@@ -44,20 +44,28 @@ export class PatientOverview {
 
   getPlanProgress(patientId: string) {
     this.patientService.getProgressByPatientId(patientId).subscribe({
-      next: (result: Progres) => {
-        this.progressRecord = result;
+      next: (result: Progres[]) => {
+        this.progressRecord = result[0];
+        console.log(this.progressRecord);
+        
         if (this.getDaysDifference(this.progressRecord.endDate) > 0) {
           this.noPlanFound = true;
         } else {
           this.generalService.getTracker(this.progressRecord.trackerId).subscribe({
             next: (result: Tracker) => {
               this.currentPlanTracker = result.track;
+              console.log(this.currentPlanTracker);
+              
             },
           });
           this.generalService.getWellnessPlanById(this.progressRecord.planId).subscribe({
             next: (result: WellnessPlan) => {
               this.currentPatientWellnessPlan = result;
+              console.log(this.currentPatientWellnessPlan);
+              
               this.tasks = this.currentPatientWellnessPlan.tasks;
+              console.log(this.tasks);
+              
               this.dayNumber =
                 this.getDaysDifference(this.progressRecord.assignedDate) >
                 this.currentPatientWellnessPlan.days
@@ -66,7 +74,7 @@ export class PatientOverview {
 
               this.progressBarWidth = `width:${
                 (this.dayNumber / this.currentPatientWellnessPlan.days) * 100
-              };`;
+              }%;`;
             },
           });
         }
