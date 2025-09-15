@@ -8,75 +8,9 @@
             "mobile": "8888888888",
             "password": "Harpreet1",
             "patientIds": []
-        },
-        {
-            "id": "06f0",
-            "fname": "Aryan",
-            "lname": "G",
-            "totalExperience": 24,
-            "mobile": "8888889999",
-            "patientIds": []
         }
     ],
     "patients": [
-        {
-            "id": "8649",
-            "fname": "Aryan",
-            "lname": "Goel",
-            "age": 21,
-            "mobile": "7428846274",
-            "password": "Aryan1",
-            "medicalHistory": "xyz,abc",
-            "doctor": "3148"
-        },
-        {
-            "id": "b683",
-            "fname": "Aryan",
-            "lname": "Goell",
-            "age": 21,
-            "mobile": "8888888888",
-            "medicalHistory": "Nothing",
-            "doctor": "0"
-        },
-        {
-            "id": "b9ef",
-            "fname": "Kamal",
-            "lname": "",
-            "age": 21,
-            "mobile": "8888888889",
-            "medicalHistory": "Nothing",
-            "doctor": "0"
-        },
-        {
-            "id": "7d81",
-            "fname": "Harpreet",
-            "lname": "",
-            "age": 23,
-            "mobile": "8888888899",
-            "medicalHistory": "sdkjfd",
-            "doctor": "0"
-        },
-        {
-            "id": "ca91",
-            "fname": "Kusuma",
-            "lname": "",
-            "age": 23,
-            "mobile": "8888888999",
-            "password": "Kusuma",
-            "cpassword": "Kusuma",
-            "medicalHistory": "skjdfks",
-            "doctor": "0"
-        },
-        {
-            "id": "8aeb",
-            "fname": "Aryan",
-            "lname": "",
-            "age": 5,
-            "mobile": "8888889999",
-            "password": "Aryan1",
-            "medicalHistory": "ljsdlfs",
-            "doctor": "0"
-        }
     ],
     "wellnessPlans": [
         {

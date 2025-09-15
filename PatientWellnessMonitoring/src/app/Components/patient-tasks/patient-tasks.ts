@@ -59,7 +59,6 @@ export class PatientTasks {
         if (this.wellnessPlan.tasks.length >= this.dayNumber) {
           this.todaysTasks = this.wellnessPlan.tasks[this.dayNumber - 1].slice(1);
           console.log(this.todaysTasks);
-          
         } else {
           this.todaysTasks = [];
         }
