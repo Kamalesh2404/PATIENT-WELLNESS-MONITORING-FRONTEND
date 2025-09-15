@@ -44,12 +44,13 @@ export class Login {
     const { phone, password } = this.doctorLoginForm.value;
 
     this.http.get<any[]>('http://localhost:3000/doctors').subscribe((users) => {
-      const user = users.find((u) => u.phone === phone || u.password === password);
+      const user = users.find((u) => u.mobile === phone && u.password === password);
 
       if (user) {
+        localStorage.setItem('currentDoctor', JSON.stringify(user));
         this.msg = 'Login successful!';
         setTimeout(() => {
-          this.router.navigate(['dashboard']);
+          this.router.navigate(['doctor']);
         }, 500);
       } else {
         this.msg = 'Invalid phone number or password!';
@@ -64,9 +65,10 @@ export class Login {
       const user = users.find((u) => u.phone === phone || u.password === password);
 
       if (user) {
+        localStorage.setItem('currentPatient', JSON.stringify(user));
         this.msg = 'Login successful!';
         setTimeout(() => {
-          this.router.navigate(['dashboard']);
+          this.router.navigate(['patient']);
         }, 500);
       } else {
         this.msg = 'Invalid phone number or password!';

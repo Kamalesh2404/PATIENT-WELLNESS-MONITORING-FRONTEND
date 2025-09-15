@@ -15,6 +15,7 @@ import { CommonModule } from '@angular/common';
 })
 export class PatientTasks {
   patientDetails: Patient = JSON.parse(localStorage.getItem('currentPatient')!);
+
   patientService = inject(PatientService);
   doctorService = inject(DoctorService);
   generalService = inject(GeneralService);
@@ -34,13 +35,15 @@ export class PatientTasks {
   getProgressByPatientId() {
     this.patientService.getProgressByPatientId(this.patientId).subscribe({
       next: (result) => {
-        this.planAssignment = result;
+        this.planAssignment = result[0];
         if (!this.planAssignment) {
           this.errorMessage = 'No wellness plan has been assigned to you.';
           this.loading = false;
           return;
         }
+        this.dayNumber = this.getDateDifference(this.planAssignment.assignedDate, this.today) + 1;
         this.getWellnessPlanById(this.planAssignment.planId);
+        this.getTrackerById(this.planAssignment.trackerId);
       },
     });
   }
@@ -55,6 +58,8 @@ export class PatientTasks {
         }
         if (this.wellnessPlan.tasks.length >= this.dayNumber) {
           this.todaysTasks = this.wellnessPlan.tasks[this.dayNumber - 1].slice(1);
+          console.log(this.todaysTasks);
+          
         } else {
           this.todaysTasks = [];
         }
@@ -65,6 +70,16 @@ export class PatientTasks {
     this.generalService.getTracker(trackerId).subscribe({
       next: (result: Tracker) => {
         this.tracker = result;
+        if (this.tracker.track.length > 0) {
+          const dailyTrack = this.tracker.track.find((t) => t[0] === this.dayNumber.toString());
+          if (dailyTrack) {
+            this.taskCompletionStatus = dailyTrack.slice(1);
+          } else {
+            this.taskCompletionStatus = new Array(this.todaysTasks.length).fill('0');
+          }
+        } else {
+          this.errorMessage = 'Tracker record not found.';
+        }
       },
     });
   }
@@ -72,18 +87,6 @@ export class PatientTasks {
     this.loading = true;
     this.errorMessage = '';
     this.getProgressByPatientId();
-    this.getTrackerById(this.planAssignment.trackerId);
-
-    if (this.tracker.track.length > 0) {
-      const dailyTrack = this.tracker.track.find((t) => t[0] === this.dayNumber.toString());
-      if (dailyTrack) {
-        this.taskCompletionStatus = dailyTrack.slice(1);
-      } else {
-        this.taskCompletionStatus = new Array(this.todaysTasks.length).fill('0');
-      }
-    } else {
-      this.errorMessage = 'Tracker record not found.';
-    }
 
     this.loading = false;
   }

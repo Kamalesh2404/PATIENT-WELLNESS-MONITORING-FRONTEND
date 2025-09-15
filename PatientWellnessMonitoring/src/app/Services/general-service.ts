@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { WellnessPlan } from '../Models/WellnessPlan';
-import { Notification, NotificationModel } from '../Models/NotificationModel';
+import { NotificationModel } from '../Models/NotificationModel';
 
 @Injectable({
   providedIn: 'root',

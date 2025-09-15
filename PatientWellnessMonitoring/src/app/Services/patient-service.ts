@@ -21,8 +21,8 @@ export class PatientService {
     return this.http.get(`${this.api}/patients/`);
   }
 
-  getProgressByPatientId(id: string): Observable<Progres> {
-    return this.http.get<Progres>(`${this.api}/progress/?patientId=${id}`);
+  getProgressByPatientId(id: string): Observable<Progres[]> {
+    return this.http.get<Progres[]>(`${this.api}/progress/?patientId=${id}`);
   }
 
   updatePatient(patientToUpdate: any): Observable<any> {
