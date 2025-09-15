@@ -43,6 +43,7 @@ export class Login {
 
       if (user) {
         this.msg = 'Login successful!';
+        delete user.password;
         localStorage.setItem('currentDoctor', JSON.stringify(user));
         setTimeout(() => {
           this.router.navigate(['doctor']);
@@ -61,6 +62,7 @@ export class Login {
 
       if (user) {
         this.msg = 'Login successful!';
+        delete user.password;
         localStorage.setItem('currentPatient', JSON.stringify(user));
         setTimeout(() => {
           this.router.navigate(['patient']);
