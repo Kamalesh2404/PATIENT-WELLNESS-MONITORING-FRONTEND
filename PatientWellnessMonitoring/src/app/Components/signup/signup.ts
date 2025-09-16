@@ -79,7 +79,7 @@ export class Signup {
         } as SignUpDoctorModel;
         this.userService.addDoctor(signupRequest).subscribe(() => {
           this.msg = 'Doctor registered successfully!';
-          delete newDoctor.password;
+          // delete newDoctor.password;
           
 
           this.doctorSignUpForm.reset();
@@ -107,7 +107,7 @@ export class Signup {
         this.userService.addPatient(signupRequest).subscribe({
           next: () => {
             this.msg = 'Patient registered successfully!';
-            delete newPatient.password;
+            // delete newPatient.password;
 
             this.patientSignUpForm.reset();
           },

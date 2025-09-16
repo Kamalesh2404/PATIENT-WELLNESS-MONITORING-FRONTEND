@@ -5,6 +5,28 @@
       "id": "3148",
       "fname": "Harpreet",
       "lname": "Singh",
+
+      "totalExperience": 5,
+      "mobile": "8888888888",
+      "password": "Harpreet1",
+      "patientIds": []
+    },
+    {
+      "id": "06f0",
+      "fname": "Aryan",
+      "lname": "G",
+      "totalExperience": 24,
+      "mobile": "8888889999",
+      "patientIds": []
+    },
+    {
+      "id": "4da2",
+      "fname": "Harpreet",
+      "lname": "Singh",
+      "totalExperience": 24,
+      "mobile": "9871787528",
+      "password": "Harpreet",
+
       "mobile": "9876543289",
       "totalExperience": 5
     },
@@ -15,11 +37,69 @@
       "totalExperience": 0,
       "mobile": "9876543213",
       "password": "kusuma@2",
+
       "patientIds": []
     }
   ],
   "patients": [
     {
+
+      "id": "8649",
+      "fname": "Aryan",
+      "lname": "Goel",
+      "age": 21,
+      "mobile": "7428846274",
+      "password": "Aryan1",
+      "medicalHistory": "xyz,abc",
+      "doctor": "3148"
+    },
+    {
+      "id": "b683",
+      "fname": "Aryan",
+      "lname": "Goell",
+      "age": 21,
+      "mobile": "8888888888",
+      "medicalHistory": "Nothing",
+      "doctor": "0"
+    },
+    {
+      "id": "b9ef",
+      "fname": "Kamal",
+      "lname": "",
+      "age": 21,
+      "mobile": "8888888889",
+      "medicalHistory": "Nothing",
+      "doctor": "0"
+    },
+    {
+      "id": "7d81",
+      "fname": "Harpreet",
+      "lname": "",
+      "age": 23,
+      "mobile": "8888888899",
+      "medicalHistory": "sdkjfd",
+      "doctor": "4da2"
+    },
+    {
+      "id": "ca91",
+      "fname": "Kusuma",
+      "lname": "",
+      "age": 23,
+      "mobile": "8888888999",
+      "password": "Kusuma",
+      "cpassword": "Kusuma",
+      "medicalHistory": "skjdfks",
+      "doctor": "0"
+    },
+    {
+      "id": "8aeb",
+      "fname": "Aryan",
+      "lname": "",
+      "age": 5,
+      "mobile": "8888889999",
+      "password": "Aryan1",
+      "medicalHistory": "ljsdlfs",
+
       "id": "f1ce",
       "fname": "babitha",
       "lname": "konduru",
@@ -38,70 +118,15 @@
       "mobile": "8797654321",
       "password": "kusu@12",
       "medicalHistory": "nothing",
+
       "doctor": "0"
     }
   ],
   "wellnessPlans": [
-    {
-      "id": "1",
-      "planName": "Cardio Health Plan",
-      "days": 5,
-      "tasks": [
-        [
-          "1",
-          "Morning walk at 5",
-          "Take xyz medicine"
-        ],
-        [
-          "2",
-          "20-minute stretching session",
-          "Drink 8 glasses of water"
-        ],
-        [
-          "3",
-          "30-minute meditation",
-          "Call a family member"
-        ],
-        [
-          "4",
-          "Go grocery shopping",
-          "Prepare a healthy dinner"
-        ],
-        [
-          "5",
-          "Yoga for 30 minutes",
-          "Take vitamins"
-        ]
-      ]
-    },
-    {
-      "id": "2f29",
-      "planName": "Sample Plan",
-      "tasks": [
-
-
-    "doctors": [
-
-        {
-          "day": 1,
-          "tasks": [
-            "jhagdasyd",
-            "jhdahda"
-          ]
-        }
-      ]
-    }
+    
   ],
   "progress": [
-    {
-      "id": "progress_1757877431664",
-      "assignedDate": "2025-09-14",
-      "endDate": "2025-09-19",
-      "patientId": "8649",
-      "planId": "1",
-      "doctorId": "3148",
-      "trackerId": "tracker_1757877364311"
-    }
+    
   ],
   "tracker": [
     {
@@ -173,6 +198,63 @@
           "0"
         ]
       ]
+
+    },
+    {
+      "id": "tracker_1757913374828",
+      "track": [
+        [
+          "1",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "tracker_1757913381899",
+      "track": [
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "2",
+          "0",
+          "0"
+        ],
+        [
+          "3",
+          "0",
+          "0"
+        ],
+        [
+          "4",
+          "0",
+          "0"
+        ],
+        [
+          "5",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "tracker_1757913461293",
+      "track": [
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "2",
+          "0",
+          "0"
+        ]
+      ]
+
     }
   ],
   "notifications": [
