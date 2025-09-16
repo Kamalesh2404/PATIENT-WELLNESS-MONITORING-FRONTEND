@@ -17,7 +17,7 @@ export class PatientProfileEditComponent implements OnInit{
 
   profileForm!: FormGroup;
   isEditMode = false;
-  patientId :string="8649" ;
+  patientId :string="7c88" ;
 
   constructor(private fb: FormBuilder, private http: HttpClient,private Patientservice: PatientService) {
     this.profileForm=this.fb.group({
@@ -52,7 +52,6 @@ export class PatientProfileEditComponent implements OnInit{
     // this.profileForm.enable();
     this.isEditMode=true;
     this.profileForm.get('mobile')?.enable();
-    this.profileForm.get('email')?.enable();
     this.profileForm.get('medicalHistory')?.enable();
 
 
