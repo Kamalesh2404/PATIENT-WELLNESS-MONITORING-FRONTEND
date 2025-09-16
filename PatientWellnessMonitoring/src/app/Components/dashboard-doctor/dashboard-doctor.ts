@@ -1,4 +1,4 @@
-// dashboard-doctor.ts
+
 import { HttpClient } from '@angular/common/http';
 import { Component, inject, OnInit } from '@angular/core';
 
@@ -29,7 +29,7 @@ export class DashboardDoctor implements OnInit {
 
   ngOnInit(): void {
     this.docApi.getDoctorById(this.doctorDetails.id).subscribe((data) => {
-      // The `data` is the object itself, so assign it directly
+   
       this.doctorInfo = data;
       console.log(this.doctorInfo);
       this.docId = this.doctorInfo.id;

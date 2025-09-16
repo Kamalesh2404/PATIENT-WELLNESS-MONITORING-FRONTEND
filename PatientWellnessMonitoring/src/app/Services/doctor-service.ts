@@ -12,11 +12,12 @@ export class DoctorService {
   private api = 'http://localhost:3000';
 
 
+
   getDoctorById(id: string): Observable<Doctor> {
     return this.http.get<Doctor>(`${this.api}/doctors/${id}`);
   }
   updateDoctor(id:string,doctordata:Doctor):Observable<Doctor> {
-    return this.http.put<Doctor>(`${this.api}/${id}`, doctordata);
+    return this.http.patch<Doctor>(`${this.api}/doctors/${id}`, doctordata);
   }
   getAllDoctors():Observable<Doctor[]> {
     return this.http.get<Doctor[]>(this.api);

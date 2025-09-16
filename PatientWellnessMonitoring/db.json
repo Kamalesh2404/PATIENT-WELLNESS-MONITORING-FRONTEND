@@ -1,9 +1,11 @@
 {
+
   "doctors": [
     {
       "id": "3148",
       "fname": "Harpreet",
       "lname": "Singh",
+
       "totalExperience": 5,
       "mobile": "8888888888",
       "password": "Harpreet1",
@@ -24,11 +26,24 @@
       "totalExperience": 24,
       "mobile": "9871787528",
       "password": "Harpreet",
+
+      "mobile": "9876543289",
+      "totalExperience": 5
+    },
+    {
+      "id": "e135",
+      "fname": "kusuma",
+      "lname": "kumari",
+      "totalExperience": 0,
+      "mobile": "9876543213",
+      "password": "kusuma@2",
+
       "patientIds": []
     }
   ],
   "patients": [
     {
+
       "id": "8649",
       "fname": "Aryan",
       "lname": "Goel",
@@ -84,113 +99,34 @@
       "mobile": "8888889999",
       "password": "Aryan1",
       "medicalHistory": "ljsdlfs",
+
+      "id": "f1ce",
+      "fname": "babitha",
+      "lname": "konduru",
+      "age": 24,
+      "mobile": "9876543218",
+      "password": "baby@123",
+      "medicalHistory": "nothing",
+      "doctor": "0"
+    },
+    
+    {
+      "id": "7c88",
+      "fname": "kusuma",
+      "lname": "kumari",
+      "age": 23,
+      "mobile": "8797654321",
+      "password": "kusu@12",
+      "medicalHistory": "nothing",
+
       "doctor": "0"
     }
   ],
   "wellnessPlans": [
-    {
-      "id": "1",
-      "planName": "Cardio Health Plan",
-      "days": 5,
-      "tasks": [
-        [
-          "1",
-          "Morning walk at 5",
-          "Take xyz medicine"
-        ],
-        [
-          "2",
-          "20-minute stretching session",
-          "Drink 8 glasses of water"
-        ],
-        [
-          "3",
-          "30-minute meditation",
-          "Call a family member"
-        ],
-        [
-          "4",
-          "Go grocery shopping",
-          "Prepare a healthy dinner"
-        ],
-        [
-          "5",
-          "Yoga for 30 minutes",
-          "Take vitamins"
-        ]
-      ]
-    },
-    {
-      "id": "2f29",
-      "planName": "Sample Plan",
-      "tasks": [
-        {
-          "day": 1,
-          "tasks": [
-            "jhagdasyd",
-            "jhdahda"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "30fb",
-      "planName": "Regular Jogging",
-      "tasks": [
-        {
-          "day": 1,
-          "tasks": [
-            "Run for 20 minutes",
-            ""
-          ]
-        },
-        {
-          "day": 2,
-          "tasks": [
-            "Do jogging for 10 minutes",
-            ""
-          ]
-        }
-      ]
-    }
+    
   ],
   "progress": [
-    {
-      "id": "progress_1757877431664",
-      "assignedDate": "2025-09-14",
-      "endDate": "2025-09-19",
-      "patientId": "8649",
-      "planId": "1",
-      "doctorId": "3148",
-      "trackerId": "tracker_1757877364311"
-    },
-    {
-      "id": "progress_1757913374828",
-      "assignedDate": "2025-09-15",
-      "endDate": null,
-      "patientId": "7d81",
-      "planId": "2f29",
-      "doctorId": "4da2",
-      "trackerId": "tracker_1757913374828"
-    },
-    {
-      "id": "progress_1757913381899",
-      "assignedDate": "2025-09-15",
-      "endDate": null,
-      "patientId": "7d81",
-      "planId": "1",
-      "doctorId": "4da2",
-      "trackerId": "tracker_1757913381899"
-    },
-    {
-      "id": "progress_1757913461293",
-      "assignedDate": "2025-09-15",
-      "endDate": null,
-      "patientId": "7d81",
-      "planId": "30fb",
-      "doctorId": "4da2",
-      "trackerId": "tracker_1757913461293"
-    }
+    
   ],
   "tracker": [
     {
@@ -262,6 +198,7 @@
           "0"
         ]
       ]
+
     },
     {
       "id": "tracker_1757913374828",
@@ -317,6 +254,7 @@
           "0"
         ]
       ]
+
     }
   ],
   "notifications": [

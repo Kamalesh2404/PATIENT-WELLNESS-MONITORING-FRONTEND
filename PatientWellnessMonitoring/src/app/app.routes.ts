@@ -10,48 +10,50 @@ import { PatientTasks } from './Components/patient-tasks/patient-tasks';
 import { PatientProfileEditComponent } from './Components/patient-profile-edit/patient-profile-edit';
 import { PatientOverview } from './Components/patient-overview/patient-overview';
 import { Notification } from './Components/notification/notification';
-
+import { authGuard } from './Guards/auth-guard';
 
 export const routes: Routes = [
-    {
-        path: 'login',
-        component: Login
-    },
-    {
-        path: 'signup',
-        component: Signup,
-    },{
-        path: 'patientinfo/:id',
-        component:PatientDetails
-    },
-    {
-        path:'doctor/:patientId/:doctorId',
-        component: AssignPlan
-    },
-   {
-      path:'doctor',
-      component:DashboardDoctor
-    },
-    {
-      path:'doctor-edit',
-      component:DoctorProfileEdit
-    },
-    {
-      path:'patient',
-      component:PatientTasks
-    },
-    {
-      path:'patient-edit',
-      component:PatientProfileEditComponent
-    },
-    {
-      path:'doctor/patient-overview',
-      component:PatientOverview
-    },
-     {
-      path:'notification/:role',
-      component:Notification
-     }
+  {
+    path: 'login',
+    canActivate: [authGuard],
+    component: Login,
+  },
+  {
+    path: 'signup',
+    canActivate: [authGuard],
+    component: Signup,
+  },
 
+  {
+    path: 'patientinfo/:id',
+    component: PatientDetails,
+  },
+  {
+    path: 'doctor/:patientId/:doctorId',
+    component: AssignPlan,
+  },
+  {
+    path: 'doctor',
+    component: DashboardDoctor,
+  },
+  {
+    path: 'doctor-edit',
+    component: DoctorProfileEdit,
+  },
+  {
+    path: 'patient',
+    component: PatientTasks,
+  },
+  {
+    path: 'patient-edit',
+    component: PatientProfileEditComponent,
+  },
+  {
+    path: 'doctor/patient-overview',
+    component: PatientOverview,
+  },
+  {
+    path: 'notification/:role',
+    component: Notification,
+  },
 ];
-

@@ -12,7 +12,7 @@ import { Patient } from '../../Models/Patient';
 
 @Component({
   selector: 'app-patient-overview',
-  imports: [CommonModule, NgFor],
+  imports: [CommonModule],
   templateUrl: './patient-overview.html',
   styleUrl: './patient-overview.css',
 })
