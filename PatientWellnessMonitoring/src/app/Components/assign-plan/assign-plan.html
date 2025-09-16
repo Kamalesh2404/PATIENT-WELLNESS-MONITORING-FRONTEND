@@ -43,7 +43,7 @@
             <input type="text" [(ngModel)]="newPlan.planName" placeholder="Enter Plan Name" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 mb-4">
             
             <div class="space-y-4">
-                @for(day of newPlan.tasks; track $index; let dayIndex = $index){
+                @for(dayTasks of newPlan.tasks; track $index; let dayIndex = $index){
                     <div class="p-4 border rounded-lg shadow-sm bg-white">
                         <div class="flex justify-between items-center mb-2">
                             <span class="font-medium text-gray-700">Day {{ $index + 1 }}</span>
@@ -52,10 +52,10 @@
                             </button>
                         </div>
                         <div class="space-y-2">
-                            @for(task of day.tasks; track $index){
+                            @for(task of dayTasks; track $index; let taskIndex = $index){
                                 <div class="flex items-center space-x-2">
-                                    <input type="text" [(ngModel)]="day.tasks[$index]" placeholder="Enter Task Name" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-                                    <button (click)="removeTask(dayIndex, $index)" class="text-gray-500 hover:text-gray-700 transition-colors duration-200">
+                                    <input type="text" [(ngModel)]="dayTasks[taskIndex]" placeholder="Enter Task Name" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <button (click)="removeTask(dayIndex, taskIndex)" class="text-gray-500 hover:text-gray-700 transition-colors duration-200">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                                         </svg>
@@ -63,7 +63,7 @@
                                 </div>
                             }
                         </div>
-                        <button (click)="addTask($index)" [disabled]="day.tasks.length >= 2" class="mt-4 px-4 py-2 bg-green-500 text-white rounded-lg shadow-md hover:bg-green-600 transition-colors duration-200 disabled:bg-gray-400 disabled:cursor-not-allowed text-sm">
+                        <button (click)="addTask(dayIndex)" [disabled]="dayTasks.length >= 2" class="mt-4 px-4 py-2 bg-green-500 text-white rounded-lg shadow-md hover:bg-green-600 transition-colors duration-200 disabled:bg-gray-400 disabled:cursor-not-allowed text-sm">
                             Add Task
                         </button>
                     </div>

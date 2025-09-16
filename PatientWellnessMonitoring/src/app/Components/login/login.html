@@ -26,13 +26,13 @@
       <legend class="text-[10px] text-[#00B050]">Phone Number</legend>
       <input
         type="tel"
-        formControlName="phone"
+        formControlName="mobile"
         class="w-full p-[4px] text-sm text-black focus:outline-none"
       />
     </fieldset>
     <div
       class="text-red-500 text-xs"
-      *ngIf="doctorLoginForm.get('phone')?.invalid && doctorLoginForm.get('phone')?.touched"
+      *ngIf="doctorLoginForm.get('mobile')?.invalid && doctorLoginForm.get('mobile')?.touched"
     >
       Invalid Phone Number
     </div>
@@ -71,13 +71,13 @@
       <legend class="text-[10px] text-[#00B050]">Phone Number</legend>
       <input
         type="tel"
-        formControlName="phone"
+        formControlName="mobile"
         class="w-full p-[4px] text-sm text-black focus:outline-none"
       />
     </fieldset>
     <div
       class="text-red-500 text-xs"
-      *ngIf="patientLoginForm.get('phone')?.invalid && patientLoginForm.get('phone')?.touched"
+      *ngIf="patientLoginForm.get('mobile')?.invalid && patientLoginForm.get('mobile')?.touched"
     >
       Invalid Phone Number
     </div>
