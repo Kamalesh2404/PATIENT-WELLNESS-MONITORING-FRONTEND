@@ -53,23 +53,22 @@ export class PatientOverview {
           this.generalService.getTracker(this.progressRecord.trackerId).subscribe({
             next: (result: Tracker) => {
               this.currentPlanTracker = result.track;
-              console.log(this.currentPlanTracker);
             },
           });
           this.generalService.getWellnessPlanById(this.progressRecord.planId).subscribe({
             next: (result: WellnessPlan) => {
               this.currentPatientWellnessPlan = result;
-              console.log(this.currentPatientWellnessPlan);
+           
 
               this.tasks = this.currentPatientWellnessPlan.tasks;
-              console.log(this.tasks);
+             
 
               this.dayNumber =
                 this.getDaysDifference(this.progressRecord.assignedDate) >
                 this.currentPatientWellnessPlan.days
                   ? this.currentPatientWellnessPlan.days
                   : this.getDaysDifference(this.progressRecord.assignedDate);
-
+              this.getAdherencePercentage(this.dayNumber);
               this.progressBarWidth = `width:${
                 (this.dayNumber / this.currentPatientWellnessPlan.days) * 100
               }%;`;
@@ -91,7 +90,7 @@ export class PatientOverview {
         }
       }
     }
-    this.adherenceText = `${(completedTasks / totalTasks) * 100}`;
+    this.adherenceText = `${((completedTasks / totalTasks) * 100).toFixed(2)}`;
     return `${(completedTasks / totalTasks) * 100}`;
   }
   getDaysDifference(dateString: string): number {
