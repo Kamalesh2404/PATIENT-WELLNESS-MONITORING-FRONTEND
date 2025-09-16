@@ -15,8 +15,8 @@ import { DoctorService } from '../../Services/doctor-service';
 })
 export class DoctorProfileEdit {
   profileForm:FormGroup;
-  doctorId :string="3148";
   isEditing=false;
+  doctorId: string="3148";
 
   constructor(private fb:FormBuilder,private doctorService:DoctorService) {
     this.profileForm=this.fb.group({
@@ -43,6 +43,9 @@ export class DoctorProfileEdit {
 
 
   }
+
+  
+  
   onEdit(){
     this.isEditing = true;
     this.profileForm.get('mobile')?.enable();
