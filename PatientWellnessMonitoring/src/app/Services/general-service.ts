@@ -36,7 +36,9 @@ export class GeneralService {
   }
 
   updateTracker(trackerId: string, updatedTrack: string[][]): Observable<any> {
-    return this.http.patch(`${this.api}/trackers/${trackerId}`, {
+    console.log(updatedTrack);
+    
+    return this.http.patch(`${this.api}/tracker/${trackerId}`, {
       track: updatedTrack,
     });
   }

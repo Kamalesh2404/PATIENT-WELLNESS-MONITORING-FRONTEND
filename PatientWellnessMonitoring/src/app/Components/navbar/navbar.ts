@@ -16,7 +16,9 @@ export class Navbar {
   logout() {
     localStorage.removeItem('currentDoctor');
     localStorage.removeItem('currentPatient');
+    this.isLogged = '0';
     this.route.navigateByUrl('login');
+    
   }
   editProfile() {
     if (this.isDoctor != null) {

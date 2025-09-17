@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { PatientService } from '../../Services/patient-service';
 import { Patient } from '../../Models/Patient';
 import { Progres } from '../../Models/Progress';
@@ -6,6 +6,8 @@ import { DoctorService } from '../../Services/doctor-service';
 import { GeneralService } from '../../Services/general-service';
 import { Tracker } from '../../Models/Tracker';
 import { CommonModule } from '@angular/common';
+import { Observable, of, throwError } from 'rxjs';
+import { catchError, switchMap, tap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-patient-tasks',
@@ -13,15 +15,14 @@ import { CommonModule } from '@angular/common';
   templateUrl: './patient-tasks.html',
   styleUrl: './patient-tasks.css',
 })
-export class PatientTasks {
-  patientDetails: Patient = JSON.parse(localStorage.getItem('currentPatient')!);
-
+export class PatientTasks implements OnInit {
+  patientDetails: Patient | null = null;
   patientService = inject(PatientService);
   doctorService = inject(DoctorService);
   generalService = inject(GeneralService);
-
+  isSubmitted = false;
   tracker: Tracker = {} as Tracker;
-  patientId: string = this.patientDetails.id;
+  patientId: string = '';
   loading: boolean = true;
   isSubmitting: boolean = false;
   errorMessage: string = '';
@@ -30,64 +31,65 @@ export class PatientTasks {
   todaysTasks: string[] = [];
   taskCompletionStatus: string[] = [];
   today = this.getFormattedDate(new Date());
-  dayNumber = this.getDateDifference(this.planAssignment.assignedDate, this.today) + 1;
+  dayNumber: number = 0;
+
+  ngOnInit() {
+    this.patientDetails = JSON.parse(localStorage.getItem('currentPatient')!);
+    if (!this.patientDetails || !this.patientDetails.id) {
+      this.errorMessage = 'Patient information not found. Please log in again.';
+      this.loading = false;
+      return;
+    }
+    this.patientId = this.patientDetails.id;
+    this.getProgressByPatientId();
+  }
 
   getProgressByPatientId() {
-    this.patientService.getProgressByPatientId(this.patientId).subscribe({
-      next: (result) => {
+    this.patientService.getProgressByPatientId(this.patientId).pipe(
+      tap((result: any[]) => {
         this.planAssignment = result[0];
         if (!this.planAssignment) {
-          this.errorMessage = 'No wellness plan has been assigned to you.';
-          this.loading = false;
-          return;
+          throw new Error('No wellness plan has been assigned to you.');
         }
         this.dayNumber = this.getDateDifference(this.planAssignment.assignedDate, this.today) + 1;
-        this.getWellnessPlanById(this.planAssignment.planId);
-        this.getTrackerById(this.planAssignment.trackerId);
-      },
-    });
-  }
-  getWellnessPlanById(planId: string) {
-    this.generalService.getWellnessPlanById(planId).subscribe({
-      next: (result) => {
+      }),
+      switchMap(() => this.generalService.getWellnessPlanById(this.planAssignment.planId)),
+      tap((result: any) => {
         this.wellnessPlan = result;
         if (!this.wellnessPlan) {
-          this.errorMessage = 'Assigned wellness plan not found.';
-          this.loading = false;
-          return;
+          throw new Error('Assigned wellness plan not found.');
         }
         if (this.wellnessPlan.tasks.length >= this.dayNumber) {
           this.todaysTasks = this.wellnessPlan.tasks[this.dayNumber - 1].slice(1);
-          console.log(this.todaysTasks);
         } else {
           this.todaysTasks = [];
         }
-      },
-    });
-  }
-  getTrackerById(trackerId: string) {
-    this.generalService.getTracker(trackerId).subscribe({
-      next: (result: Tracker) => {
+      }),
+      switchMap(() => this.generalService.getTracker(this.planAssignment.trackerId))
+    ).subscribe({
+      next: (result: any) => {
         this.tracker = result;
-        if (this.tracker.track.length > 0) {
-          const dailyTrack = this.tracker.track.find((t) => t[0] === this.dayNumber.toString());
+        if (this.tracker && this.tracker.track) {
+          const dailyTrack = this.tracker.track.find((t: any[]) => t[0] === this.dayNumber.toString());
           if (dailyTrack) {
-            this.taskCompletionStatus = dailyTrack.slice(1);
+            this.taskCompletionStatus = dailyTrack.slice(1).map(String);
           } else {
             this.taskCompletionStatus = new Array(this.todaysTasks.length).fill('0');
           }
         } else {
-          this.errorMessage = 'Tracker record not found.';
+          this.tracker = { id: this.planAssignment.trackerId, track: [] };
+          this.taskCompletionStatus = new Array(this.todaysTasks.length).fill('0');
         }
+        const allTasksCompleted = this.taskCompletionStatus.every((status) => status === '1');
+        this.isSubmitted = allTasksCompleted;
+        this.loading = false;
+      },
+      error: (err) => {
+        this.errorMessage = err.message || 'Failed to load data.';
+        this.loading = false;
+        console.error(err);
       },
     });
-  }
-  ngOnInit() {
-    this.loading = true;
-    this.errorMessage = '';
-    this.getProgressByPatientId();
-
-    this.loading = false;
   }
 
   toggleTaskCompletion(index: number, event: Event) {
@@ -98,25 +100,25 @@ export class PatientTasks {
   submitTasks() {
     this.isSubmitting = true;
     this.errorMessage = '';
-
-    const today = this.getFormattedDate(new Date());
-    const dayNumber = this.getDateDifference(this.planAssignment.assignedDate, today) + 1;
-
-    const newDailyStatus = [dayNumber.toString(), ...this.taskCompletionStatus];
-
-    const trackIndex = this.tracker.track.findIndex((t) => t[0] === dayNumber.toString());
-
+    const newDailyStatus = [this.dayNumber.toString(), ...this.taskCompletionStatus];
+    const trackIndex = this.tracker.track.findIndex((t: any[]) => t[0] === this.dayNumber.toString());
     if (trackIndex !== -1) {
       this.tracker.track[trackIndex] = newDailyStatus;
     } else {
       this.tracker.track.push(newDailyStatus);
     }
-
-    setTimeout(() => {
-      this.isSubmitting = false;
-      this.generalService.updateTracker(this.tracker.id, this.tracker.track);
-      console.log('Tasks submitted successfully!', this.tracker.track);
-    }, 1000);
+    this.generalService.updateTracker(this.tracker.id, this.tracker.track).subscribe({
+      next: () => {
+        this.isSubmitting = false;
+        this.isSubmitted = true;
+        this.errorMessage = 'Tasks submitted successfully! No tasks left for today.';
+      },
+      error: (err) => {
+        this.isSubmitting = false;
+        this.errorMessage = 'Submission failed. Please try again.';
+        console.error(err);
+      },
+    });
   }
 
   private getFormattedDate(date: Date): string {
