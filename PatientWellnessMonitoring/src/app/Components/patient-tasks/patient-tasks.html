@@ -3,10 +3,10 @@
   class="container p-5 flex flex-col align-top h-[70vh] w-[60vw] my-20 mx-auto bg-[#ebe6d5] shadow-2xl rounded-2xl"
 >
   <h1 class="text-center text-3xl text-green-500">
-    {{ patientDetails.fname }},
+    {{ patientDetails!.fname }},
     <span class="text-[20px] text-black">Welcome To Your Wellness Dashboard</span>
   </h1>
-  <p class="text-center text-sm mt-2 text-gray-600">Patient ID: {{ patientDetails.id }}</p>
+  <p class="text-center text-sm mt-2 text-gray-600">Patient ID: {{ patientDetails!.id }}</p>
 
   <div
     class="w-full h-[70%] m-auto bg-black overflow-y-scroll p-3 rounded-xl border-2 border-amber-200 mt-6"
@@ -29,7 +29,8 @@
       <p class="mt-2 text-sm">You are all caught up or a plan has not been assigned.</p>
     </div>
     <div *ngIf="!loading && !errorMessage && todaysTasks.length > 0" class="space-y-4">
-      <div
+     @if(!isSubmitted){
+         <div
         *ngFor="let task of todaysTasks; let i = index"
         class="flex items-center space-x-4 bg-[#333] p-4 rounded-xl border border-amber-200 shadow-sm"
       >
@@ -44,6 +45,7 @@
           {{ task }}
         </label>
       </div>
+     }
     </div>
   </div>
 
