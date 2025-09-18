@@ -9,11 +9,11 @@ import {
   AbstractControl,
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { Authentication } from '../../Services/authentication';
+import { Authentication } from '../../../Services/authentication';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
-import { SignUpDoctorModel } from '../../Models/SignUpDoctorModel';
-import { SignUpPatientModel } from '../../Models/SignUpPatientModel';
+import { SignUpDoctorModel } from '../../../Models/SignUpDoctorModel';
+import { SignUpPatientModel } from '../../../Models/SignUpPatientModel';
 
 @Component({
   selector: 'app-signup',

@@ -3,11 +3,11 @@ import { HttpClient } from '@angular/common/http';
 import { Component, inject, OnInit } from '@angular/core';
 
 import { ActivatedRoute, Router } from '@angular/router';
-import { DoctorService } from '../../Services/doctor-service';
+import { DoctorService } from '../../../Services/doctor-service';
 import { PatientDetails } from '../patient-details/patient-details';
-import { PatientService } from '../../Services/patient-service';
-import { Doctor } from '../../Models/Doctor';
-import { Patient } from '../../Models/Patient';
+import { PatientService } from '../../../Services/patient-service';
+import { Doctor } from '../../../Models/Doctor';
+import { Patient } from '../../../Models/Patient';
 
 @Component({
   selector: 'app-dashboard-doctor',
@@ -47,9 +47,7 @@ export class DashboardDoctor implements OnInit {
     this.route.navigate(['patientinfo', patientId]);
   }
 
-  assignPlan(patientId: string) {
-    console.log(this.doctorDetails);
-    
-    this.route.navigate(['doctor', patientId, this.doctorDetails.id]);
+  assignPlan(patientId: string) { 
+    this.route.navigate(['assign', patientId, this.doctorDetails.id]);
   }
 }

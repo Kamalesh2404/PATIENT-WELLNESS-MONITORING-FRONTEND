@@ -1,10 +1,10 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { PatientService } from '../../Services/patient-service';
-import { Patient } from '../../Models/Patient';
-import { Progres } from '../../Models/Progress';
-import { DoctorService } from '../../Services/doctor-service';
-import { GeneralService } from '../../Services/general-service';
-import { Tracker } from '../../Models/Tracker';
+import { PatientService } from '../../../Services/patient-service';
+import { Patient } from '../../../Models/Patient';
+import { Progres } from '../../../Models/Progress';
+import { DoctorService } from '../../../Services/doctor-service';
+import { GeneralService } from '../../../Services/general-service';
+import { Tracker } from '../../../Models/Tracker';
 import { CommonModule } from '@angular/common';
 import { Observable, of, throwError } from 'rxjs';
 import { catchError, switchMap, tap } from 'rxjs/operators';

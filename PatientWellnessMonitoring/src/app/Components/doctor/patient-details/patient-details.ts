@@ -1,10 +1,10 @@
 import { Component, inject, OnInit } from '@angular/core';
 
 import { ActivatedRoute } from '@angular/router';
-import { DoctorService } from '../../Services/doctor-service';
-import { PatientService } from '../../Services/patient-service';
-import { GeneralService } from '../../Services/general-service';
-import { Progres } from '../../Models/Progress';
+import { DoctorService } from '../../../Services/doctor-service';
+import { PatientService } from '../../../Services/patient-service';
+import { GeneralService } from '../../../Services/general-service';
+import { Progres } from '../../../Models/Progress';
 import { Router } from '@angular/router';
 
 @Component({

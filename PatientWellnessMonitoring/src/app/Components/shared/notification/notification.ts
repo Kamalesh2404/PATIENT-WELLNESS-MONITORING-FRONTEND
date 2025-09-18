@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { GeneralService } from '../../Services/general-service';
-import { NotificationModel } from '../../Models/NotificationModel';
+import { GeneralService } from '../../../Services/general-service';
+import { NotificationModel } from '../../../Models/NotificationModel';
 @Component({
   selector: 'app-notification',
   imports: [CommonModule],

@@ -1,14 +1,14 @@
 import { Component, inject, OnInit } from '@angular/core';
 
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { switchMap } from 'rxjs/operators';
-import { DoctorService } from '../../Services/doctor-service';
-import { PatientService } from '../../Services/patient-service';
-import { GeneralService } from '../../Services/general-service';
-import { WellnessPlan } from '../../Models/WellnessPlan';
-import { Doctor } from '../../Models/Doctor';
+import { DoctorService } from '../../../Services/doctor-service';
+import { PatientService } from '../../../Services/patient-service';
+import { GeneralService } from '../../../Services/general-service';
+import { WellnessPlan } from '../../../Models/WellnessPlan';
+import { Doctor } from '../../../Models/Doctor';
 
 @Component({
   selector: 'app-assign-plan',
@@ -23,6 +23,7 @@ export class AssignPlan implements OnInit {
   patApi = inject(PatientService);
   genApi = inject(GeneralService)
   route = inject(ActivatedRoute);
+  router = inject(Router);
   patientDetail: any;
   planType: "existing" | "new" = 'existing';
   wellnessPlan: WellnessPlan[] = [];
@@ -157,6 +158,7 @@ export class AssignPlan implements OnInit {
     ).subscribe({
       next: () => {
         alert('Wellness plan assigned successfully!');
+        this.router.navigate(['doctor']);
       },
       error: (err) => {
         alert('An error occurred. Please try again.');

@@ -2,13 +2,13 @@ import { Component, inject } from '@angular/core';
 import { CommonModule, NgFor } from '@angular/common';
 import { Observable } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
-import { DoctorService } from '../../Services/doctor-service';
-import { PatientService } from '../../Services/patient-service';
-import { GeneralService } from '../../Services/general-service';
-import { Tracker } from '../../Models/Tracker';
-import { Progres } from '../../Models/Progress';
-import { WellnessPlan } from '../../Models/WellnessPlan';
-import { Patient } from '../../Models/Patient';
+import { DoctorService } from '../../../Services/doctor-service';
+import { PatientService } from '../../../Services/patient-service';
+import { GeneralService } from '../../../Services/general-service';
+import { Tracker } from '../../../Models/Tracker';
+import { Progres } from '../../../Models/Progress';
+import { WellnessPlan } from '../../../Models/WellnessPlan';
+import { Patient } from '../../../Models/Patient';
 
 @Component({
   selector: 'app-patient-overview',

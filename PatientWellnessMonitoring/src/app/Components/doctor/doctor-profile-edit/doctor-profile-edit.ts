@@ -1,8 +1,9 @@
 import { HttpClient } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import { Doctor } from '../../Models/Doctor';
-import { DoctorService } from '../../Services/doctor-service';
+import { Doctor } from '../../../Models/Doctor';
+import { DoctorService } from '../../../Services/doctor-service';
+import { Router } from '@angular/router';
 
 
 
@@ -17,6 +18,7 @@ export class DoctorProfileEdit {
   profileForm:FormGroup;
   isEditing=false;
   doctorId: string="3148";
+  router:Router = inject(Router);
 
   constructor(private fb:FormBuilder,private doctorService:DoctorService) {
     this.profileForm=this.fb.group({
@@ -62,6 +64,7 @@ export class DoctorProfileEdit {
 
       this.doctorService.updateDoctor(this.doctorId, updatedDoctor).subscribe(() => {
         console.log('Doctor profile updated successfully');
+        this.router.navigate(['doctor']);
         this.loadDoctor();
         console.log(this.profileForm.value);
         this.profileForm.disable(); 
