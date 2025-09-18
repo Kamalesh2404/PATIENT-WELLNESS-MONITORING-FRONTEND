@@ -43,11 +43,11 @@ export class GeneralService {
     });
   }
   getNotificationByPatientId(id: string): Observable<NotificationModel[]> {
-    return this.http.get<NotificationModel[]>(`http://localhost:3000/notifications?doctorId=${id}`);
+    return this.http.get<NotificationModel[]>(`http://localhost:3000/notifications?patientId=${id}`);
   }
   getNotificationByDoctorId(id: string): Observable<NotificationModel[]> {
     return this.http.get<NotificationModel[]>(
-      `http://localhost:3000/notifications?patientId=${id}`
+      `http://localhost:3000/notifications?doctorId=${id}`
     );
   }
   setNotification(patientId: string, doctorId: string, text: string) {
@@ -57,6 +57,8 @@ export class GeneralService {
       description: text,
       isSeen: false,
     };
-    this.http.put<NotificationModel>(`http://localhost:3000/notifications`, payLoad);
+    console.log("request sent");
+    
+    this.http.post<NotificationModel>(`http://localhost:3000/notifications`, payLoad).subscribe();
   }
 }
