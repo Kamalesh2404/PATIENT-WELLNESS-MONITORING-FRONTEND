@@ -11,6 +11,8 @@ import { PatientProfileEditComponent } from './Components/patient-profile-edit/p
 import { PatientOverview } from './Components/patient-overview/patient-overview';
 import { Notification } from './Components/notification/notification';
 import { authGuard } from './Guards/auth-guard';
+import { PatientGuard } from './Guards/patient-guard';
+import { DoctorGuard } from './Guards/doctor-guard';
 
 export const routes: Routes = [
   {
@@ -26,34 +28,42 @@ export const routes: Routes = [
 
   {
     path: 'patientinfo/:id',
+    canActivate: [PatientGuard],
     component: PatientDetails,
   },
   {
     path: 'doctor/:patientId/:doctorId',
+    canActivate: [DoctorGuard],
     component: AssignPlan,
   },
   {
     path: 'doctor',
+    canActivate: [DoctorGuard],
     component: DashboardDoctor,
   },
   {
     path: 'doctor-edit',
+    canActivate: [DoctorGuard],
     component: DoctorProfileEdit,
   },
   {
     path: 'patient',
+    canActivate: [PatientGuard],
     component: PatientTasks,
   },
   {
     path: 'patient-edit',
+    canActivate: [PatientGuard],
     component: PatientProfileEditComponent,
   },
   {
     path: 'doctor/patient-overview',
+    canActivate: [DoctorGuard],
     component: PatientOverview,
   },
   {
     path: 'notification/:role',
+    canActivate: [authGuard],
     component: Notification,
   },
 ];
