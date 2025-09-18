@@ -18,6 +18,9 @@
       <div class="flex-1 mt-4">
         <button (click)="editProfile()" class="cursor-pointer">Edit Profile</button>
       </div>
+        <div class="flex-1 mt-4">
+        <button (click)="getNotifications()" class="cursor-pointer">Notifications</button>
+      </div>
       }@else{
       <div
         class="user-profile mt-2"
@@ -26,7 +29,7 @@
       >
         <div class="user-profile-inner">
           <p>
-            <a routerLink="/signup">
+            <a routerLink="/auth/signup">
               <span style="color: black">Sign-Up as </span>
               <span style="color: #00b500">Doctor /Patient</span>
             </a>
@@ -40,7 +43,7 @@
       >
         <div class="user-profile-inner">
           <p>
-            <a routerLink="/login">
+            <a routerLink="/auth/login">
               <span style="color: black">Sign-In as </span>
               <span style="color: #00b500">Doctor /Patient</span>
             </a>

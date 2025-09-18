@@ -58,10 +58,8 @@ export class PatientOverview {
           this.generalService.getWellnessPlanById(this.progressRecord.planId).subscribe({
             next: (result: WellnessPlan) => {
               this.currentPatientWellnessPlan = result;
-           
 
               this.tasks = this.currentPatientWellnessPlan.tasks;
-             
 
               this.dayNumber =
                 this.getDaysDifference(this.progressRecord.assignedDate) >
@@ -90,7 +88,9 @@ export class PatientOverview {
         }
       }
     }
-    this.adherenceText = `${((completedTasks / totalTasks) * 100).toFixed(2)}`;
+    if (!isNaN((completedTasks / totalTasks) * 100)) {
+      this.adherenceText = `${((completedTasks / totalTasks) * 100).toFixed(2)}%`;
+    }
     return `${(completedTasks / totalTasks) * 100}`;
   }
   getDaysDifference(dateString: string): number {

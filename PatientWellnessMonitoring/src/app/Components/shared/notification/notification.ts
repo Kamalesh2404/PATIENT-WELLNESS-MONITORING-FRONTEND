@@ -10,16 +10,16 @@ import { NotificationModel } from '../../../Models/NotificationModel';
 })
 export class Notification implements OnInit {
   notification: NotificationModel[] = [];
-  patientId = localStorage.getItem('currentPatient') || '0';
-  doctorId = localStorage.getItem('currentDoctor') || '0';
+  patientDetails = JSON.parse(localStorage.getItem('currentPatient')!) || '0';
+  doctorDetails = JSON.parse(localStorage.getItem('currentDoctor')!) || '0';
 
   constructor(private generalService: GeneralService) {}
   ngOnInit(): void {
     this.getData();
   }
   getData() {
-    if (this.patientId != '0') {
-      this.generalService.getNotificationByPatientId(this.patientId).subscribe({
+    if (this.patientDetails != '0') {
+      this.generalService.getNotificationByPatientId(this.patientDetails.id).subscribe({
         next: (value) => {
           this.notification = value;
         },
@@ -28,7 +28,7 @@ export class Notification implements OnInit {
         },
       });
     } else {
-      this.generalService.getNotificationByDoctorId(this.doctorId).subscribe({
+      this.generalService.getNotificationByDoctorId(this.doctorDetails.id).subscribe({
         next: (value) => {
           this.notification = value;
         },

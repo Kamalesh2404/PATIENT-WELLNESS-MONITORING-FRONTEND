@@ -13,31 +13,44 @@ import { Notification } from './Components/shared/notification/notification';
 import { authGuard } from './Guards/auth-guard';
 import { PatientGuard } from './Guards/patient-guard';
 import { DoctorGuard } from './Guards/doctor-guard';
+import { Patient } from './Components/patient/patient';
+import { Doctor } from './Components/doctor/doctor';
+import { Auth } from './Components/auth/auth';
 
 export const routes: Routes = [
   {
     path: '',
-    canActivate: [authGuard],
-    component: Login,
+    redirectTo: 'auth/login',
+    pathMatch: 'full',
   },
+
   {
-    path: 'login',
+    path: 'auth',
     canActivate: [authGuard],
-    component: Login,
-  },
-  {
-    path: 'signup',
-    canActivate: [authGuard],
-    component: Signup,
+    component: Auth,
+    children: [
+      { path: '', redirectTo: 'login', pathMatch: 'full' },
+      { path: 'login', component: Login },
+      { path: 'signup', component: Signup },
+    ],
   },
   {
     path: 'doctor',
     canActivate: [DoctorGuard],
-    component: DashboardDoctor,
+    component: Doctor,
     children: [
+      {
+        path: '',
+        redirectTo: 'dashboard',
+        pathMatch: 'full',
+      },
       {
         path: 'assign/:patientId/:doctorId',
         component: AssignPlan,
+      },
+      {
+        path: 'dashboard',
+        component: DashboardDoctor,
       },
       {
         path: 'edit',
@@ -60,8 +73,12 @@ export const routes: Routes = [
   {
     path: 'patient',
     canActivate: [PatientGuard],
-    component: PatientTasks,
+    component: Patient,
     children: [
+      {
+        path: '',
+        component: PatientTasks,
+      },
       {
         path: 'edit',
         component: PatientProfileEditComponent,
@@ -71,5 +88,10 @@ export const routes: Routes = [
         component: Notification,
       },
     ],
+  },
+  {
+    path: '**',
+    redirectTo: 'auth/login',
+    pathMatch: 'full',
   },
 ];

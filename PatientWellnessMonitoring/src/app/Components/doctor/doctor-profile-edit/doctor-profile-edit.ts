@@ -17,7 +17,7 @@ import { Router } from '@angular/router';
 export class DoctorProfileEdit {
   profileForm:FormGroup;
   isEditing=false;
-  doctorId: string="3148";
+  doctorDetails: Doctor=JSON.parse(localStorage.getItem('currentDoctor')!) as Doctor;
   router:Router = inject(Router);
 
   constructor(private fb:FormBuilder,private doctorService:DoctorService) {
@@ -33,9 +33,8 @@ export class DoctorProfileEdit {
     
   }
   loadDoctor() {
-    console.log(this.doctorId);
     
-    this.doctorService.getDoctorById(this.doctorId).subscribe(data => {
+    this.doctorService.getDoctorById(this.doctorDetails.id).subscribe(data => {
       console.log(data);
       
       this.profileForm.patchValue(data);
@@ -58,11 +57,11 @@ export class DoctorProfileEdit {
   onSubmit() {
     if (this.profileForm.valid) {
       const updatedDoctor: Doctor = {
-        id: this.doctorId,
+        id: this.doctorDetails.id,
         ...this.profileForm.getRawValue()
       };
 
-      this.doctorService.updateDoctor(this.doctorId, updatedDoctor).subscribe(() => {
+      this.doctorService.updateDoctor(this.doctorDetails.id, updatedDoctor).subscribe(() => {
         console.log('Doctor profile updated successfully');
         this.router.navigate(['doctor']);
         this.loadDoctor();

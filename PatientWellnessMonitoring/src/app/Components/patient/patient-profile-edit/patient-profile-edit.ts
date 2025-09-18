@@ -17,7 +17,7 @@ export class PatientProfileEditComponent implements OnInit {
   router: Router = inject(Router);
   profileForm!: FormGroup;
   isEditMode = false;
-  patientId: string = '7c88';
+  patientDetails: Patient = JSON.parse(localStorage.getItem('currentPatient')!) as Patient;
 
   constructor(
     private fb: FormBuilder,
@@ -39,7 +39,7 @@ export class PatientProfileEditComponent implements OnInit {
   }
 
   loadPatient() {
-    this.Patientservice.getPatientById(this.patientId).subscribe((data) => {
+    this.Patientservice.getPatientById(this.patientDetails.id).subscribe((data) => {
       console.log(data);
       this.profileForm.patchValue(data);
       this.profileForm.disable();
@@ -55,7 +55,7 @@ export class PatientProfileEditComponent implements OnInit {
   onSubmit() {
     if (this.profileForm.valid) {
       const updatedPatient: Patient = {
-        id: this.patientId,
+        id: this.patientDetails.id,
         ...this.profileForm.getRawValue(),
       };
 

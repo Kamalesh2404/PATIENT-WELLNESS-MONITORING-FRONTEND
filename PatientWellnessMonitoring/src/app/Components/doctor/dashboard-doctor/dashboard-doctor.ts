@@ -1,4 +1,3 @@
-
 import { HttpClient } from '@angular/common/http';
 import { Component, inject, OnInit } from '@angular/core';
 
@@ -29,7 +28,6 @@ export class DashboardDoctor implements OnInit {
 
   ngOnInit(): void {
     this.docApi.getDoctorById(this.doctorDetails.id).subscribe((data) => {
-   
       this.doctorInfo = data;
       console.log(this.doctorInfo);
       this.docId = this.doctorInfo.id;
@@ -44,10 +42,12 @@ export class DashboardDoctor implements OnInit {
   }
 
   viewInfo(patientId: string) {
-    this.route.navigate(['patientinfo', patientId]);
+    this.route.navigate(['doctor/patientinfo', patientId]);
   }
 
-  assignPlan(patientId: string) { 
-    this.route.navigate(['assign', patientId, this.doctorDetails.id]);
+  assignPlan(patientId: string) {
+    console.log('clicked assignPlan');
+
+    this.route.navigate([`doctor/assign/${patientId}/${this.doctorDetails.id}`]);
   }
 }

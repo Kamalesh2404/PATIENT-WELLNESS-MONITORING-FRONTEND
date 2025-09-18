@@ -34,7 +34,7 @@ export class PatientTasks implements OnInit {
   dayNumber: number = 0;
 
   ngOnInit() {
-    this.patientDetails = JSON.parse(localStorage.getItem('currentPatient')!);
+    this.patientDetails = JSON.parse(localStorage.getItem('currentPatient')!) as Patient;
     if (!this.patientDetails || !this.patientDetails.id) {
       this.errorMessage = 'Patient information not found. Please log in again.';
       this.loading = false;
@@ -112,6 +112,7 @@ export class PatientTasks implements OnInit {
         this.isSubmitting = false;
         this.isSubmitted = true;
         this.errorMessage = 'Tasks submitted successfully! No tasks left for today.';
+        this.generalService.setNotification(this.patientDetails!.id, this.patientDetails!.doctor, `Task submitted for ${this.today}`);
       },
       error: (err) => {
         this.isSubmitting = false;

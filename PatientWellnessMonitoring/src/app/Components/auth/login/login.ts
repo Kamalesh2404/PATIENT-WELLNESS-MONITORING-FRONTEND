@@ -22,7 +22,7 @@ export class Login {
   constructor(private http: HttpClient, private router: Router) {}
 
   goToSignUp() {
-    this.router.navigate(['signup']);
+    this.router.navigate(['auth/signup']);
   }
 
   doctorLoginForm = new FormGroup({
