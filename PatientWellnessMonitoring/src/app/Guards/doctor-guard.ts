@@ -7,7 +7,11 @@ export class DoctorGuard implements CanActivate {
 
   canActivate(): boolean {
     const doctor = localStorage.getItem('currentDoctor');
+    console.log(doctor);
+    
     if (doctor) {
+      console.log("request accepted");
+      
       return true;
     } else {
       this.router.navigate(['/login']);
