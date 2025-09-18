@@ -1,74 +1,8 @@
 {
-  "doctors": [
-    {
-      "id": "0753",
-      "fname": "Aryan",
-      "lname": "Goel",
-      "totalExperience": 21,
-      "mobile": "1234567899",
-      "password": "Aryan1",
-      "patientIds": [
-        "49d2"
-      ]
-    }
-  ],
-  "patients": [
-    {
-      "id": "49d2",
-      "fname": "Harpreet",
-      "lname": "",
-      "age": 21,
-      "mobile": "1234567899",
-      "password": "Harpreet1",
-      "medicalHistory": "sdjfmdhfsf",
-      "doctor": "0753",
-      "email": ""
-    }
-  ],
-  "wellnessPlans": [
-    {
-      "id": "2f6c",
-      "planName": "Sample",
-      "days": 1,
-      "tasks": [
-        [
-          "1",
-          "D1T1",
-          "D1T2"
-        ]
-      ]
-    }
-  ],
-  "tracker": [
-    {
-      "id": "tracker_1758196011220",
-      "track": [
-        [
-          "1",
-          "1",
-          "0"
-        ]
-      ]
-    }
-  ],
-  "progress": [
-    {
-      "id": "progress_1758196011220",
-      "assignedDate": "2025-09-18",
-      "endDate": "2025-09-19",
-      "patientId": "49d2",
-      "planId": "2f6c",
-      "doctorId": "0753",
-      "trackerId": "tracker_1758196011220"
-    }
-  ],
-  "notifications": [
-    {
-      "id": "bc51",
-      "patientId": "49d2",
-      "doctorId": "0753",
-      "description": "Task submitted for 2025-09-18",
-      "isSeen": false
-    }
-  ]
+  "doctors":[],
+  "patients":[],
+  "wellnessPlans":[],
+  "tracker":[],
+  "progress":[],
+  "notifications":[]
 }
