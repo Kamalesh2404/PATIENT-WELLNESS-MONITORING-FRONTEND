@@ -32,7 +32,7 @@ export class AssignPlan implements OnInit {
   wellnessPlan: WellnessPlan[] = [];
   doctorId: string | null = null;
   docInfo!: Doctor;
-  emptyTask: boolean = false;
+  emptyTask = false;
 
   // Corrected data structure to match WellnessPlan interface
   newPlan = {
@@ -152,7 +152,7 @@ export class AssignPlan implements OnInit {
     const newTrackerId = `tracker_${Date.now()}`;
     const newTracker = {
       id: newTrackerId,
-      track: selectedPlan.tasks.map((dayTasks: String[]) => [dayTasks[0], '2', '2']),
+      track: selectedPlan.tasks.map((dayTasks: string[]) => [dayTasks[0], '2', '2']),
     } as Tracker;
 
     const newProgressId = `progress_${Date.now()}`;

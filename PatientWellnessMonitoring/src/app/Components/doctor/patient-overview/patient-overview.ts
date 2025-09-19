@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule, NgFor } from '@angular/common';
 import { Observable } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
@@ -16,23 +16,23 @@ import { Patient } from '../../../Models/Patient';
   templateUrl: './patient-overview.html',
   styleUrl: './patient-overview.css',
 })
-export class PatientOverview {
+export class PatientOverview implements OnInit {
   route: ActivatedRoute = inject(ActivatedRoute);
   patientService = inject(PatientService);
   doctorService = inject(DoctorService);
   generalService = inject(GeneralService);
-  selectedPatient: string = '';
+  selectedPatient = '';
   wellnessPlans: WellnessPlan[] = [];
   progressRecord: Progres = {} as Progres;
   currentPatientWellnessPlan: WellnessPlan = {} as WellnessPlan;
   currentPlanTracker: string[][] | undefined = [];
-  noPlanFound: boolean = false;
+  noPlanFound = false;
   eachDayTasks: string[] = [];
   eachDayTracker: string[] = [];
   tasks: string[][] | undefined = [];
-  progressBarWidth: string = 'width:0%';
-  dayNumber: number = 0;
-  adherenceText: string = 'Not Yet Started';
+  progressBarWidth = 'width:0%';
+  dayNumber = 0;
+  adherenceText = 'Not Yet Started';
 
   ngOnInit() {
     this.route.queryParams.subscribe((params) => {
@@ -80,10 +80,10 @@ export class PatientOverview {
   getAdherencePercentage(dayNumber: number) {
     let totalTasks = 0,
       completedTasks = 0;
-    for (let i: number = 0; i < dayNumber; i++) {
+    for (let i = 0; i < dayNumber; i++) {
       totalTasks += this.currentPlanTracker![i].length - 1;
-      for (let j: number = 1; j < this.currentPlanTracker![i].length; j++) {
-        if (this.currentPlanTracker![i][j] == '1') {
+      for (let j = 1; j < this.currentPlanTracker![i].length; j++) {
+        if (this.currentPlanTracker![i][j] == '1' || this.currentPlanTracker![i][j] == '2') {
           completedTasks += 1;
         }
       }

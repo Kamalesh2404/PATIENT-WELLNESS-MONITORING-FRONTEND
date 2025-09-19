@@ -23,7 +23,7 @@ import { Doctor } from '../../../Models/Doctor';
   styleUrl: './signup.css',
 })
 export class Signup {
-  selectedForm: string = 'form1';
+  selectedForm = 'form1';
 
   userService = inject(Authentication);
 
@@ -73,7 +73,7 @@ export class Signup {
       if (exists) {
         this.msg = 'Doctor already exists!';
       } else {
-        let signupRequest = {
+        const signupRequest = {
           ...this.doctorSignUpForm.value,
           patientIds: [],
         } as SignUpDoctorModel;
@@ -97,7 +97,7 @@ export class Signup {
       if (exists) {
         this.msg = 'Patient already exists!';
       } else {
-        let signupRequest = {
+        const signupRequest = {
           ...this.patientSignUpForm.value,
           doctor: '0',
         } as SignUpPatientModel;

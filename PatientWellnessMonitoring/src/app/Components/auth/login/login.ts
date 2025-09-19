@@ -20,7 +20,7 @@ import { SignUpDoctorModel } from '../../../Models/SignUpDoctorModel';
   styleUrl: './login.css',
 })
 export class Login {
-  selectedForm: string = 'Form1';
+  selectedForm = 'Form1';
   msg = '';
   constructor(private http: HttpClient, private router: Router) {}
 

@@ -23,16 +23,16 @@ export class PatientTasks implements OnInit {
   generalService = inject(GeneralService);
   isSubmitted = false;
   tracker: Tracker = {} as Tracker;
-  patientId: string = '';
-  loading: boolean = true;
-  isSubmitting: boolean = false;
-  errorMessage: string = '';
+  patientId = '';
+  loading = true;
+  isSubmitting = false;
+  errorMessage = '';
   planAssignment: Progres = {} as Progres;
   wellnessPlan: WellnessPlan = {} as WellnessPlan;
   todaysTasks: string[] = [];
   taskCompletionStatus: string[] = [];
   today = this.getFormattedDate(new Date());
-  dayNumber: number = 0;
+  dayNumber = 0;
 
   ngOnInit() {
     this.patientDetails = JSON.parse(localStorage.getItem('currentPatient')!) as Patient;
@@ -76,7 +76,7 @@ export class PatientTasks implements OnInit {
           this.tracker = result;
           if (this.tracker && this.tracker.track) {
             const dailyTrack = this.tracker.track.find(
-              (t: String[]) => t[0] === this.dayNumber.toString()
+              (t: string[]) => t[0] === this.dayNumber.toString()
             );
             if (dailyTrack) {
               this.taskCompletionStatus = dailyTrack.slice(1).map(String);
@@ -119,7 +119,7 @@ export class PatientTasks implements OnInit {
     );
     const newDailyStatus = [this.dayNumber.toString(), ...this.taskCompletionStatus];
     const trackIndex = this.tracker.track.findIndex(
-      (t: String[]) => t[0] === this.dayNumber.toString()
+      (t: string[]) => t[0] === this.dayNumber.toString()
     );
     if (trackIndex !== -1) {
       this.tracker.track[trackIndex] = newDailyStatus;
