@@ -9,6 +9,9 @@ import {
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { Doctor } from '../../../Models/Doctor';
+import { SignUpPatientModel } from '../../../Models/SignUpPatientModel';
+import { SignUpDoctorModel } from '../../../Models/SignUpDoctorModel';
 
 @Component({
   selector: 'app-login',
@@ -17,7 +20,7 @@ import { HttpClient, HttpClientModule } from '@angular/common/http';
   styleUrl: './login.css',
 })
 export class Login {
-  selectedForm: string = 'Form1';
+  selectedForm = 'Form1';
   msg = '';
   constructor(private http: HttpClient, private router: Router) {}
 
@@ -38,7 +41,7 @@ export class Login {
   onDoctorSubmit() {
     const { mobile, password } = this.doctorLoginForm.value;
 
-    this.http.get<any[]>('http://localhost:3000/doctors').subscribe((users) => {
+    this.http.get<SignUpDoctorModel[]>('http://localhost:3000/doctors').subscribe((users) => {
       const user = users.find((u) => u.mobile === mobile && u.password === password);
 
       if (user) {
@@ -57,7 +60,7 @@ export class Login {
   onPatientSubmit() {
     const { mobile, password } = this.patientLoginForm.value;
 
-    this.http.get<any[]>('http://localhost:3000/patients').subscribe((users) => {
+    this.http.get<SignUpPatientModel[]>('http://localhost:3000/patients').subscribe((users) => {
       const user = users.find((u) => u.mobile === mobile && u.password === password);
 
       if (user) {

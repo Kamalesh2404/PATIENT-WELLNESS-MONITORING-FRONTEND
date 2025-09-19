@@ -6,6 +6,9 @@ import { PatientService } from '../../../Services/patient-service';
 import { GeneralService } from '../../../Services/general-service';
 import { Progres } from '../../../Models/Progress';
 import { Router } from '@angular/router';
+import { Patient } from '../../../Models/Patient';
+import { WellnessPlan } from '../../../Models/WellnessPlan';
+import { Tracker } from '../../../Models/Tracker';
 
 @Component({
   selector: 'app-patient-details',
@@ -14,27 +17,20 @@ import { Router } from '@angular/router';
   styleUrl: './patient-details.css',
 })
 export class PatientDetails implements OnInit {
-  patientsDetail: any;
+  patientsDetail: Patient = {} as Patient;
   patientProgress: Progres = {} as Progres;
-  wellnessPlanAssigned: any;
-  trackerDetails: any;
+  wellnessPlanAssigned: WellnessPlan[] = [];
+  trackerDetails: Tracker ={} as Tracker;
   router:Router = inject(Router)
-  
-
   docApi = inject(DoctorService);
   patApi = inject(PatientService);
   route = inject(ActivatedRoute);
   wellApi = inject(GeneralService);
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
-
     if (id) {
       this.patApi.getPatient().subscribe((data) => {
-        this.patientsDetail = data.filter((p: any) => p.id === id)[0]; //this api will return array of object if i put data[0] then it will filter only one array which is nt unseful
-        //error happened & fixed The correct way to filter the patient data is to call .filter() directly on the data array itself. After filtering, the result will still be an array, but with only one item. To get that single item, you can access the first element ([0]).
-        //This makes this.patientsDetail a single object, not an array.
-        //When you use the filter method, it always returns an array, even if it only finds one matching item.
-
+        this.patientsDetail = data.filter((p:Patient) => p.id === id)[0]; 
         console.log(this.patientsDetail);
       });
       this.patApi.getProgressByPatientId(id).subscribe((data) => {
@@ -47,20 +43,18 @@ export class PatientDetails implements OnInit {
     this.router.navigateByUrl(`doctor/patient-overview?patient=${this.patientsDetail.id}`)
     this.wellApi.getWellnessPlanById(id).subscribe((data) => {
       this.wellnessPlanAssigned = [data];
-      console.log(this.wellnessPlanAssigned);
     });
   }
 
   getTracker() {
-    this.wellApi.getTracker(this.patientProgress.trackerId).subscribe((data: any) => {
+    this.wellApi.getTracker(this.patientProgress.trackerId).subscribe((data: Tracker) => {
       this.trackerDetails = data;
-      console.log(this.trackerDetails);
     });
   }
 
 
-  getStatus(day: any) {
-    this.wellApi.getTracker(this.patientProgress.trackerId).subscribe((data: any) => {
+  getStatus(day: any ) {
+    this.wellApi.getTracker(this.patientProgress.trackerId).subscribe((data: Tracker) => {
       this.trackerDetails = data;
       console.log(`Getting status for day: ${day}`);
       console.log('Full tracker details:', this.trackerDetails);

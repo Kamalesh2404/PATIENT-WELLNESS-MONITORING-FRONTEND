@@ -14,6 +14,7 @@ import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { SignUpDoctorModel } from '../../../Models/SignUpDoctorModel';
 import { SignUpPatientModel } from '../../../Models/SignUpPatientModel';
+import { Doctor } from '../../../Models/Doctor';
 
 @Component({
   selector: 'app-signup',
@@ -22,7 +23,7 @@ import { SignUpPatientModel } from '../../../Models/SignUpPatientModel';
   styleUrl: './signup.css',
 })
 export class Signup {
-  selectedForm: string = 'form1';
+  selectedForm = 'form1';
 
   userService = inject(Authentication);
 
@@ -68,20 +69,17 @@ export class Signup {
 
     delete newDoctor.cpassword;
     this.userService.getDoctors().subscribe((users) => {
-      const exists = users.some((user: any) => user.mobile === newDoctor.mobile);
-
+      const exists = users.some((user) => user.mobile === newDoctor.mobile);
       if (exists) {
         this.msg = 'Doctor already exists!';
       } else {
-        let signupRequest = {
+        const signupRequest = {
           ...this.doctorSignUpForm.value,
           patientIds: [],
         } as SignUpDoctorModel;
         this.userService.addDoctor(signupRequest).subscribe(() => {
           this.msg = 'Doctor registered successfully!';
           // delete newDoctor.password;
-          
-
           this.doctorSignUpForm.reset();
         });
       }
@@ -95,20 +93,17 @@ export class Signup {
     const newPatient = this.patientSignUpForm.value;
     delete newPatient.cpassword;
     this.userService.getPatients().subscribe((users) => {
-      const exists = users.some((user: any) => user.mobile === newPatient.mobile);
-
+      const exists = users.some((user) => user.mobile === newPatient.mobile);
       if (exists) {
         this.msg = 'Patient already exists!';
       } else {
-        let signupRequest = {
+        const signupRequest = {
           ...this.patientSignUpForm.value,
           doctor: '0',
         } as SignUpPatientModel;
         this.userService.addPatient(signupRequest).subscribe({
           next: () => {
             this.msg = 'Patient registered successfully!';
-            // delete newPatient.password;
-
             this.patientSignUpForm.reset();
           },
         });
