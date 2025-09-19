@@ -9,6 +9,7 @@ import {
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { Doctor } from '../../../Models/Doctor';
 import { SignUpPatientModel } from '../../../Models/SignUpPatientModel';
 import { SignUpDoctorModel } from '../../../Models/SignUpDoctorModel';
 
@@ -19,7 +20,7 @@ import { SignUpDoctorModel } from '../../../Models/SignUpDoctorModel';
   styleUrl: './login.css',
 })
 export class Login {
-  selectedForm: string = 'Form1';
+  selectedForm = 'Form1';
   msg = '';
   constructor(private http: HttpClient, private router: Router) {}
 
