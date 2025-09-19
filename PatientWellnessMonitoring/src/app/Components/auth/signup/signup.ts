@@ -68,7 +68,7 @@ export class Signup {
 
     delete newDoctor.cpassword;
     this.userService.getDoctors().subscribe((users) => {
-      const exists = users.some((user: any) => user.mobile === newDoctor.mobile);
+      const exists = users.some((user: SignUpDoctorModel) => user.mobile === newDoctor.mobile);
 
       if (exists) {
         this.msg = 'Doctor already exists!';
@@ -95,7 +95,7 @@ export class Signup {
     const newPatient = this.patientSignUpForm.value;
     delete newPatient.cpassword;
     this.userService.getPatients().subscribe((users) => {
-      const exists = users.some((user: any) => user.mobile === newPatient.mobile);
+      const exists = users.some((user: SignUpPatientModel) => user.mobile === newPatient.mobile);
 
       if (exists) {
         this.msg = 'Patient already exists!';

@@ -9,6 +9,8 @@ import {
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { SignUpPatientModel } from '../../../Models/SignUpPatientModel';
+import { SignUpDoctorModel } from '../../../Models/SignUpDoctorModel';
 
 @Component({
   selector: 'app-login',
@@ -38,13 +40,13 @@ export class Login {
   onDoctorSubmit() {
     const { mobile, password } = this.doctorLoginForm.value;
 
-    this.http.get<any[]>('http://localhost:3000/doctors').subscribe((users) => {
+    this.http.get<SignUpDoctorModel[]>('http://localhost:3000/doctors').subscribe((users) => {
       const user = users.find((u) => u.mobile === mobile && u.password === password);
 
       if (user) {
         this.msg = 'Login successful!';
-        delete user.password;
-        localStorage.setItem('currentDoctor', JSON.stringify(user));
+        const {password, ...userWithoutPassword} = user;
+        localStorage.setItem('currentDoctor', JSON.stringify(userWithoutPassword));
         setTimeout(() => {
           this.router.navigate(['doctor']);
         }, 500);
@@ -57,13 +59,13 @@ export class Login {
   onPatientSubmit() {
     const { mobile, password } = this.patientLoginForm.value;
 
-    this.http.get<any[]>('http://localhost:3000/patients').subscribe((users) => {
+    this.http.get<SignUpPatientModel[]>('http://localhost:3000/patients').subscribe((users) => {
       const user = users.find((u) => u.mobile === mobile && u.password === password);
 
       if (user) {
         this.msg = 'Login successful!';
-        delete user.password;
-        localStorage.setItem('currentPatient', JSON.stringify(user));
+        const {password, ...userWithoutPassword} = user;
+        localStorage.setItem('currentPatient', JSON.stringify(userWithoutPassword));
         setTimeout(() => {
           this.router.navigate(['patient']);
         }, 500);
