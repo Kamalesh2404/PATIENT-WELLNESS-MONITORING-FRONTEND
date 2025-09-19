@@ -20,8 +20,10 @@
               {{ task }}
               @if(eachDayTracker[j] == "1"){
               <span class="text-[10px] text-green-500">Completed</span>
+              }@else if(eachDayTracker[j] == "2"){
+              <span class="text-[10px] text-blue-500">Not Started</span>
               }@else{
-              <span class="text-[10px] text-red-500">Not Completed</span>
+                <span class="text-[10px] text-red-500">Not Completed</span>
               }
             </h3>
           </div>
