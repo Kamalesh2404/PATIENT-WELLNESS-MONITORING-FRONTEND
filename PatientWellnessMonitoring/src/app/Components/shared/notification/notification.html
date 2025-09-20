@@ -1,4 +1,6 @@
-<div class="container p-5 flex flex-col align-top h-[70vh] w-[60vw] my-20 mx-auto bg-[#ebe6d5] shadow-2xl rounded-2xl">
+<div
+  class="container p-5 flex flex-col align-top h-[70vh] w-[60vw] my-20 mx-auto bg-[#ebe6d5] shadow-2xl rounded-2xl overflow-scroll"
+>
   <h2 class="text-lg text-[#00B050] font-bold mb-4 text-center">Notifications</h2>
 
   <div *ngIf="notification.length > 0" class="space-y-3">
@@ -6,11 +8,18 @@
       <p class="text-lg text-black">
         <strong class="text-[#00B050]">Message:</strong> {{ note.description }}
       </p>
-      <p><span class="text-red-500">Patient Id</span> :  {{ note.patientId }} <span class="text-red-500">Doctor Id</span> : {{ note.doctorId }}</p>
+      <p>
+        @if(patientDetails != "0"){
+        <span class="text-red-500">Doctor Id</span> : {{ note.doctorId }}
+        }@else{
+        <span class="text-red-500">Patient Id</span> : {{ note.patientId }}
+        }
+      </p>
     </div>
   </div>
 
   <div *ngIf="notification.length === 0" class="text-center text-gray-600">
     No notifications found.
   </div>
+  <p class="text-center text-sm mt-2">{{ msg }}</p>
 </div>

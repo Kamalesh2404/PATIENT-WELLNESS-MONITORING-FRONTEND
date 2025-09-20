@@ -3,7 +3,7 @@ export interface SignUpPatientModel{
   lname:string;
   age:number;
   mobile:string;
-  password:string;
+  password?:string;
   medicalHistory:string | null;
   doctor:string
 }

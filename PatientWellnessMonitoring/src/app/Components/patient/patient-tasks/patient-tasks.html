@@ -51,10 +51,11 @@
 
   <button
     (click)="submitTasks()"
-    [disabled]="isSubmitting"
+    [disabled]="isSubmitting || !loading && !errorMessage && todaysTasks.length === 0 || isSubmitted || errorMessage"
     class="w-full mt-6 bg-black hover:bg-white text-amber-200 hover:text-black font-bold py-3 px-6 rounded-xl transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed border-2 border-amber-200"
   >
     <span *ngIf="isSubmitting">Submitting...</span>
     <span *ngIf="!isSubmitting">Submit Daily Tasks</span>
   </button>
+  
 </div>
