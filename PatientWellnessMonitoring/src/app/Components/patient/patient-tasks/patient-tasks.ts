@@ -53,6 +53,7 @@ export class PatientTasks implements OnInit {
           this.planAssignment = result[0];
 
           if (!this.planAssignment) {
+            
             throw new Error('No wellness plan has been assigned to you.');
           }
           this.dayNumber = this.getDateDifference(this.planAssignment.assignedDate, this.today) + 1;
@@ -82,7 +83,6 @@ export class PatientTasks implements OnInit {
               this.taskCompletionStatus = dailyTrack.slice(1).map(String);
             } else {
               this.taskCompletionStatus = new Array(this.todaysTasks.length).fill('0');
-              console.log(this.taskCompletionStatus);
             }
           } else {
             this.tracker = { id: this.planAssignment.trackerId, track: [] };

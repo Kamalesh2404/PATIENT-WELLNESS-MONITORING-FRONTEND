@@ -35,8 +35,6 @@ export class DoctorProfileEdit {
   loadDoctor() {
     
     this.doctorService.getDoctorById(this.doctorDetails.id).subscribe(data => {
-      console.log(data);
-      
       this.profileForm.patchValue(data);
       this.profileForm.disable();
 
@@ -50,8 +48,6 @@ export class DoctorProfileEdit {
   onEdit(){
     this.isEditing = true;
     this.profileForm.get('mobile')?.enable();
-   
-    console.log("Edit button clicked");
 
   }
   onSubmit() {

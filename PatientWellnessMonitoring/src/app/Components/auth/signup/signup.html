@@ -44,7 +44,13 @@
         class="col-span-2 text-red-500 text-xs"
         *ngIf="patientSignUpForm.get('fname')?.invalid && patientSignUpForm.get('fname')?.touched"
       >
-        First Name is required
+        First Name is Invalid
+      </div>
+      <div
+        class="col-span-2 text-red-500 text-xs"
+        *ngIf="patientSignUpForm.get('lname')?.invalid && patientSignUpForm.get('lname')?.touched"
+      >
+        Last Name is Invalid
       </div>
 
       <!-- Age + Mobile -->
@@ -100,7 +106,7 @@
           patientSignUpForm.get('password')?.invalid && patientSignUpForm.get('password')?.touched
         "
       >
-        Password is required
+        Password is Invalid
       </div>
       <div
         class="col-span-2 text-red-500 text-xs"
@@ -108,7 +114,7 @@
           patientSignUpForm.get('cpassword')?.invalid && patientSignUpForm.get('cpassword')?.touched
         "
       >
-        Confirm Password is required
+        Confirm Password is Invalid
       </div>
       
       <div 
@@ -164,7 +170,13 @@
         class="col-span-2 text-red-500 text-xs"
         *ngIf="doctorSignUpForm.get('fname')?.invalid && doctorSignUpForm.get('fname')?.touched"
       >
-        First Name is required
+        First Name is Invalid
+      </div>
+       <div
+        class="col-span-2 text-red-500 text-xs"
+        *ngIf="patientSignUpForm.get('lname')?.invalid && patientSignUpForm.get('lname')?.touched"
+      >
+        Last Name is Invalid
       </div>
 
       <!-- Total Experience -->
@@ -222,7 +234,7 @@
           doctorSignUpForm.get('password')?.invalid && doctorSignUpForm.get('password')?.touched
         "
       >
-        Password is required
+        Invalid Password
       </div>
       <div
         class="col-span-2 text-red-500 text-xs"
@@ -230,7 +242,7 @@
           doctorSignUpForm.get('cpassword')?.invalid && doctorSignUpForm.get('cpassword')?.touched
         "
       >
-        Confirm Password is required
+        Invalid Confirm Password
       </div>
 
       <div 
