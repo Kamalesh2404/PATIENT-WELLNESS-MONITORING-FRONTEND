@@ -22,6 +22,45 @@
       "password": "Aryan1",
       "medicalHistory": "qwertyuiop",
       "doctor": "9ebd"
+    },
+    {
+      "id": "5d66",
+      "fname": "Aryan",
+      "lname": "Goel",
+      "age": 20,
+      "mobile": "1234567890",
+      "password": "Aryan1",
+      "medicalHistory": "qwertyuiop",
+      "doctor": "0"
+    },
+    {
+      "id": "5d65",
+      "fname": "Aryan",
+      "lname": "Goel",
+      "age": 20,
+      "mobile": "1234567890",
+      "password": "Aryan1",
+      "medicalHistory": "qwertyuiop",
+      "doctor": "0"
+    },
+    {
+      "id": "5d64",
+      "fname": "Aryan",
+      "lname": "Goel",
+      "age": 20,
+      "mobile": "1234567890",
+      "password": "Aryan1",
+      "medicalHistory": "qwertyuiop",
+      "doctor": "0"
+    },{
+      "id": "5d63",
+      "fname": "Aryan",
+      "lname": "Goel",
+      "age": 20,
+      "mobile": "1234567890",
+      "password": "Aryan1",
+      "medicalHistory": "qwertyuiop",
+      "doctor": "0"
     }
   ],
   "wellnessPlans": [

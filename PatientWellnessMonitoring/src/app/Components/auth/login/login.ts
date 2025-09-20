@@ -15,7 +15,7 @@ import { catchError, throwError } from 'rxjs';
 
 @Component({
   selector: 'app-login',
-  imports: [FormsModule, ReactiveFormsModule, CommonModule, HttpClientModule, RouterLink],
+  imports: [FormsModule, ReactiveFormsModule, CommonModule, HttpClientModule],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })

@@ -17,7 +17,7 @@ import { SignUpPatientModel } from '../../../Models/SignUpPatientModel';
 
 @Component({
   selector: 'app-signup',
-  imports: [FormsModule, ReactiveFormsModule, CommonModule, HttpClientModule, RouterLink],
+  imports: [FormsModule, ReactiveFormsModule, CommonModule, HttpClientModule],
   templateUrl: './signup.html',
   styleUrl: './signup.css',
 })
