@@ -1,6 +1,6 @@
-import { Component, inject } from '@angular/core';
-import { CommonModule, NgFor } from '@angular/common';
-import { Observable } from 'rxjs';
+import { Component, inject, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Observable, throwError } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
 import { DoctorService } from '../../../Services/doctor-service';
 import { PatientService } from '../../../Services/patient-service';
@@ -8,7 +8,8 @@ import { GeneralService } from '../../../Services/general-service';
 import { Tracker } from '../../../Models/Tracker';
 import { Progres } from '../../../Models/Progress';
 import { WellnessPlan } from '../../../Models/WellnessPlan';
-import { Patient } from '../../../Models/Patient';
+import { catchError, switchMap, tap } from 'rxjs/operators';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-patient-overview',
@@ -16,83 +17,124 @@ import { Patient } from '../../../Models/Patient';
   templateUrl: './patient-overview.html',
   styleUrl: './patient-overview.css',
 })
-export class PatientOverview {
+export class PatientOverview implements OnInit {
   route: ActivatedRoute = inject(ActivatedRoute);
   patientService = inject(PatientService);
   doctorService = inject(DoctorService);
   generalService = inject(GeneralService);
-  selectedPatient: string = '';
+  selectedPatient = '';
   wellnessPlans: WellnessPlan[] = [];
   progressRecord: Progres = {} as Progres;
   currentPatientWellnessPlan: WellnessPlan = {} as WellnessPlan;
   currentPlanTracker: string[][] | undefined = [];
-  noPlanFound: boolean = false;
+  noPlanFound = false;
   eachDayTasks: string[] = [];
   eachDayTracker: string[] = [];
   tasks: string[][] | undefined = [];
-  progressBarWidth: string = 'width:0%';
-  dayNumber: number = 0;
-  adherenceText: string = 'Not Yet Started';
+  progressBarWidth = 'width:0%';
+  dayNumber = 0;
+  adherenceText = 'Not Yet Started';
+  msg = ''; // Unified message variable
 
   ngOnInit() {
     this.route.queryParams.subscribe((params) => {
       this.selectedPatient = params['patient'];
+      if (!this.selectedPatient) {
+        this.msg = 'No patient selected. Please navigate from the dashboard.';
+        return;
+      }
       this.getPlanProgress(this.selectedPatient);
     });
   }
 
   getPlanProgress(patientId: string) {
-    this.patientService.getProgressByPatientId(patientId).subscribe({
-      next: (result: Progres[]) => {
-        this.progressRecord = result[0];
-        console.log(this.progressRecord);
-
-        if (this.getDaysDifference(this.progressRecord.endDate) > 0) {
+    this.msg = '';
+    this.patientService
+      .getProgressByPatientId(patientId)
+      .pipe(
+        tap((result: Progres[]) => {
+          if (!result || result.length === 0) {
+            throw new Error('No wellness plan has been assigned to this patient.');
+          }
+          this.progressRecord = result[0];
+          if (this.getDaysDifference(this.progressRecord.endDate) > 0) {
+            this.noPlanFound = true;
+            this.msg = 'The assigned wellness plan has already expired.';
+            throw new Error('Plan expired.');
+          }
+        }),
+        switchMap(() => this.generalService.getWellnessPlanById(this.progressRecord.planId)),
+        tap((result: WellnessPlan) => {
+          if (!result) {
+            throw new Error('Assigned wellness plan not found.');
+          }
+          this.currentPatientWellnessPlan = result;
+          this.tasks = this.currentPatientWellnessPlan.tasks;
+          this.dayNumber =
+            this.getDaysDifference(this.progressRecord.assignedDate) >
+            this.currentPatientWellnessPlan.days
+              ? this.currentPatientWellnessPlan.days
+              : this.getDaysDifference(this.progressRecord.assignedDate);
+          this.progressBarWidth = `width:${
+            (this.dayNumber / this.currentPatientWellnessPlan.days) * 100
+          }%;`;
+        }),
+        switchMap(() => this.generalService.getTracker(this.progressRecord.trackerId)),
+        tap((result: Tracker) => {
+          if (!result) {
+            throw new Error('Tracker data not found.');
+          }
+          this.currentPlanTracker = result.track;
+          this.getAdherencePercentage(this.dayNumber);
+        }),
+        catchError((error: HttpErrorResponse | Error) => {
           this.noPlanFound = true;
-        } else {
-          this.generalService.getTracker(this.progressRecord.trackerId).subscribe({
-            next: (result: Tracker) => {
-              this.currentPlanTracker = result.track;
-            },
-          });
-          this.generalService.getWellnessPlanById(this.progressRecord.planId).subscribe({
-            next: (result: WellnessPlan) => {
-              this.currentPatientWellnessPlan = result;
-
-              this.tasks = this.currentPatientWellnessPlan.tasks;
-
-              this.dayNumber =
-                this.getDaysDifference(this.progressRecord.assignedDate) >
-                this.currentPatientWellnessPlan.days
-                  ? this.currentPatientWellnessPlan.days
-                  : this.getDaysDifference(this.progressRecord.assignedDate);
-              this.getAdherencePercentage(this.dayNumber);
-              this.progressBarWidth = `width:${
-                (this.dayNumber / this.currentPatientWellnessPlan.days) * 100
-              }%;`;
-            },
-          });
-        }
-      },
-    });
+          this.msg =
+            error instanceof HttpErrorResponse
+              ? 'Failed to connect to the server. Please try again later.'
+              : error.message;
+          console.error('An error occurred:', error);
+          return throwError(() => error);
+        })
+      )
+      .subscribe({
+        next: () => {
+          this.msg = 'Patient data loaded successfully.';
+        },
+        error: (err) => {
+        },
+      });
   }
 
   getAdherencePercentage(dayNumber: number) {
-    let totalTasks = 0,
-      completedTasks = 0;
-    for (let i: number = 0; i < dayNumber; i++) {
-      totalTasks += this.currentPlanTracker![i].length - 1;
-      for (let j: number = 1; j < this.currentPlanTracker![i].length; j++) {
-        if (this.currentPlanTracker![i][j] == '1') {
-          completedTasks += 1;
+    if (!this.currentPlanTracker) {
+      return '0';
+    }
+
+    let totalTasks = 0;
+    let completedTasks = 0;
+
+    for (let i = 0; i < dayNumber; i++) {
+      if (this.currentPlanTracker[i]) {
+        totalTasks += this.currentPlanTracker[i].length - 1;
+        for (let j = 1; j < this.currentPlanTracker[i].length; j++) {
+          if (this.currentPlanTracker[i][j] === '1') {
+            completedTasks += 1;
+          }
         }
       }
     }
-    if (!isNaN((completedTasks / totalTasks) * 100)) {
-      this.adherenceText = `${((completedTasks / totalTasks) * 100).toFixed(2)}%`;
+
+    if (totalTasks === 0) {
+      this.adherenceText = 'No tasks recorded yet';
+      return '0';
     }
-    return `${(completedTasks / totalTasks) * 100}`;
+
+    const adherencePercentage = (completedTasks / totalTasks) * 100;
+    this.adherenceText = `${adherencePercentage.toFixed(2)}%`;
+    return `${adherencePercentage}`;
   }
+
   getDaysDifference(dateString: string): number {
     const today = new Date();
     const assignedDate = new Date(dateString);

@@ -1,5 +1,5 @@
 export interface WellnessPlan {
-  id: string;
+  id?: string;
   planName: string;
   days: number;
   tasks: string[][];
