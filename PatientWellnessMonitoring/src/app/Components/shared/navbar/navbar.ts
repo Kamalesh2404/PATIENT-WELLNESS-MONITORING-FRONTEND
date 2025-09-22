@@ -35,7 +35,7 @@ export class Navbar {
         },
       });
     }
-  }
+  } 
   ngOnInit() {
     this.patientDetails = JSON.parse(localStorage.getItem('currentPatient')!) || '0';
     this.doctorDetails = JSON.parse(localStorage.getItem('currentDoctor')!) || '0';
