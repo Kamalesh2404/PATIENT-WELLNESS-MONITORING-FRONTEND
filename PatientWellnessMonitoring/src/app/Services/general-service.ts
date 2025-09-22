@@ -1,17 +1,32 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { Inject, inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { WellnessPlan } from '../Models/WellnessPlan';
 import { NotificationModel } from '../Models/NotificationModel';
 import { Tracker } from '../Models/Tracker';
 import { Progres } from '../Models/Progress';
+import { forkJoin } from 'rxjs';
+import { Authentication } from './authentication';
 
 @Injectable({
   providedIn: 'root',
 })
 export class GeneralService {
   http = inject(HttpClient);
+  authenticationService= inject(Authentication);
   private api = 'http://localhost:3000';
+
+  checkNumber(mobile: string): Promise<boolean>{
+    return new Promise((resolve) => {
+    forkJoin({
+      doctors: this.authenticationService.getDoctors(),
+      patients: this.authenticationService.getPatients()
+    }).subscribe(({ doctors, patients }) => {
+      const exists = doctors.some(doc => doc.mobile === mobile) || patients.some(pat => pat.mobile === mobile);
+      resolve(exists);
+    });
+  });
+  }
 
   getWellnessPlanById(id: string): Observable<WellnessPlan> {
     return this.http.get<WellnessPlan>(`${this.api}/wellnessPlans/${id}`);

@@ -9,7 +9,8 @@ import {
   AbstractControl,
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { Authentication } from '../../../Services/authentication';
+import { Authentication} from '../../../Services/authentication';
+import {GeneralService} from '../../../Services/general-service';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule, HttpErrorResponse } from '@angular/common/http';
 import { SignUpDoctorModel } from '../../../Models/SignUpDoctorModel';
@@ -24,6 +25,7 @@ import { SignUpPatientModel } from '../../../Models/SignUpPatientModel';
 export class Signup {
   selectedForm = 'form1';
   userService = inject(Authentication);
+  generalService = inject(GeneralService);
   constructor(private router: Router) {}
 
   doctorSignUpForm = new FormGroup(
@@ -69,36 +71,28 @@ export class Signup {
     const newDoctor = this.doctorSignUpForm.value;
     delete newDoctor.cpassword;
 
-    this.userService.getDoctors().subscribe({
-      next: (users) => {
-        const exists = users.some((user) => user.mobile === newDoctor.mobile);
-        if (exists) {
-          this.msg = 'Doctor with this mobile number already exists!';
-        } else {
-          const signupRequest = {
-            ...this.doctorSignUpForm.value,
-            patientIds: [],
-          } as SignUpDoctorModel;
-          this.userService.addDoctor(signupRequest).subscribe({
-            next: () => {
-              this.msg = 'Doctor registered successfully!';
-              this.doctorSignUpForm.reset();
-            },
-            error: (err: HttpErrorResponse) => {
-              this.msg = `Failed to register doctor. Error: ${err.message}`;
-              console.error(err);
-            },
-          });
-        }
-      },
-      error: (err: HttpErrorResponse) => {
-        this.msg = `Failed to check for existing doctors. Error: ${err.message}`;
-        console.error(err);
-      },
+    this.generalService.checkNumber(newDoctor.mobile!).then((exists) => {
+      if (exists) {
+        this.msg = 'Mobile number already registered!';
+      } else {
+        const signupRequest = {
+          ...this.doctorSignUpForm.value,
+          patientIds: [],
+        } as SignUpDoctorModel;
+
+        this.userService.addDoctor(signupRequest).subscribe({
+          next: () => {
+            this.msg = 'Doctor registered successfully!';
+            this.doctorSignUpForm.reset();
+          },
+          error: (err: HttpErrorResponse) => {
+            this.msg = `Failed to register doctor. Error: ${err.message}`;
+            console.error(err);
+          },
+        });
+      }
     });
   }
-
-  ngOnChange() {}
 
   onPatientSubmit() {
     if (!this.patientSignUpForm.valid) {
@@ -109,35 +103,29 @@ export class Signup {
     const newPatient = this.patientSignUpForm.value;
     delete newPatient.cpassword;
 
-    this.userService.getPatients().subscribe({
-      next: (users) => {
-        const exists = users.some((user) => user.mobile === newPatient.mobile);
-        if (exists) {
-          this.msg = 'Patient with this mobile number already exists!';
-        } else {
-          const signupRequest = {
-            ...this.patientSignUpForm.value,
-            doctor: '0',
-          } as SignUpPatientModel;
+    this.generalService.checkNumber(newPatient.mobile!).then((exists) => {
+      if (exists) {
+        this.msg = 'Mobile number already registered!';
+      } else {
+        const signupRequest = {
+          ...this.patientSignUpForm.value,
+          doctor: '0',
+        } as SignUpPatientModel;
 
-          this.userService.addPatient(signupRequest).subscribe({
-            next: () => {
-              this.msg = 'Patient registered successfully!';
-              this.patientSignUpForm.reset();
-            },
-            error: (err: HttpErrorResponse) => {
-              this.msg = `Failed to register patient. Error: ${err.message}`;
-              console.error(err);
-            },
-          });
-        }
-      },
-      error: (err: HttpErrorResponse) => {
-        this.msg = `Failed to check for existing patients. Error: ${err.message}`;
-        console.error(err);
-      },
+        this.userService.addPatient(signupRequest).subscribe({
+          next: () => {
+            this.msg = 'Patient registered successfully!';
+            this.patientSignUpForm.reset();
+          },
+          error: (err: HttpErrorResponse) => {
+            this.msg = `Failed to register patient. Error: ${err.message}`;
+            console.error(err);
+          },
+        });
+      }
     });
   }
+
 
   toLogInPage() {
     this.router.navigate(['auth/login']);
