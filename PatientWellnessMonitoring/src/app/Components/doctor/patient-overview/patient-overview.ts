@@ -33,7 +33,7 @@ export class PatientOverview implements OnInit {
   tasks: string[][] | undefined = [];
   progressBarWidth = 'width:0%';
   dayNumber = 0;
-  adherenceText = 'Not Yet Started';
+  adherenceText = 0;
   msg = ''; // Unified message variable
 
   ngOnInit() {
@@ -126,13 +126,13 @@ export class PatientOverview implements OnInit {
     }
 
     if (totalTasks === 0) {
-      this.adherenceText = 'No tasks recorded yet';
-      return '0';
+      this.adherenceText = 0;
+      return 0;
     }
 
     const adherencePercentage = (completedTasks / totalTasks) * 100;
-    this.adherenceText = `${adherencePercentage.toFixed(2)}%`;
-    return `${adherencePercentage}`;
+    this.adherenceText = parseFloat(adherencePercentage.toFixed(2));
+    return adherencePercentage;
   }
 
   getDaysDifference(dateString: string): number {
