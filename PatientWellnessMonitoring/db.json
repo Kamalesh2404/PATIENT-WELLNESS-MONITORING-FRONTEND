@@ -31,6 +31,16 @@
       "password": "baby@2",
       "medicalHistory": "Nothing",
       "doctor": "dc67"
+    },
+    {
+      "id": "1e45",
+      "fname": "Aryan",
+      "lname": "Goel",
+      "age": 22,
+      "mobile": "9876543712",
+      "password": "aryan@2",
+      "medicalHistory": "No",
+      "doctor": "0"
     }
   ],
   "wellnessPlans": [

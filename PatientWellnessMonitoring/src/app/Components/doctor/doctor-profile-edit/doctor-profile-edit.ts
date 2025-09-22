@@ -54,7 +54,7 @@ export class DoctorProfileEdit {
 
       this.doctorService.updateDoctor(this.doctorDetails.id, updatedDoctor).subscribe(() => {
         console.log('Doctor profile updated successfully');
-        localStorage.setItem('currentDoctor', JSON.stringify(updatedDoctor));
+        localStorage.setItem('currentDoctor', JSON.stringify(this.doctorDetails));
         this.router.navigate(['doctor']);
         this.loadDoctor();
         console.log(this.profileForm.value);
