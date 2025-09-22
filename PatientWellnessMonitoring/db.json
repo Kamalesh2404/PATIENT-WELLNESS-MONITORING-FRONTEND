@@ -10,6 +10,28 @@
       "patientIds": [
         "5d67"
       ]
+    },
+    {
+      "id": "e2aa",
+      "fname": "mahesh",
+      "lname": "royal",
+      "totalExperience": 1,
+      "mobile": "9618479458",
+      "password": "mahi@1",
+      "patientIds": [
+        "336c"
+      ]
+    },
+    {
+      "id": "2c76",
+      "fname": "Aryan",
+      "lname": "Goel",
+      "totalExperience": 1,
+      "mobile": "9876543216",
+      "password": "aryan@1",
+      "patientIds": [
+        "1fca"
+      ]
     }
   ],
   "patients": [
@@ -22,6 +44,26 @@
       "password": "Aryan1",
       "medicalHistory": "qwertyuiop",
       "doctor": "9ebd"
+    },
+    {
+      "id": "336c",
+      "fname": "babitha",
+      "lname": "raju",
+      "age": 25,
+      "mobile": "9867654326",
+      "password": "raju@1",
+      "medicalHistory": "no",
+      "doctor": "e2aa"
+    },
+    {
+      "id": "1fca",
+      "fname": "kusuma",
+      "lname": "kumari",
+      "age": 21,
+      "mobile": "9876543872",
+      "password": "kusuma@2",
+      "medicalHistory": "Nothing",
+      "doctor": "2c76"
     }
   ],
   "wellnessPlans": [
@@ -51,6 +93,45 @@
           "Drink 4L water"
         ]
       ]
+    },
+    {
+      "id": "24b4",
+      "planName": "aryan",
+      "days": 1,
+      "tasks": [
+        [
+          "1",
+          "walking 10 minutes",
+          "Eat Apple"
+        ]
+      ]
+    },
+    {
+      "id": "b542",
+      "planName": "kusuma",
+      "days": 4,
+      "tasks": [
+        [
+          "1",
+          "Meditation 10 minutes",
+          "walking"
+        ],
+        [
+          "2",
+          "Yoga",
+          "Drink water "
+        ],
+        [
+          "3",
+          "sleep 8 hours daily",
+          "Eat Fruits"
+        ],
+        [
+          "4",
+          "Eat Banana",
+          "Drink coconut water"
+        ]
+      ]
     }
   ],
   "tracker": [
@@ -61,6 +142,41 @@
           "1",
           "1",
           "0"
+        ],
+        [
+          "2",
+          "2",
+          "2"
+        ],
+        [
+          "3",
+          "2",
+          "2"
+        ],
+        [
+          "4",
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "id": "tracker_1758449090797",
+      "track": [
+        [
+          "1",
+          "1",
+          "1"
+        ]
+      ]
+    },
+    {
+      "id": "tracker_1758462905017",
+      "track": [
+        [
+          "1",
+          "1",
+          "1"
         ],
         [
           "2",
@@ -89,6 +205,24 @@
       "planId": "add7",
       "doctorId": "9ebd",
       "trackerId": "tracker_1758369118314"
+    },
+    {
+      "id": "progress_1758449090797",
+      "assignedDate": "2025-09-21",
+      "endDate": "2025-09-22",
+      "patientId": "336c",
+      "planId": "24b4",
+      "doctorId": "e2aa",
+      "trackerId": "tracker_1758449090797"
+    },
+    {
+      "id": "progress_1758462905017",
+      "assignedDate": "2025-09-21",
+      "endDate": "2025-09-25",
+      "patientId": "1fca",
+      "planId": "b542",
+      "doctorId": "2c76",
+      "trackerId": "tracker_1758462905017"
     }
   ],
   "notifications": [
@@ -96,6 +230,20 @@
       "id": "60ab",
       "patientId": "5d67",
       "doctorId": "9ebd",
+      "description": "New Wellness Plan Assigned",
+      "isSeen": true
+    },
+    {
+      "id": "a576",
+      "patientId": "336c",
+      "doctorId": "e2aa",
+      "description": "New Wellness Plan Assigned",
+      "isSeen": true
+    },
+    {
+      "id": "781c",
+      "patientId": "1fca",
+      "doctorId": "2c76",
       "description": "New Wellness Plan Assigned",
       "isSeen": true
     }
