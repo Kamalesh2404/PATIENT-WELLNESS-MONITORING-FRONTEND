@@ -53,6 +53,7 @@ export class PatientTasks implements OnInit {
           this.planAssignment = result[0];
 
           if (!this.planAssignment) {
+
             throw new Error('No wellness plan has been assigned to you.');
           }
           this.dayNumber = this.getDateDifference(this.planAssignment.assignedDate, this.today) + 1;
@@ -65,6 +66,8 @@ export class PatientTasks implements OnInit {
           }
           if (this.wellnessPlan.tasks.length >= this.dayNumber) {
             this.todaysTasks = this.wellnessPlan.tasks[this.dayNumber - 1].slice(1);
+            console.log(this.todaysTasks);
+
           } else {
             this.todaysTasks = [];
           }
@@ -82,7 +85,6 @@ export class PatientTasks implements OnInit {
               this.taskCompletionStatus = dailyTrack.slice(1).map(String);
             } else {
               this.taskCompletionStatus = new Array(this.todaysTasks.length).fill('0');
-              console.log(this.taskCompletionStatus);
             }
           } else {
             this.tracker = { id: this.planAssignment.trackerId, track: [] };
@@ -131,11 +133,21 @@ export class PatientTasks implements OnInit {
         this.isSubmitting = false;
         this.isSubmitted = true;
         this.errorMessage = 'Tasks submitted successfully! No tasks left for today.';
+        console.log(this.patientDetails);
+        
         this.generalService.setNotification(
           this.patientDetails!.id,
           this.patientDetails!.doctor,
           `Task submitted for ${this.today}`
-        );
+        ).subscribe({
+          next: element => {
+
+          }
+          , error: error => {
+            console.log("Error saving a notification");
+            
+          }
+        });
       },
       error: (err) => {
         this.isSubmitting = false;

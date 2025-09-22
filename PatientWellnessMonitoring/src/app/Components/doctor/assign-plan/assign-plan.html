@@ -1,13 +1,13 @@
 <div class="container mx-auto p-8 bg-[#ebe6d5] shadow-lg rounded-xl my-20 w-[60vw]">
   <h3 class="text-4xl font-bold text-center text-black mb-6">
-    Assigning wellness plan to patient {{ patientDetail?.fname }}
+    Assigning wellness plan to patient {{ patientDetail.fname }}
   </h3>
 
   <div class="text-[20px] text-black space-y-2 mb-6">
-    <p><b>Name:</b> {{ patientDetail?.fname }} {{ patientDetail?.lname }}</p>
-    <p><b>Age:</b> {{ patientDetail?.age }}</p>
-    <p><b>Medical History:</b> {{ patientDetail?.medicalHistory }}</p>
-    <p><b>Contact:</b> {{ patientDetail?.mobile }}</p>
+    <p><b>Name:</b> {{ patientDetail.fname }} {{ patientDetail.lname }}</p>
+    <p><b>Age:</b> {{ patientDetail.age }}</p>
+    <p><b>Medical History:</b> {{ patientDetail.medicalHistory }}</p>
+    <p><b>Contact:</b> {{ patientDetail.mobile }}</p>
   </div>
 
   <hr class="my-6 border-gray-400" />
@@ -108,4 +108,5 @@
       </div>
     </div>
   }
+  <p class="text-center text-sm mt-2">{{ msg }}</p>
 </div>

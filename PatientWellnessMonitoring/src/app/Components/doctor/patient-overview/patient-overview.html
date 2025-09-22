@@ -1,7 +1,13 @@
 <div class="container p-5 flex flex-col align-top h-[70vh] w-[60vw] my-20 mx-auto bg-[#ebe6d5]">
   <h1 class="text-center text-4xl">Patient Overview</h1>
   <h1 class="text-center text-4xl my-3">
-    Adherence : <span class="text-center text-4xl my-3 text-green-500">{{ adherenceText }}</span>
+    Adherence : @if(adherenceText =="Not Yet Started " ){
+    <span class="text-center text-4xl my-3 text-green-500">{{ adherenceText }}</span>
+    }@else if(adherenceText > "50"){
+    <span class="text-center text-4xl my-3 text-green-500">{{ adherenceText }}</span>
+    } @else if(adherenceText <= "50"){
+    <span class="text-center text-4xl my-3 text-red-500">{{ adherenceText }}</span>
+    }
   </h1>
   <p class="text-[20px] text-center my-auto text-black">
     Plan Completed : {{ this.dayNumber }} / {{ this.currentPatientWellnessPlan.days }} (days)
@@ -23,7 +29,7 @@
               }@else if(eachDayTracker[j] == "2"){
               <span class="text-[10px] text-blue-500">Not Started</span>
               }@else{
-                <span class="text-[10px] text-red-500">Not Completed</span>
+              <span class="text-[10px] text-red-500">Not Completed</span>
               }
             </h3>
           </div>
@@ -43,4 +49,5 @@
       </div>
     </div>
   </div>
+  <p class="text-center text-sm mt-2">{{ msg }}</p>
 </div>

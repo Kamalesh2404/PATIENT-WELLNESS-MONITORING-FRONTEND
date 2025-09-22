@@ -1,10 +1,11 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { PatientService } from '../../../Services/patient-service';
 import { Patient } from '../../../Models/Patient';
 import { Router } from '@angular/router';
+import { catchError, throwError } from 'rxjs';
 
 @Component({
   selector: 'app-patient-profile-edit',
@@ -18,6 +19,7 @@ export class PatientProfileEditComponent implements OnInit {
   profileForm!: FormGroup;
   isEditMode = false;
   patientDetails: Patient = JSON.parse(localStorage.getItem('currentPatient')!) as Patient;
+  msg: string = '';
 
   constructor(
     private fb: FormBuilder,
@@ -30,45 +32,59 @@ export class PatientProfileEditComponent implements OnInit {
       age: ['', Validators.required],
       mobile: ['', [Validators.required, Validators.maxLength(10)]],
       email: ['', [Validators.required, Validators.email]],
-
       medicalHistory: ['', Validators.required],
     });
   }
+
   ngOnInit(): void {
     this.loadPatient();
   }
 
   loadPatient() {
-    this.Patientservice.getPatientById(this.patientDetails.id).subscribe((data) => {
-      console.log(data);
-      this.profileForm.patchValue(data);
-      this.profileForm.disable();
-    });
+    this.msg = '';
+    this.Patientservice.getPatientById(this.patientDetails.id)
+      .pipe(
+        catchError((error: HttpErrorResponse) => {
+          this.msg = 'Failed to load patient data. Please try again.';
+          console.error('API Error:', error);
+          return throwError(() => new Error('Failed to load patient data.'));
+        })
+      )
+      .subscribe((data) => {
+        this.profileForm.patchValue(data);
+        this.profileForm.disable();
+      });
   }
 
   onEdit() {
-    // this.profileForm.enable();
     this.isEditMode = true;
     this.profileForm.get('mobile')?.enable();
     this.profileForm.get('medicalHistory')?.enable();
   }
+
   onSubmit() {
+    this.msg = '';
     if (this.profileForm.valid) {
       const updatedPatient: Patient = {
         id: this.patientDetails.id,
-        ...this.profileForm.getRawValue(),
+        ...this.profileForm.value,
       };
 
-      this.Patientservice.updatePatient(updatedPatient).subscribe(() => {
-        console.log('Patient profile updated successfully');
-        this.router.navigate(['patient']);
-        this.loadPatient();
-        console.log(this.profileForm.value);
-        this.profileForm.disable();
-        this.isEditMode = true;
-      });
+      this.Patientservice.updatePatient(updatedPatient)
+        .pipe(
+          catchError((error: HttpErrorResponse) => {
+            this.msg = 'Failed to update profile. Please try again.';
+            console.error('API Error:', error);
+            return throwError(() => new Error('Profile update failed.'));
+          })
+        )
+        .subscribe(() => {
+          this.msg = 'Profile updated successfully!';
+          localStorage.setItem('currentPatient', JSON.stringify(PatientProfileEditComponent));
+          this.router.navigate(['patient']);
+        });
     } else {
-      console.log('Form is Invalid');
+      this.msg = 'Form is invalid. Please check the fields.';
     }
   }
 }

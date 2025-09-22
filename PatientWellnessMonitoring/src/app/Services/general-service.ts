@@ -63,9 +63,13 @@ export class GeneralService {
       description: text,
       isSeen: false,
     };
-    console.log('request sent');
-
-    return this.http
-      .post<NotificationModel>(`http://localhost:3000/notifications`, payLoad);
+    return this.http.post<NotificationModel>(`http://localhost:3000/notifications`, payLoad);
+  }
+  markNotificationAsSeen(id: string): Observable<NotificationModel> {
+    console.log(id);
+    
+    return this.http.patch<NotificationModel>(`http://localhost:3000/notifications/${id}`, {
+      isSeen: true,
+    });
   }
 }

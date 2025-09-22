@@ -5,8 +5,6 @@ import { Doctor } from '../../../Models/Doctor';
 import { DoctorService } from '../../../Services/doctor-service';
 import { Router } from '@angular/router';
 
-
-
 @Component({
   selector: 'app-doctor-profile-edit',
   standalone:true,
@@ -35,8 +33,6 @@ export class DoctorProfileEdit {
   loadDoctor() {
     
     this.doctorService.getDoctorById(this.doctorDetails.id).subscribe(data => {
-      console.log(data);
-      
       this.profileForm.patchValue(data);
       this.profileForm.disable();
 
@@ -44,14 +40,9 @@ export class DoctorProfileEdit {
 
 
   }
-
-  
-  
   onEdit(){
     this.isEditing = true;
     this.profileForm.get('mobile')?.enable();
-   
-    console.log("Edit button clicked");
 
   }
   onSubmit() {
@@ -63,6 +54,7 @@ export class DoctorProfileEdit {
 
       this.doctorService.updateDoctor(this.doctorDetails.id, updatedDoctor).subscribe(() => {
         console.log('Doctor profile updated successfully');
+        localStorage.setItem('currentDoctor', JSON.stringify(DoctorProfileEdit));
         this.router.navigate(['doctor']);
         this.loadDoctor();
         console.log(this.profileForm.value);
