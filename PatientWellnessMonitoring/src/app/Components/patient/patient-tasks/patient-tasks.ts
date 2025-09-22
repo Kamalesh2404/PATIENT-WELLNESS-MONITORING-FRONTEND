@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { PatientService } from '../../../Services/patient-service';
 import { Patient } from '../../../Models/Patient';
 import { Progres } from '../../../Models/Progress';
@@ -9,15 +9,16 @@ import { CommonModule } from '@angular/common';
 import { Observable, of, throwError } from 'rxjs';
 import { catchError, switchMap, tap } from 'rxjs/operators';
 import { WellnessPlan } from '../../../Models/WellnessPlan';
+import { AssignedDoctorInfo } from '../assigned-doctor-info/assigned-doctor-info';
 
 @Component({
   selector: 'app-patient-tasks',
-  imports: [CommonModule],
+  imports: [CommonModule, AssignedDoctorInfo],
   templateUrl: './patient-tasks.html',
   styleUrl: './patient-tasks.css',
 })
 export class PatientTasks implements OnInit {
-  patientDetails: Patient | null = null;
+  patientDetails: Patient = {} as Patient;
   patientService = inject(PatientService);
   doctorService = inject(DoctorService);
   generalService = inject(GeneralService);
@@ -33,6 +34,7 @@ export class PatientTasks implements OnInit {
   taskCompletionStatus: string[] = [];
   today = this.getFormattedDate(new Date());
   dayNumber = 0;
+  isShowDoctor = signal<boolean>(false);
 
   ngOnInit() {
     this.patientDetails = JSON.parse(localStorage.getItem('currentPatient')!) as Patient;
@@ -113,6 +115,10 @@ export class PatientTasks implements OnInit {
     this.taskCompletionStatus[index] = isChecked ? '1' : '0';
   }
 
+  showDoctor(){
+    this.isShowDoctor.set(!this.isShowDoctor());
+    
+  }
   submitTasks() {
     this.isSubmitting = true;
     this.errorMessage = '';
