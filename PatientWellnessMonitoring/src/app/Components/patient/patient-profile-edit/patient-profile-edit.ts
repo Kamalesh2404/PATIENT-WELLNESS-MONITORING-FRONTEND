@@ -80,6 +80,7 @@ export class PatientProfileEditComponent implements OnInit {
         )
         .subscribe(() => {
           this.msg = 'Profile updated successfully!';
+          localStorage.setItem('currentPatient', JSON.stringify(PatientProfileEditComponent));
           this.router.navigate(['patient']);
         });
     } else {
