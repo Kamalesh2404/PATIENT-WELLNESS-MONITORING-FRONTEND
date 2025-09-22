@@ -6,7 +6,7 @@ import { PatientService } from '../../../Services/patient-service';
 import { Patient } from '../../../Models/Patient';
 import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
-
+import { GeneralService } from '../../../Services/general-service';
 @Component({
   selector: 'app-patient-profile-edit',
   standalone: true,
@@ -21,10 +21,12 @@ export class PatientProfileEditComponent implements OnInit {
   patientDetails: Patient = JSON.parse(localStorage.getItem('currentPatient')!) as Patient;
   msg: string = '';
 
+
   constructor(
     private fb: FormBuilder,
     private http: HttpClient,
-    private Patientservice: PatientService
+    private Patientservice: PatientService,
+    private generalService:GeneralService
   ) {
     this.profileForm = this.fb.group({
       fname: ['', Validators.required],
@@ -69,22 +71,36 @@ export class PatientProfileEditComponent implements OnInit {
         id: this.patientDetails.id,
         ...this.profileForm.value,
       };
+      this.generalService.checkNumber(updatedPatient.mobile).then((exists: any)=>{
+        if(exists) {
+          console.log("Mobile already there");
+          
+          this.msg="Mobile number already exists!"
+        }
+        else {
 
-      this.Patientservice.updatePatient(updatedPatient)
-        .pipe(
-          catchError((error: HttpErrorResponse) => {
-            this.msg = 'Failed to update profile. Please try again.';
-            console.error('API Error:', error);
-            return throwError(() => new Error('Profile update failed.'));
+           this.Patientservice.updatePatient(updatedPatient)
+           .pipe(
+            catchError((error: HttpErrorResponse) => {
+              this.msg = 'Failed to update profile. Please try again.';
+              console.error('API Error:', error);
+              return throwError(() => new Error('Profile update failed.'));
           })
         )
+
         .subscribe(() => {
           this.msg = 'Profile updated successfully!';
           localStorage.setItem('currentPatient', JSON.stringify(this.patientDetails));
           this.router.navigate(['patient']);
         });
-    } else {
-      this.msg = 'Form is invalid. Please check the fields.';
+
+        }
+      })
+       
+    }else {
+      this.msg = 'Form is invalid. Please check the fields.'
+      }
     }
   }
-}
+
+
