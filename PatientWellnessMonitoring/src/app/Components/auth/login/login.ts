@@ -13,6 +13,7 @@ import { SignUpPatientModel } from '../../../Models/SignUpPatientModel';
 import { SignUpDoctorModel } from '../../../Models/SignUpDoctorModel';
 import { catchError, throwError } from 'rxjs';
 
+
 @Component({
   selector: 'app-login',
   imports: [FormsModule, ReactiveFormsModule, CommonModule, HttpClientModule, RouterLink],
