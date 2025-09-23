@@ -33,7 +33,7 @@ export class PatientOverview implements OnInit {
   tasks: string[][] | undefined = [];
   progressBarWidth = 'width:0%';
   dayNumber = 0;
-  adherenceText = 0;
+  adherenceText = -1;
   msg = ''; // Unified message variable
 
   ngOnInit() {
@@ -60,6 +60,7 @@ export class PatientOverview implements OnInit {
           if (this.getDaysDifference(this.progressRecord.endDate) > 0) {
             this.noPlanFound = true;
             this.msg = 'The assigned wellness plan has already expired.';
+            this.adherenceText = -2;
             throw new Error('Plan expired.');
           }
         }),
@@ -108,7 +109,7 @@ export class PatientOverview implements OnInit {
 
   getAdherencePercentage(dayNumber: number) {
     if (!this.currentPlanTracker) {
-      return '0';
+      return 0;
     }
 
     let totalTasks = 0;
@@ -126,8 +127,7 @@ export class PatientOverview implements OnInit {
     }
 
     if (totalTasks === 0) {
-      this.adherenceText = 0;
-      return 0;
+      return -1;
     }
 
     const adherencePercentage = (completedTasks / totalTasks) * 100;

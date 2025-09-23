@@ -1,78 +1,208 @@
 {
   "doctors": [
     {
-      "id": "e19e",
-      "fname": "mahesh",
-      "lname": "royal",
-      "totalExperience": 2,
-      "mobile": "7428846271",
-      "password": "mahi@2",
+      "id": "04fe",
+      "fname": "Doctor",
+      "lname": "One",
+      "totalExperience": 21,
+      "mobile": "1234567890",
+      "password": "1234567890",
       "patientIds": [
-        "9b07"
+        "f476",
+        "7f38",
+        "4c0f"
       ]
     },
     {
-      "id": "9e1d",
-      "fname": "kusuma",
-      "lname": "kumari",
-      "totalExperience": 2,
-      "mobile": "9876543219",
-      "password": "kusuma@2",
+      "id": "bffc",
+      "fname": "Doctor",
+      "lname": "Two",
+      "totalExperience": 20,
+      "mobile": "1234567898",
+      "password": "1234567890",
+      "patientIds": []
+    },
+    {
+      "id": "9173",
+      "fname": "Doctor",
+      "lname": "Three",
+      "totalExperience": 19,
+      "mobile": "1234567899",
+      "password": "1234567890",
       "patientIds": []
     }
   ],
   "patients": [
     {
-      "id": "9b07",
-      "fname": "kusuma",
-      "lname": "raju",
-      "age": 2,
-      "mobile": "9876543218",
-      "password": "kusu@2",
-      "medicalHistory": "No",
-      "doctor": "e19e"
+      "id": "7f38",
+      "fname": "Patient",
+      "lname": "One",
+      "age": 42,
+      "mobile": "0987654321",
+      "password": "1234567890",
+      "medicalHistory": "qwertyiopaskl, ygksdi",
+      "doctor": "04fe"
+    },
+    {
+      "id": "f476",
+      "fname": "Patient",
+      "lname": "Two",
+      "age": 18,
+      "mobile": "0987654323",
+      "password": "1234567890",
+      "medicalHistory": "asdfghjklzxcvbnm,",
+      "doctor": "04fe"
+    },
+    {
+      "id": "4c0f",
+      "fname": "New",
+      "lname": "Patient",
+      "age": 21,
+      "mobile": "7777777777",
+      "password": "1234567890",
+      "medicalHistory": "jasdggds",
+      "doctor": "04fe"
     }
   ],
   "wellnessPlans": [
     {
-      "id": "5c06",
-      "planName": "kusuma",
-      "days": 3,
+      "id": "e7c3",
+      "planName": "Sample Plan 1",
+      "days": 6,
       "tasks": [
         [
           "1",
-          "Eat Apple",
-          "Meditation for 5 minutes"
+          "Eat 2 Banana",
+          "Walk 10 minutes"
         ],
         [
           "2",
-          "Yoga",
-          "Walking for 1 hour"
+          "Eat 2 Apples",
+          "Drink 2L water"
         ],
         [
           "3",
-          "Eat fruits",
-          "sleep 8 hours daily"
+          "Run 1 km",
+          "20 pushups"
+        ],
+        [
+          "4",
+          "1 Hour workout at GYM",
+          "Eat a papaya"
+        ],
+        [
+          "5",
+          "Take Vitamin C tablets",
+          "Eat 10 eggs"
+        ],
+        [
+          "6",
+          "Eat Peanut butter and bread"
         ]
       ]
     }
   ],
   "tracker": [
     {
-      "id": "tracker_1758524142556",
+      "id": "tracker_1758545005749",
       "track": [
         [
           "1",
-          "1",
-          "1"
+          "2",
+          "2"
         ],
         [
           "2",
+          "2",
+          "2"
+        ],
+        [
+          "3",
+          "2",
+          "2"
+        ],
+        [
+          "4",
+          "2",
+          "2"
+        ],
+        [
+          "5",
+          "2",
+          "2"
+        ],
+        [
+          "6",
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "id": "tracker_1758545054519",
+      "track": [
+        [
+          "1",
+          "2",
+          "2"
+        ],
+        [
+          "2",
+          "2",
+          "2"
+        ],
+        [
+          "3",
+          "2",
+          "2"
+        ],
+        [
+          "4",
+          "2",
+          "2"
+        ],
+        [
+          "5",
           "1",
           "1"
         ],
         [
+          "6",
+          "2",
+          "2"
+        ]
+      ]
+    },
+    {
+      "id": "tracker_1758605261321",
+      "track": [
+        [
+          "1",
+          "2",
+          "2"
+        ],
+        [
+          "2",
+          "2",
+          "2"
+        ],
+        [
           "3",
+          "2",
+          "2"
+        ],
+        [
+          "4",
+          "2",
+          "2"
+        ],
+        [
+          "5",
+          "2",
+          "2"
+        ],
+        [
+          "6",
           "2",
           "2"
         ]
@@ -81,36 +211,82 @@
   ],
   "progress": [
     {
-      "id": "progress_1758524142556",
-      "assignedDate": "2025-09-21",
-      "endDate": "2025-09-24",
-      "patientId": "9b07",
-      "planId": "5c06",
-      "doctorId": "e19e",
-      "trackerId": "tracker_1758524142556"
+      "id": "progress_1758545005749",
+      "assignedDate": "2025-09-16",
+      "endDate": "2025-09-22",
+      "patientId": "f476",
+      "planId": "e7c3",
+      "doctorId": "04fe",
+      "trackerId": "tracker_1758545005749"
+    },
+    {
+      "id": "progress_1758545054519",
+      "assignedDate": "2025-09-19",
+      "endDate": "2025-09-25",
+      "patientId": "7f38",
+      "planId": "e7c3",
+      "doctorId": "04fe",
+      "trackerId": "tracker_1758545054519"
+    },
+    {
+      "id": "progress_1758605261321",
+      "assignedDate": "2025-09-23",
+      "endDate": "2025-09-29",
+      "patientId": "4c0f",
+      "planId": "e7c3",
+      "doctorId": "04fe",
+      "trackerId": "tracker_1758605261321"
     }
   ],
   "notifications": [
     {
-      "id": "5b1e",
-      "patientId": "9b07",
-      "doctorId": "e19e",
+      "id": "ffef",
+      "patientId": "f476",
+      "doctorId": "04fe",
+      "description": "New Wellness Plan Assigned",
+      "isSeen": false
+    },
+    {
+      "id": "18c5",
+      "patientId": "7f38",
+      "doctorId": "04fe",
       "description": "New Wellness Plan Assigned",
       "isSeen": true
     },
     {
-      "id": "52e7",
-      "patientId": "9b07",
-      "doctorId": "0",
+      "id": "f15c",
+      "patientId": "7f38",
+      "doctorId": "04fe",
       "description": "Task submitted for 2025-09-22",
       "isSeen": true
     },
     {
-      "id": "4259",
-      "patientId": "9b07",
-      "doctorId": "0",
-      "description": "Task submitted for 2025-09-22",
-      "isSeen": true
+      "id": "1a8d",
+      "patientId": "4c0f",
+      "doctorId": "04fe",
+      "description": "New Wellness Plan Assigned",
+      "isSeen": false
+    },
+    {
+      "id": "1835",
+      "patientId": "7f38",
+      "doctorId": "04fe",
+      "description": "Task submitted for 2025-09-23",
+      "isSeen": false
+    },
+    {
+      "id": "0163",
+      "patientId": "7f38",
+      "doctorId": "04fe",
+      "description": "Task submitted for 2025-09-23",
+      "isSeen": false
+    },
+    {
+      "id": "6180",
+      "patientId": "7f38",
+      "doctorId": "04fe",
+      "description": "Task submitted for 2025-09-23",
+      "isSeen": false
     }
   ]
 }
