@@ -10,10 +10,12 @@ import { Observable, of, throwError } from 'rxjs';
 import { catchError, switchMap, tap } from 'rxjs/operators';
 import { WellnessPlan } from '../../../Models/WellnessPlan';
 import { AssignedDoctorInfo } from '../assigned-doctor-info/assigned-doctor-info';
+import { TaskSubmitConfirmation } from '../task-submit-confirmation/task-submit-confirmation';
+import { WellnessPlanInfo } from '../wellness-plan-info/wellness-plan-info';
 
 @Component({
   selector: 'app-patient-tasks',
-  imports: [CommonModule, AssignedDoctorInfo],
+  imports: [CommonModule, AssignedDoctorInfo, TaskSubmitConfirmation, WellnessPlanInfo],
   templateUrl: './patient-tasks.html',
   styleUrl: './patient-tasks.css',
 })
@@ -35,6 +37,7 @@ export class PatientTasks implements OnInit {
   today = this.getFormattedDate(new Date());
   dayNumber = 0;
   isShowDoctor = signal<boolean>(false);
+  isShowPlan = signal<boolean>(false);
 
   ngOnInit() {
     this.patientDetails = JSON.parse(localStorage.getItem('currentPatient')!) as Patient;
@@ -55,7 +58,6 @@ export class PatientTasks implements OnInit {
           this.planAssignment = result[0];
 
           if (!this.planAssignment) {
-
             throw new Error('No wellness plan has been assigned to you.');
           }
           this.dayNumber = this.getDateDifference(this.planAssignment.assignedDate, this.today) + 1;
@@ -69,7 +71,6 @@ export class PatientTasks implements OnInit {
           if (this.wellnessPlan.tasks.length >= this.dayNumber) {
             this.todaysTasks = this.wellnessPlan.tasks[this.dayNumber - 1].slice(1);
             console.log(this.todaysTasks);
-
           } else {
             this.todaysTasks = [];
           }
@@ -115,8 +116,16 @@ export class PatientTasks implements OnInit {
     this.taskCompletionStatus[index] = isChecked ? '1' : '0';
   }
 
-  showDoctor(){
+  showDoctor() {
     this.isShowDoctor.set(!this.isShowDoctor());
+    this.isShowPlan.set(false);
+    console.log("Doctor");
+    
+  }
+  showPlan() {
+    this.isShowDoctor.set(false);
+    this.isShowPlan.set(!this.isShowPlan());
+    console.log("Plan");
     
   }
   submitTasks() {
@@ -140,20 +149,19 @@ export class PatientTasks implements OnInit {
         this.isSubmitted = true;
         this.errorMessage = 'Tasks submitted successfully! No tasks left for today.';
         console.log(this.patientDetails);
-        
-        this.generalService.setNotification(
-          this.patientDetails!.id,
-          this.patientDetails!.doctor,
-          `Task submitted for ${this.today}`
-        ).subscribe({
-          next: element => {
 
-          }
-          , error: error => {
-            console.log("Error saving a notification");
-            
-          }
-        });
+        this.generalService
+          .setNotification(
+            this.patientDetails!.id,
+            this.patientDetails!.doctor,
+            `Task submitted for ${this.today}`
+          )
+          .subscribe({
+            next: (element) => {},
+            error: (error) => {
+              console.log('Error saving a notification');
+            },
+          });
       },
       error: (err) => {
         this.isSubmitting = false;
@@ -175,5 +183,18 @@ export class PatientTasks implements OnInit {
     const d2 = new Date(date2);
     const diffTime = Math.abs(d2.getTime() - d1.getTime());
     return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  }
+  messageToShow: string ="You can only submit you day progress once in a day. Are you sure that you want to submit ?";
+  showDialog = false;
+  onSubmitButtonClick() {
+    this.showDialog = true;
+  }
+  onConfirmation(confirmed: boolean) {
+    this.showDialog = false;
+    if (confirmed) {
+      this.submitTasks();
+    } else {
+      console.log('Action canceled.');
+    }
   }
 }
