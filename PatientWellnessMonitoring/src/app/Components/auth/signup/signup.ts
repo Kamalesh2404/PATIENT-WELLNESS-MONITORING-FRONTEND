@@ -32,9 +32,9 @@ export class Signup {
     {
       fname: new FormControl('', [Validators.required, Validators.pattern(/^[A-Za-z]+$/)]),
       lname: new FormControl('', [Validators.pattern(/^[A-Za-z]+$/)]),
-      totalExperience: new FormControl(0, [Validators.required, Validators.min(0)]),
+      totalExperience: new FormControl(0, [Validators.required, Validators.min(0), Validators.max(100)]),
       mobile: new FormControl('', [Validators.required, Validators.pattern(/^\d{10}$/)]),
-      password: new FormControl('', [Validators.required, Validators.minLength(6)]),
+      password: new FormControl('', [Validators.required, Validators.pattern(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%&]).{6,}$/)]),
       cpassword: new FormControl('', [Validators.required]),
     },
     { validators: this.matchPasswords }
@@ -44,9 +44,9 @@ export class Signup {
     {
       fname: new FormControl('', [Validators.required, Validators.pattern(/^[A-Za-z]+$/)]),
       lname: new FormControl('', [Validators.pattern(/^[A-Za-z]+$/)]),
-      age: new FormControl(0, [Validators.required, Validators.min(0)]),
+      age: new FormControl(0, [Validators.required, Validators.min(1), Validators.max(100)]),
       mobile: new FormControl('', [Validators.required, Validators.pattern(/^\d{10}$/)]),
-      password: new FormControl('', [Validators.required, Validators.minLength(6)]),
+      password: new FormControl('', [Validators.required, Validators.pattern( /^ (?=.*[A-Z]) (?=.*[a-z]) (?=.*\d) (?=.*[!@#$%&]) .{6,} $/ )]),
       cpassword: new FormControl('', [Validators.required]),
       medicalHistory: new FormControl(''),
     },
@@ -84,6 +84,9 @@ export class Signup {
           next: () => {
             this.msg = 'Doctor registered successfully!';
             this.doctorSignUpForm.reset();
+            setTimeout(() => {
+              this.router.navigate(['auth/login'])
+            }, 700);
           },
           error: (err: HttpErrorResponse) => {
             this.msg = `Failed to register doctor. Error: ${err.message}`;
@@ -116,6 +119,9 @@ export class Signup {
           next: () => {
             this.msg = 'Patient registered successfully!';
             this.patientSignUpForm.reset();
+            setTimeout(() => {
+              this.router.navigate(['auth/login'])
+            }, 700);
           },
           error: (err: HttpErrorResponse) => {
             this.msg = `Failed to register patient. Error: ${err.message}`;
@@ -125,7 +131,6 @@ export class Signup {
       }
     });
   }
-
 
   toLogInPage() {
     this.router.navigate(['auth/login']);
