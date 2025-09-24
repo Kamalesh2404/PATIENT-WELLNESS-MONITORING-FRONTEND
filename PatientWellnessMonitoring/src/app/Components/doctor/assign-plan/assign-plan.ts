@@ -13,11 +13,12 @@ import { Tracker } from '../../../Models/Tracker';
 import { Progres } from '../../../Models/Progress';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
+import { NewLinePipe } from '../../../new-line-pipe';
 
-@Component({
+@Component({ 
   selector: 'app-assign-plan',
   standalone: true,
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule,NewLinePipe],
   templateUrl: './assign-plan.html',
   styleUrl: './assign-plan.css',
 })
@@ -123,14 +124,17 @@ export class AssignPlan implements OnInit {
 
     const formattedTasks = this.newPlan.tasks.map((dayTasks, index) => {
       const dayNumber = (index + 1).toString();
-      return [dayNumber, ...dayTasks];
+      return [dayNumber, ...dayTasks]; 
     });
 
     const planToSend = {
       planName: this.newPlan.planName,
       days: formattedTasks.length,
       tasks: formattedTasks,
+      
+      
     };
+    console.log("tasks");
 
     this.genApi
       .addWellnessPlan(planToSend)

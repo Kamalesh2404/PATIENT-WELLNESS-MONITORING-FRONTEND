@@ -12,18 +12,18 @@ import { Router, RouterLink } from '@angular/router';
 import { Authentication} from '../../../Services/authentication';
 import {GeneralService} from '../../../Services/general-service';
 import { CommonModule } from '@angular/common';
-import { HttpClientModule, HttpErrorResponse } from '@angular/common/http';
+import {HttpErrorResponse } from '@angular/common/http';
 import { SignUpDoctorModel } from '../../../Models/SignUpDoctorModel';
 import { SignUpPatientModel } from '../../../Models/SignUpPatientModel';
 
 @Component({
   selector: 'app-signup',
-  imports: [FormsModule, ReactiveFormsModule, CommonModule, HttpClientModule],
+  imports: [FormsModule, ReactiveFormsModule, CommonModule],
   templateUrl: './signup.html',
   styleUrl: './signup.css',
 })
 export class Signup {
-  selectedForm = 'form1';
+  selectedForm : 'form1' | 'form2' = 'form1';
   userService = inject(Authentication);
   generalService = inject(GeneralService);
   constructor(private router: Router) {}
@@ -53,7 +53,7 @@ export class Signup {
     { validators: this.matchPasswords }
   );
 
-  matchPasswords(form: AbstractControl): ValidationErrors | null {
+  matchPasswords(form:AbstractControl): ValidationErrors | null {
     const password = form.get('password')?.value;
     const cpassword = form.get('cpassword')?.value;
     if (password && cpassword && password !== cpassword) return { passwordsMismatch: true };

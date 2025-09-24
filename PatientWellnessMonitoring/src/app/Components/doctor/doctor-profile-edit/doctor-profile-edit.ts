@@ -35,7 +35,10 @@ export class DoctorProfileEdit {
   loadDoctor() {
     
     this.doctorService.getDoctorById(this.doctorDetails.id).subscribe(data => {
-      this.profileForm.patchValue(data);
+      console.log(data);
+      
+      this.profileForm.patchValue(data); 
+      console.log(this.profileForm.value);
       this.profileForm.disable();
 
     });
