@@ -168,8 +168,8 @@
         ],
         [
           "6",
-          "2",
-          "2"
+          "0",
+          "0"
         ]
       ]
     },
@@ -272,21 +272,28 @@
       "patientId": "7f38",
       "doctorId": "04fe",
       "description": "Task submitted for 2025-09-23",
-      "isSeen": false
+      "isSeen": true
     },
     {
       "id": "0163",
       "patientId": "7f38",
       "doctorId": "04fe",
       "description": "Task submitted for 2025-09-23",
-      "isSeen": false
+      "isSeen": true
     },
     {
       "id": "6180",
       "patientId": "7f38",
       "doctorId": "04fe",
       "description": "Task submitted for 2025-09-23",
-      "isSeen": false
+      "isSeen": true
+    },
+    {
+      "id": "40c7",
+      "patientId": "7f38",
+      "doctorId": "04fe",
+      "description": "Task submitted for 2025-09-24",
+      "isSeen": true
     }
   ]
 }
