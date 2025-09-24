@@ -30,6 +30,15 @@
       "mobile": "1234567899",
       "password": "1234567890",
       "patientIds": []
+    },
+    {
+      "id": "55c8",
+      "fname": "AR",
+      "lname": "Rahman",
+      "totalExperience": 25,
+      "mobile": "9999999999",
+      "password": "Qq1!qq",
+      "patientIds": []
     }
   ],
   "patients": [
