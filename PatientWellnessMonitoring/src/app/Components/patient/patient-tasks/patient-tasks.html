@@ -11,7 +11,7 @@
   <p class="text-center text-sm mt-2 text-gray-600">
     Plan Name:
     <span class="text-blue-400 cursor-pointer" (click)="showPlan()" title="View Plan Info">{{
-      wellnessPlan!.planName
+      wellnessPlan!.planName || "N/A"
     }}</span>
   </p>
 

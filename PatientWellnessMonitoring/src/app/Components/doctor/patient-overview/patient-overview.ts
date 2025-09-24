@@ -54,6 +54,7 @@ export class PatientOverview implements OnInit {
       .pipe(
         tap((result: Progres[]) => {
           if (!result || result.length === 0) {
+            
             throw new Error('No wellness plan has been assigned to this patient.');
           }
           this.progressRecord = result[0];
