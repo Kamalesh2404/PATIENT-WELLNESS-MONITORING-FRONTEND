@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
 import { Login } from './Components/auth/login/login';
 import { Signup } from './Components/auth/signup/signup';
-
 import { AssignPlan } from './Components/doctor/assign-plan/assign-plan';
 import { DashboardDoctor } from './Components/doctor/dashboard-doctor/dashboard-doctor';
 import { DoctorProfileEdit } from './Components/doctor/doctor-profile-edit/doctor-profile-edit';

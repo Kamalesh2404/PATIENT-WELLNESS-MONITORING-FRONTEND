@@ -6,11 +6,16 @@
       {{ patientDetails!.fname }},
       <span class="text-[20px] text-black">Welcome To Your Wellness Dashboard</span>
     </h1>
-    <p class="text-3xl cursor-pointer" (click)="showDoctor()">👨🏻‍⚕️</p>
+    <p class="text-3xl cursor-pointer" (click)="showDoctor()" title="View Your Doctor Details">👨🏻‍⚕️</p>
   </div>
-  <p class="text-center text-sm mt-2 text-gray-600">Patient ID: {{ patientDetails!.id }}</p>
+  <p class="text-center text-sm mt-2 text-gray-600">
+    Plan Name:
+    <span class="text-blue-400 cursor-pointer" (click)="showPlan()" title="View Plan Info">{{
+      wellnessPlan!.planName
+    }}</span>
+  </p>
 
-  @if(!isShowDoctor()){
+  @if(!isShowDoctor() && !isShowPlan()){
   <div
     class="w-full h-[70%] m-auto bg-black overflow-y-scroll p-3 rounded-xl border-2 border-amber-200 mt-6"
   >
@@ -51,8 +56,15 @@
       }
     </div>
   </div>
+  <app-task-submit-confirmation
+    [message]="messageToShow"
+    *ngIf="showDialog"
+    (confirmed)="onConfirmation($event)"
+  >
+  </app-task-submit-confirmation>
   <button
-    (click)="submitTasks()"
+    (click)="onSubmitButtonClick()"
+    title="Submit Tasks"
     [disabled]="
       isSubmitting ||
       (!loading && !errorMessage && todaysTasks.length === 0) ||
@@ -64,7 +76,9 @@
     <span *ngIf="isSubmitting">Submitting...</span>
     <span *ngIf="!isSubmitting">Submit Daily Tasks</span>
   </button>
-  }@else{
-     <app-assigned-doctor-info [patient]="patientDetails"></app-assigned-doctor-info>
+  } @else if(isShowDoctor()){
+  <app-assigned-doctor-info [patient]="patientDetails"></app-assigned-doctor-info>
+  } @else {
+    <app-wellness-plan-info [wellnessPlan]="wellnessPlan"></app-wellness-plan-info>
   }
 </div>

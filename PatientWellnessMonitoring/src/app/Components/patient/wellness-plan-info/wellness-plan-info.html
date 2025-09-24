@@ -1,0 +1,28 @@
+ <div class="w-full h-[300px] p-5 flex flex-row">
+    <div class="bg-white w-1/2 m-2 pb-2">
+      <h2 class="text-center font-bold">Tasks</h2>
+      <div class="bg-gray-200 h-[180px] w-[90%] mx-auto overflow-y-scroll p-2">
+        <div *ngFor="let task of eachDayTasks; let j = index">
+          <div class="h-auto w-[98%] flex align-middle bg-amber-100 my-[2px]" *ngIf="j != 0">
+            <h3 class="text-[15px] ml-[5px] my-auto">
+              {{ task }}
+            </h3>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white w-1/2 m-2 p-2 flex flex-col justify-start">
+      <div class="grid grid-cols-6 max-w-[98%] max-h-[98%] overflow-y-scroll" id="eachRow">
+        <div
+          *ngFor="let task of tasks; let i = index"
+          class="flex flex-col my-[2px] w-10 h-10 justify-center text-center p-1 border-white border-2 bg-blue-500 cursor-pointer"
+          (click)="setDay(task, i)"
+        >
+          <p class="text-[12px]">Day</p>
+          <p class="text-[12px]">{{ task[0] }}</p>
+        </div>
+      </div>
+    </div>
+   
+  </div>
+   <p class="text-center text-[10px]"><span class="font-bold">*Note</span> : You can click on a Day to see tasks!</p>
