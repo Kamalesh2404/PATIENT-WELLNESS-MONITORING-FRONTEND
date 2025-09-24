@@ -1,5 +1,5 @@
 <div class="container p-5 flex flex-col align-top h-[70vh] w-[60vw] my-20 mx-auto bg-[#ebe6d5]">
-  <h1 class="text-center text-4xl">Patient Overview</h1>
+  <h1 class="text-center text-4xl">Patient Overview : ID - {{ selectedPatient }}</h1>
   <h1 class="text-center text-4xl my-3">
     Adherence : @if(adherenceText == -1){
     <span class="text-center text-4xl my-3 text-blue-500">No tasks recorded yet</span>
@@ -51,5 +51,8 @@
       </div>
     </div>
   </div>
+  <p class="text-center text-[10px]">
+    <span class="font-bold">*Note</span> : You can click on a Day to see tasks!
+  </p>
   <p class="text-center text-sm mt-2">{{ msg }}</p>
 </div>
