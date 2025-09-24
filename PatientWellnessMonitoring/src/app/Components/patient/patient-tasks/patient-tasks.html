@@ -6,12 +6,14 @@
       {{ patientDetails!.fname }},
       <span class="text-[20px] text-black">Welcome To Your Wellness Dashboard</span>
     </h1>
-    <p class="text-3xl cursor-pointer" (click)="showDoctor()" title="View Your Doctor Details">👨🏻‍⚕️</p>
+    <p class="text-3xl cursor-pointer" (click)="showDoctor()" title="View Your Doctor Details">
+      👨🏻‍⚕️
+    </p>
   </div>
   <p class="text-center text-sm mt-2 text-gray-600">
     Plan Name:
     <span class="text-blue-400 cursor-pointer" (click)="showPlan()" title="View Plan Info">{{
-      wellnessPlan!.planName
+      wellnessPlan!.planName || 'N/A'
     }}</span>
   </p>
 
@@ -79,6 +81,6 @@
   } @else if(isShowDoctor()){
   <app-assigned-doctor-info [patient]="patientDetails"></app-assigned-doctor-info>
   } @else {
-    <app-wellness-plan-info [wellnessPlan]="wellnessPlan"></app-wellness-plan-info>
+  <app-wellness-plan-info [wellnessPlan]="wellnessPlan"></app-wellness-plan-info>
   }
 </div>

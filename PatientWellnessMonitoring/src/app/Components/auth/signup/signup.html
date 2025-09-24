@@ -1,10 +1,15 @@
-<div class="container p-5 flex flex-col align-top min-h-[60vh] w-[60vw] my-20 mx-auto bg-[#ebe6d5] rounded-lg shadow-lg">
+<div
+  class="container p-5 flex flex-col align-top min-h-[60vh] w-[60vw] my-20 mx-auto bg-[#ebe6d5] rounded-lg shadow-lg"
+>
   <!-- Title -->
   <h2 class="bg-white text-xl font-semibold flex justify-center py-4 shadow-sm rounded">Sign Up</h2>
 
   <!-- Role Selector -->
   <div class="w-full h-[10%] flex justify-center items-center mt-4">
-    <select [(ngModel)]="selectedForm" class="text-amber-200 bg-black w-[150px] text-center h-[40px] rounded border border-amber-50">
+    <select
+      [(ngModel)]="selectedForm"
+      class="text-amber-200 bg-black w-[150px] text-center h-[40px] rounded border border-amber-50"
+    >
       <option value="form2" class="bg-black">Patient</option>
       <option value="form1" class="bg-black">Doctor</option>
     </select>
@@ -12,14 +17,26 @@
 
   <div class="mt-4">
     <!-- Patient Form -->
-    <form *ngIf="selectedForm === 'form2'" [formGroup]="patientSignUpForm" (ngSubmit)="onPatientSubmit()" class="grid grid-cols-2 gap-4 p-4">
+    <form
+      *ngIf="selectedForm === 'form2'"
+      [formGroup]="patientSignUpForm"
+      (ngSubmit)="onPatientSubmit()"
+      class="grid grid-cols-2 gap-4 p-4"
+    >
       <!-- First Name -->
       <div class="col-span-1 flex flex-col">
         <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded">
           <legend class="text-[10px] text-[#00B050]">First Name</legend>
-          <input formControlName="fname" type="text" class="w-full p-[4px] text-sm text-black focus:outline-none" />
+          <input
+            formControlName="fname"
+            type="text"
+            class="w-full p-[4px] text-sm text-black focus:outline-none"
+          />
         </fieldset>
-        <div class="text-red-500 text-xs mt-1" *ngIf="patientSignUpForm.get('fname')?.invalid && patientSignUpForm.get('fname')?.touched">
+        <div
+          class="text-red-500 text-xs mt-1"
+          *ngIf="patientSignUpForm.get('fname')?.invalid && patientSignUpForm.get('fname')?.touched"
+        >
           First Name is Invalid
         </div>
       </div>
@@ -28,9 +45,16 @@
       <div class="col-span-1 flex flex-col">
         <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded">
           <legend class="text-[10px] text-[#00B050]">Last Name</legend>
-          <input formControlName="lname" type="text" class="w-full p-[4px] text-sm text-black focus:outline-none" />
+          <input
+            formControlName="lname"
+            type="text"
+            class="w-full p-[4px] text-sm text-black focus:outline-none"
+          />
         </fieldset>
-        <div class="text-red-500 text-xs mt-1" *ngIf="patientSignUpForm.get('lname')?.invalid && patientSignUpForm.get('lname')?.touched">
+        <div
+          class="text-red-500 text-xs mt-1"
+          *ngIf="patientSignUpForm.get('lname')?.invalid && patientSignUpForm.get('lname')?.touched"
+        >
           Last Name is Invalid
         </div>
       </div>
@@ -41,7 +65,10 @@
           <legend class="text-[10px] text-[#00B050]">Age</legend>
           <input formControlName="age" type="number" class="w-full p-[4px] text-sm text-black focus:outline-none" min="1" max="100" />
         </fieldset>
-        <div class="text-red-500 text-xs mt-1" *ngIf="patientSignUpForm.get('age')?.invalid && patientSignUpForm.get('age')?.touched">
+        <div
+          class="text-red-500 text-xs mt-1"
+          *ngIf="patientSignUpForm.get('age')?.invalid && patientSignUpForm.get('age')?.touched"
+        >
           Invalid Age
         </div>
       </div>
@@ -50,12 +77,22 @@
       <div class="col-span-1 flex flex-col">
         <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded">
           <legend class="text-[10px] text-[#00B050]">Phone Number</legend>
-          <input formControlName="mobile" type="tel" class="w-full p-[4px] text-sm text-black focus:outline-none" />
+          <input
+            formControlName="mobile"
+            type="tel"
+            class="w-full p-[4px] text-sm text-black focus:outline-none"
+          />
         </fieldset>
-        <div class="text-red-500 text-xs mt-1" *ngIf="patientSignUpForm.get('mobile')?.invalid && patientSignUpForm.get('mobile')?.touched">
+        <div
+          class="text-red-500 text-xs mt-1"
+          *ngIf="
+            patientSignUpForm.get('mobile')?.invalid && patientSignUpForm.get('mobile')?.touched
+          "
+        >
           Invalid Phone Number
         </div>
       </div>
+
 
       <!--- Password --->
   <div class="col-span-1 flex flex-col">
@@ -76,6 +113,7 @@
           - One capital letter<br>
           - One number<br>
           - One special character
+
         </div>
       </div>
     </div>
@@ -90,16 +128,29 @@
       <div class="col-span-1 flex flex-col">
         <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded">
           <legend class="text-[10px] text-[#00B050]">Confirm Password</legend>
-          <input formControlName="cpassword" type="password" class="w-full p-[4px] text-sm text-black focus:outline-none" />
+          <input
+            formControlName="cpassword"
+            type="password"
+            class="w-full p-[4px] text-sm text-black focus:outline-none"
+          />
         </fieldset>
-        <div class="text-red-500 text-xs mt-1" *ngIf="patientSignUpForm.get('cpassword')?.invalid && patientSignUpForm.get('cpassword')?.touched">
+        <div
+          class="text-red-500 text-xs mt-1"
+          *ngIf="
+            patientSignUpForm.get('cpassword')?.invalid &&
+            patientSignUpForm.get('cpassword')?.touched
+          "
+        >
           Confirm Password is Invalid
         </div>
       </div>
 
       <!-- Password Mismatch -->
       <div class="col-span-2 flex justify-center">
-        <div class="text-red-500 text-xs mt-1" *ngIf="patientSignUpForm.hasError('passwordsMismatch')">
+        <div
+          class="text-red-500 text-xs mt-1"
+          *ngIf="patientSignUpForm.hasError('passwordsMismatch')"
+        >
           Passwords don't match
         </div>
       </div>
@@ -108,39 +159,62 @@
       <div class="col-span-2 flex flex-col">
         <fieldset class="border-2 bg-white p-1 border-[#00B050] rounded">
           <legend class="text-[10px] text-[#00B050]">Medical History</legend>
-          <textarea formControlName="medicalHistory" rows="1" class="w-full p-[4px] text-sm text-black focus:outline-none resize-none"></textarea>
+          <textarea
+            formControlName="medicalHistory"
+            rows="1"
+            class="w-full p-[4px] text-sm text-black focus:outline-none resize-none"
+          ></textarea>
         </fieldset>
       </div>
 
       <!-- Submit -->
+
       <input title="Click to Sign Up" type="submit" [disabled]="patientSignUpForm.invalid" class="col-span-2 p-2 bg-[#00B050] text-white w-28 mx-auto text-sm cursor-pointer rounded hover:bg-green-700 transition" value="Register" />
     </form>
 
-
-
     <!-- Doctor Form -->
-  <form *ngIf="selectedForm === 'form1'" [formGroup]="doctorSignUpForm" (ngSubmit)="onDoctorSubmit()" class="grid grid-cols-2 gap-4 p-4">
-  <!-- First Name -->
-  <div class="col-span-1 flex flex-col">
-    <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded">
-      <legend class="text-[10px] text-[#00B050]">First Name</legend>
-      <input formControlName="fname" type="text" class="w-full p-[4px] text-sm text-black focus:outline-none" />
-    </fieldset>
-    <div class="text-red-500 text-xs mt-1" *ngIf="doctorSignUpForm.get('fname')?.invalid && doctorSignUpForm.get('fname')?.touched">
-      First Name is Invalid
-    </div>
-  </div>
+    <form
+      *ngIf="selectedForm === 'form1'"
+      [formGroup]="doctorSignUpForm"
+      (ngSubmit)="onDoctorSubmit()"
+      class="grid grid-cols-2 gap-4 p-4"
+    >
+      <!-- First Name -->
+      <div class="col-span-1 flex flex-col">
+        <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded">
+          <legend class="text-[10px] text-[#00B050]">First Name</legend>
+          <input
+            formControlName="fname"
+            type="text"
+            class="w-full p-[4px] text-sm text-black focus:outline-none"
+          />
+        </fieldset>
+        <div
+          class="text-red-500 text-xs mt-1"
+          *ngIf="doctorSignUpForm.get('fname')?.invalid && doctorSignUpForm.get('fname')?.touched"
+        >
+          First Name is Invalid
+        </div>
+      </div>
 
-  <!-- Last Name -->
-  <div class="col-span-1 flex flex-col">
-    <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded">
-      <legend class="text-[10px] text-[#00B050]">Last Name</legend>
-      <input formControlName="lname" type="text" class="w-full p-[4px] text-sm text-black focus:outline-none" />
-    </fieldset>
-    <div class="text-red-500 text-xs mt-1" *ngIf="doctorSignUpForm.get('lname')?.invalid && doctorSignUpForm.get('lname')?.touched">
-      Last Name is Invalid
-    </div>
-  </div>
+      <!-- Last Name -->
+      <div class="col-span-1 flex flex-col">
+        <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded">
+          <legend class="text-[10px] text-[#00B050]">Last Name</legend>
+          <input
+            formControlName="lname"
+            type="text"
+            class="w-full p-[4px] text-sm text-black focus:outline-none"
+          />
+        </fieldset>
+        <div
+          class="text-red-500 text-xs mt-1"
+          *ngIf="doctorSignUpForm.get('lname')?.invalid && doctorSignUpForm.get('lname')?.touched"
+        >
+          Last Name is Invalid
+        </div>
+      </div>
+
 
   <!-- Total Experience -->
   <div class="col-span-1 flex flex-col">
@@ -153,16 +227,25 @@
     </div>
   </div>
 
-  <!-- Phone Number -->
-  <div class="col-span-1 flex flex-col">
-    <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded">
-      <legend class="text-[10px] text-[#00B050]">Phone Number</legend>
-      <input formControlName="mobile" type="tel" class="w-full p-[4px] text-sm text-black focus:outline-none" />
-    </fieldset>
-    <div class="text-red-500 text-xs mt-1" *ngIf="doctorSignUpForm.get('mobile')?.invalid && doctorSignUpForm.get('mobile')?.touched">
-      Invalid Phone Number
-    </div>
-  </div>
+
+      <!-- Phone Number -->
+      <div class="col-span-1 flex flex-col">
+        <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded">
+          <legend class="text-[10px] text-[#00B050]">Phone Number</legend>
+          <input
+            formControlName="mobile"
+            type="tel"
+            class="w-full p-[4px] text-sm text-black focus:outline-none"
+          />
+        </fieldset>
+        <div
+          class="text-red-500 text-xs mt-1"
+          *ngIf="doctorSignUpForm.get('mobile')?.invalid && doctorSignUpForm.get('mobile')?.touched"
+        >
+          Invalid Phone Number
+        </div>
+      </div>
+
 
   <!--- Password --->
   <div class="col-span-1 flex flex-col">
@@ -205,16 +288,22 @@
     </div>
   </div>
 
-  <!-- Password Mismatch -->
-  <div class="col-span-2 flex justify-center">
-    <div class="text-red-500 text-xs mt-1" *ngIf="doctorSignUpForm.hasError('passwordsMismatch')">
-      Passwords don't match
-    </div>
-  </div>
+
+      <!-- Password Mismatch -->
+      <div class="col-span-2 flex justify-center">
+        <div
+          class="text-red-500 text-xs mt-1"
+          *ngIf="doctorSignUpForm.hasError('passwordsMismatch')"
+        >
+          Passwords don't match
+        </div>
+      </div>
+
 
   <!-- Submit -->
   <input title="Click to Sign Up" type="submit" [disabled]="doctorSignUpForm.invalid" class="col-span-2 p-2 bg-[#00B050] text-white w-28 mx-auto text-sm cursor-pointer rounded hover:bg-green-700 transition" value="Register" />
 </form>
+
 
     <!-- Message -->
     <p class="text-center text-sm mt-2">{{ msg }}</p>

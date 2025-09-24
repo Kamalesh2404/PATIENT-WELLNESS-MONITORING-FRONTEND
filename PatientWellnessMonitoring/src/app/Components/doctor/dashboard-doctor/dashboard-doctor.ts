@@ -26,7 +26,7 @@ export class DashboardDoctor implements OnInit {
   router = inject(Router);
   route = inject(ActivatedRoute);
   docId: string | null = null;
-  msg: string = '';
+  msg = '';
 
   ngOnInit(): void {
     // Check if doctorDetails exists in local storage
@@ -36,32 +36,38 @@ export class DashboardDoctor implements OnInit {
     }
 
     // Fetch doctor information
-    this.docApi.getDoctorById(this.doctorDetails.id).pipe(
-      catchError((error: HttpErrorResponse) => {
-        this.msg = 'Failed to load doctor information. Please check your connection.';
-        console.error('API Error:', error);
-        return throwError(() => new Error('Failed to load doctor data.'));
-      })
-    ).subscribe((data) => {
-      this.doctorInfo = data;
-      this.docId = this.doctorInfo.id;
-    });
+    this.docApi
+      .getDoctorById(this.doctorDetails.id)
+      .pipe(
+        catchError((error: HttpErrorResponse) => {
+          this.msg = 'Failed to load doctor information. Please check your connection.';
+          console.error('API Error:', error);
+          return throwError(() => new Error('Failed to load doctor data.'));
+        })
+      )
+      .subscribe((data) => {
+        this.doctorInfo = data;
+        this.docId = this.doctorInfo.id;
+      });
 
     // Fetch and filter patient data
-    this.patApi.getPatient().pipe(
-      catchError((error: HttpErrorResponse) => {
-        this.msg = 'Failed to load patient data. Please try again later.';
-        console.error('API Error:', error);
-        return throwError(() => new Error('Failed to load patient data.'));
-      })
-    ).subscribe((data) => {
-      this.patientDetails = data.filter((p: Patient) => p.doctor === this.doctorDetails.id);
-      this.unassigned = data.filter((an: Patient) => an.doctor === '0');
-      
-      if (this.patientDetails.length === 0) {
-        this.msg = 'You have no assigned patients.';
-      }
-    });
+    this.patApi
+      .getPatient()
+      .pipe(
+        catchError((error: HttpErrorResponse) => {
+          this.msg = 'Failed to load patient data. Please try again later.';
+          console.error('API Error:', error);
+          return throwError(() => new Error('Failed to load patient data.'));
+        })
+      )
+      .subscribe((data) => {
+        this.patientDetails = data.filter((p: Patient) => p.doctor === this.doctorDetails.id);
+        this.unassigned = data.filter((an: Patient) => an.doctor === '0');
+
+        if (this.patientDetails.length === 0) {
+          this.msg = 'You have no assigned patients.';
+        }
+      });
   }
 
   viewInfo(patientId: string) {

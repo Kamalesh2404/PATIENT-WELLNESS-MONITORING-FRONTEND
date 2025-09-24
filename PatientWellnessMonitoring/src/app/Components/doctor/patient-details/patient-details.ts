@@ -28,7 +28,7 @@ export class PatientDetails implements OnInit {
   patApi = inject(PatientService);
   route = inject(ActivatedRoute);
   wellApi = inject(GeneralService);
-  msg: string = '';
+  msg = '';
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
@@ -75,10 +75,5 @@ export class PatientDetails implements OnInit {
 
   showPlan(id: string) {
     this.router.navigateByUrl(`doctor/patient-overview?patient=${this.patientsDetail.id}`);
-    
   }
-
-  
-
-  
 }

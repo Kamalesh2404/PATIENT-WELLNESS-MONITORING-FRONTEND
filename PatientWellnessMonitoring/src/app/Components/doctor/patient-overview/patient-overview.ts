@@ -102,8 +102,7 @@ export class PatientOverview implements OnInit {
         next: () => {
           this.msg = 'Patient data loaded successfully.';
         },
-        error: (err) => {
-        },
+        error: (err) => {},
       });
   }
 

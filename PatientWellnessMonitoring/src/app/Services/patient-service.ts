@@ -4,10 +4,8 @@ import { Observable } from 'rxjs';
 import { Patient } from '../Models/Patient';
 import { Progres } from '../Models/Progress';
 
-
-
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class PatientService {
   http = inject(HttpClient);
@@ -16,7 +14,7 @@ export class PatientService {
   getPatientById(id: string): Observable<Patient> {
     return this.http.get<Patient>(`${this.api}/patients/${id}`);
   }
-  
+
   getPatient(): Observable<Patient[]> {
     return this.http.get<Patient[]>(`${this.api}/patients/`);
   }
@@ -29,8 +27,7 @@ export class PatientService {
     return this.http.patch<Patient>(`${this.api}/patients/${patientToUpdate.id}`, patientToUpdate);
   }
 
-  getAssignedPatients(doctorId:string): Observable<Patient[]> {
+  getAssignedPatients(doctorId: string): Observable<Patient[]> {
     return this.http.get<Patient[]>(`${this.api}/patients/?doctor=${doctorId}`);
   }
-  
 }

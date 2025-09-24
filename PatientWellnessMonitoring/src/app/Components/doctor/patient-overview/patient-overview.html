@@ -1,5 +1,5 @@
 <div class="container p-5 flex flex-col align-top h-[70vh] w-[60vw] my-20 mx-auto bg-[#ebe6d5]">
-  <h1 class="text-center text-4xl">Patient Overview : ID - {{ selectedPatient }}</h1>
+  <h1 class="text-center text-4xl">Patient Overview : ID - {{ selectedPatient || 'N/A' }}</h1>
   <h1 class="text-center text-4xl my-3">
     Adherence : @if(adherenceText == -1){
     <span class="text-center text-4xl my-3 text-blue-500">No tasks recorded yet</span>
@@ -12,7 +12,8 @@
     }
   </h1>
   <p class="text-[20px] text-center my-auto text-black">
-    Plan Completed : {{ this.dayNumber }} / {{ this.currentPatientWellnessPlan.days }} (days)
+    Plan Completed : {{ this.dayNumber }} /
+    {{ this.currentPatientWellnessPlan.days || 'N/A' }} (days)
   </p>
   <div class="w-3/4 mx-auto my-4 h-[15px] flex bg-black">
     <div class="h-[15px] bg-green-500" [style]="progressBarWidth"></div>

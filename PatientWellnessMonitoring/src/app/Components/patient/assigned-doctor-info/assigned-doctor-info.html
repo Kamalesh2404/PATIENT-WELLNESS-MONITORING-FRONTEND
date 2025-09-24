@@ -1,23 +1,23 @@
 <div class="w-[80%] h-auto m-auto bg-white p-3 rounded-xl border-2 border-amber-200 mt-20">
-    <h1 class="text-center mb-3 text-3xl font-bold">Your Doctor</h1>
+  <h1 class="text-center mb-3 text-3xl font-bold">Your Doctor</h1>
   <div class="border-amber-100 flex flex-row justify-evenly">
     <div class="w-[200px] h-[50px] m-3 border-green-500 border-2 p-1">
       <p class="text-[8px]">First Name</p>
-      <p>{{ doctorDetails.fname }}</p>
+      <p>{{ doctorDetails.fname || 'N/A' }}</p>
     </div>
     <div class="w-[200px] h-[50px] m-3 border-green-500 border-2 p-1">
       <p class="text-[8px]">Last Name</p>
-      <p>{{ doctorDetails.lname }}</p>
+      <p>{{ doctorDetails.lname || 'N/A' }}</p>
     </div>
   </div>
   <div class="border-amber-100 flex flex-row justify-evenly">
     <div class="w-[200px] h-[50px] m-3 border-green-500 border-2 p-1">
       <p class="text-[8px]">Total Experience</p>
-      <p>{{ doctorDetails.totalExperience }}</p>
+      <p>{{ doctorDetails.totalExperience || 'N/A' }}</p>
     </div>
     <div class="w-[200px] h-[50px] m-3 border-green-500 border-2 p-1">
       <p class="text-[8px]">Mobile Number</p>
-      <p>{{ doctorDetails.mobile }}</p>
+      <p>{{ doctorDetails.mobile || 'N/A' }}</p>
     </div>
   </div>
 </div>
