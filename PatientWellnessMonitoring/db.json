@@ -1,9 +1,36 @@
 {
-
-  "doctors":[],
-  "patients":[],
-  "wellnessPlans":[],
-  "tracker":[],
-  "progress":[],
-  "notifications":[]
+  "doctors": [
+    {
+      "id": "2368",
+      "fname": "John",
+      "lname": "Doe",
+      "totalExperience": 0,
+      "mobile": "9999999999",
+      "password": "Qq1!qq",
+      "patientIds": []
+    },
+    {
+      "id": "f39b",
+      "fname": "J",
+      "lname": "",
+      "totalExperience": 0,
+      "mobile": "9999999990",
+      "password": "Qq1!qq",
+      "patientIds": []
+    },
+    {
+      "id": "11dc",
+      "fname": "l",
+      "lname": "",
+      "totalExperience": 1,
+      "mobile": "9999999997",
+      "password": "Qq!1qq",
+      "patientIds": []
+    }
+  ],
+  "patients": [],
+  "wellnessPlans": [],
+  "tracker": [],
+  "progress": [],
+  "notifications": []
 }

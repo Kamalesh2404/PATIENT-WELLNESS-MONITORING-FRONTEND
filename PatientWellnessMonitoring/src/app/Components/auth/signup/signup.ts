@@ -84,6 +84,9 @@ export class Signup {
           next: () => {
             this.msg = 'Doctor registered successfully!';
             this.doctorSignUpForm.reset();
+            setTimeout(() => {
+              this.router.navigate(['auth/login'])
+            }, 700);
           },
           error: (err: HttpErrorResponse) => {
             this.msg = `Failed to register doctor. Error: ${err.message}`;
@@ -116,6 +119,9 @@ export class Signup {
           next: () => {
             this.msg = 'Patient registered successfully!';
             this.patientSignUpForm.reset();
+            setTimeout(() => {
+              this.router.navigate(['auth/login'])
+            }, 700);
           },
           error: (err: HttpErrorResponse) => {
             this.msg = `Failed to register patient. Error: ${err.message}`;
