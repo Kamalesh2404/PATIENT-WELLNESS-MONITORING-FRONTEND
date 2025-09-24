@@ -1,9 +1,9 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { CanActivate, Router } from '@angular/router';
 
 @Injectable({ providedIn: 'root' })
 export class DoctorGuard implements CanActivate {
-  constructor(private router: Router) {}
+  router=inject(Router) 
 
   canActivate(): boolean {
     const doctor = localStorage.getItem('currentDoctor');

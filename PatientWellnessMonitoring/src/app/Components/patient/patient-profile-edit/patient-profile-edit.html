@@ -37,9 +37,9 @@
     
     <div class="mt-4 flex gap-4">
       <button type="button" (click)="onEdit()" class="bg-green-500 text-white px-6 py-3 text-lg rounded-md">Edit</button>
-      
+       @if(isEditMode){
        <button type="submit" class="bg-blue-500 text-white px-6 py-3 text-lg rounded-md">Done</button>
-
+       }
     </div>
   </form>
   <p class="text-center text-sm mt-2">{{ msg }}</p>

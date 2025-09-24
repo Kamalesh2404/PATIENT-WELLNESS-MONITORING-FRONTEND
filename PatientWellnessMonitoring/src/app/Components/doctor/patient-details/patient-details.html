@@ -1,6 +1,6 @@
 <div class="container mx-auto p-8 bg-[#ebe6d5] shadow-lg rounded-xl my-20 w-[60vw]">
   <h2 class="text-4xl font-bold text-center text-black mb-6">
-    Currently viewing, {{ patientsDetail.fname }}
+    Currently viewing, <span class="text-green-400">{{ patientsDetail.fname }}</span>
   </h2>
 
   <div class="space-y-4 text-[20px] text-black">
@@ -29,7 +29,7 @@
       <label class="block text-[16px] font-semibold text-gray-700">Assigned Date</label>
       <p class="font-bold">{{ patientProgress.assignedDate }}</p>
     </div>
-    <div>
+    <div> 
       <label class="block text-[16px] font-semibold text-gray-700">Ending Date</label>
       <p class="font-bold">{{ patientProgress.endDate }}</p>
     </div>
@@ -41,29 +41,7 @@
       Show Plan
     </button>
 
-    @if(wellnessPlanAssigned){
-      <p class="text-2xl font-semibold mt-4 text-black">
-        {{ wellnessPlanAssigned[0].planName }}
-      </p>
-      <p class="text-black">{{ wellnessPlanAssigned[0].days }}</p>
-
-      @for(items of wellnessPlanAssigned[0].tasks ; track $index){
-        <div class="mt-4 p-4 border rounded-lg shadow-sm bg-amber-100">
-          <p class="font-medium text-black">Day {{ items[0] }}</p>
-          <button
-            (click)="getStatus([items[0]])"
-            class="mt-2 px-4 py-2 bg-green-500 text-white rounded-lg shadow hover:bg-green-600 transition duration-200 text-sm"
-          >
-            Click to see status
-          </button>
-          <ul class="list-disc list-inside mt-2 space-y-1 text-black">
-            @for(task of items.slice(1);track $index){
-              <li>{{ task }}</li>
-            }
-          </ul>
-        </div>
-      }
-    }
+    
   </div>
   <p class="text-center text-sm mt-2">{{ msg }}</p>
 </div>

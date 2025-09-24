@@ -75,61 +75,10 @@ export class PatientDetails implements OnInit {
 
   showPlan(id: string) {
     this.router.navigateByUrl(`doctor/patient-overview?patient=${this.patientsDetail.id}`);
-    this.wellApi
-      .getWellnessPlanById(id)
-      .pipe(
-        catchError((error: HttpErrorResponse) => {
-          this.msg = 'Failed to load wellness plan. Please try again.';
-          console.error('API Error:', error);
-          return throwError(() => new Error('Failed to load wellness plan.'));
-        })
-      )
-      .subscribe((data) => {
-        if (data) {
-          this.wellnessPlanAssigned = [data];
-        } else {
-          this.msg = 'Wellness plan not found.';
-        }
-      });
+    
   }
 
-  getTracker() {
-    this.wellApi
-      .getTracker(this.patientProgress.trackerId)
-      .pipe(
-        catchError((error: HttpErrorResponse) => {
-          this.msg = 'Failed to load tracker details. Please try again.';
-          console.error('API Error:', error);
-          return throwError(() => new Error('Failed to load tracker.'));
-        })
-      )
-      .subscribe((data: Tracker) => {
-        if (data) {
-          this.trackerDetails = data;
-        } else {
-          this.msg = 'Tracker details not found.';
-        }
-      });
-  }
+  
 
-  getStatus(day: any) {
-    this.wellApi
-      .getTracker(this.patientProgress.trackerId)
-      .pipe(
-        catchError((error: HttpErrorResponse) => {
-          this.msg = 'Failed to load tracker status. Please try again.';
-          console.error('API Error:', error);
-          return throwError(() => new Error('Failed to load tracker status.'));
-        })
-      )
-      .subscribe((data: Tracker) => {
-        if (data) {
-          this.trackerDetails = data;
-          console.log(`Getting status for day: ${day}`);
-          console.log('Full tracker details:', this.trackerDetails);
-        } else {
-          this.msg = 'Tracker status not available.';
-        }
-      });
-  }
+  
 }
