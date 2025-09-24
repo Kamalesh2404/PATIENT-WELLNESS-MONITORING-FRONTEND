@@ -1,17 +1,14 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { SignUpDoctorModel } from '../Models/SignUpDoctorModel';
 import { SignUpPatientModel } from '../Models/SignUpPatientModel';
 
-
 @Injectable({ providedIn: 'root' })
 export class Authentication {
   private doctorApiUrl = 'http://localhost:3000/doctors';
   private patientApiUrl = 'http://localhost:3000/patients';
-
-  constructor(private http: HttpClient) {}
-
+  private http: HttpClient = inject(HttpClient);
 
   getDoctors(): Observable<SignUpDoctorModel[]> {
     return this.http.get<SignUpDoctorModel[]>(this.doctorApiUrl);
@@ -19,7 +16,6 @@ export class Authentication {
 
   addDoctor(doctor: SignUpDoctorModel): Observable<SignUpDoctorModel> {
     return this.http.post<SignUpDoctorModel>(this.doctorApiUrl, doctor);
-
   }
 
   getPatients(): Observable<SignUpPatientModel[]> {

@@ -1,4 +1,4 @@
-import { Component, inject, Input } from '@angular/core';
+import { Component, inject, Input, OnInit } from '@angular/core';
 import { DoctorService } from '../../../Services/doctor-service';
 import { Patient } from '../../../Models/Patient';
 import { PatientTasks } from '../patient-tasks/patient-tasks';
@@ -10,7 +10,7 @@ import { Doctor } from '../../../Models/Doctor';
   templateUrl: './assigned-doctor-info.html',
   styleUrl: './assigned-doctor-info.css',
 })
-export class AssignedDoctorInfo {
+export class AssignedDoctorInfo implements OnInit {
   @Input('patient') patientDetails: any = {};
   doctorDetails: Doctor = {} as Doctor;
   doctorService: DoctorService = inject(DoctorService);

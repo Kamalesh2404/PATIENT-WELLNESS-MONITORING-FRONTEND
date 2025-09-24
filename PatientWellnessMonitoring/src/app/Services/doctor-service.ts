@@ -4,25 +4,19 @@ import { Observable } from 'rxjs';
 import { Doctor } from '../Models/Doctor';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class DoctorService {
-
   http = inject(HttpClient);
   private api = 'http://localhost:3000';
-
-
 
   getDoctorById(id: string): Observable<Doctor> {
     return this.http.get<Doctor>(`${this.api}/doctors/${id}`);
   }
-  updateDoctor(id:string,doctordata:Doctor):Observable<Doctor> {
+  updateDoctor(id: string, doctordata: Doctor): Observable<Doctor> {
     return this.http.patch<Doctor>(`${this.api}/doctors/${id}`, doctordata);
   }
-  getAllDoctors():Observable<Doctor[]> {
+  getAllDoctors(): Observable<Doctor[]> {
     return this.http.get<Doctor[]>(this.api);
-
   }
-
-  
 }

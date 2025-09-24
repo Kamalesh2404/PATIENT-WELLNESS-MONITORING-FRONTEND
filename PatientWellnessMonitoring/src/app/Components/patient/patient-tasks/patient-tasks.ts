@@ -119,14 +119,12 @@ export class PatientTasks implements OnInit {
   showDoctor() {
     this.isShowDoctor.set(!this.isShowDoctor());
     this.isShowPlan.set(false);
-    console.log("Doctor");
-    
+    console.log('Doctor');
   }
   showPlan() {
     this.isShowDoctor.set(false);
     this.isShowPlan.set(!this.isShowPlan());
-    console.log("Plan");
-    
+    console.log('Plan');
   }
   submitTasks() {
     this.isSubmitting = true;
@@ -184,7 +182,8 @@ export class PatientTasks implements OnInit {
     const diffTime = Math.abs(d2.getTime() - d1.getTime());
     return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
   }
-  messageToShow: string ="You can only submit you day progress once in a day. Are you sure that you want to submit ?";
+  messageToShow =
+    'You can only submit you day progress once in a day. Are you sure that you want to submit ?';
   showDialog = false;
   onSubmitButtonClick() {
     this.showDialog = true;

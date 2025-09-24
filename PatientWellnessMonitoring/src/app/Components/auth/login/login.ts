@@ -1,12 +1,17 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {FormsModule,FormGroup,FormControl,Validators,ReactiveFormsModule,} from '@angular/forms';
+import {
+  FormsModule,
+  FormGroup,
+  FormControl,
+  Validators,
+  ReactiveFormsModule,
+} from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { HttpClient, HttpClientModule, HttpErrorResponse } from '@angular/common/http';
 import { SignUpPatientModel } from '../../../Models/SignUpPatientModel';
 import { SignUpDoctorModel } from '../../../Models/SignUpDoctorModel';
 import { catchError, throwError } from 'rxjs';
-
 
 @Component({
   selector: 'app-login',

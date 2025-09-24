@@ -1,35 +1,40 @@
 <div class="container p-5 flex flex-col align-top h-[60vh] w-[60vw] my-20 mx-auto bg-[#ebe6d5]">
   <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
-    <p style="text-align: center;"><strong>Doctor Profile Edit</strong></p>
+    <p style="text-align: center"><strong>Doctor Profile Edit</strong></p>
     <div class="flex flex-row gap-4">
       <div class="flex flex-col w-1/2">
         <label>First Name</label>
-        <input formControlName="fname" class="p-2 border rounded"  value="Harpreet"/>
+        <input formControlName="fname" class="p-2 border rounded" value="Harpreet" />
       </div>
       <div class="flex flex-col w-1/2">
         <label>Last Name</label>
         <input formControlName="lname" class="p-2 border rounded" value="Singh" />
-      </div> 
+      </div>
     </div>
-    <br><br>
+    <br /><br />
     <div class="flex flex-row gap-4">
       <div class="flex flex-col w-1/2">
         <label>PhoneNumber</label>
-        <input formControlName="mobile" class="p-2 border rounded"  value="8978654321"/>
-        
+        <input formControlName="mobile" class="p-2 border rounded" value="8978654321" />
       </div>
       <div class="flex flex-col w-1/2">
         <label>Years of experience</label>
         <input formControlName="totalExperience" class="p-2 border rounded" value="12" />
-      </div> 
+      </div>
     </div>
-    <br><br>
+    <br /><br />
     <div class="flex flex-row gap-4">
-        <button type="button" (click)="onEdit()" class="bg-green-500 text-white px-6 py-3 text-lg rounded-md" >EDIT</button>
-        @if(isEditing){
-        <button type="submit" class="bg-blue-500 text-white px-6 py-3 text-lg rounded-md">DONE</button>}
+      <button
+        type="button"
+        (click)="onEdit()"
+        class="bg-green-500 text-white px-6 py-3 text-lg rounded-md"
+      >
+        EDIT
+      </button>
+      @if(isEditing){
+      <button type="submit" class="bg-blue-500 text-white px-6 py-3 text-lg rounded-md">DONE</button
+      >}
     </div>
   </form>
   <p class="text-center text-sm mt-2">{{ msg }}</p>
 </div>
-

@@ -15,13 +15,13 @@ export class Notification implements OnInit {
   patientDetails = JSON.parse(localStorage.getItem('currentPatient')!) || '0';
   doctorDetails = JSON.parse(localStorage.getItem('currentDoctor')!) || '0';
   msg = '';
-  new: number = 0;
+  new = 0;
 
   constructor(private generalService: GeneralService) {}
 
   ngOnInit(): void {
-      console.log("here");
-          
+    console.log('here');
+
     this.getData();
   }
 
@@ -30,10 +30,10 @@ export class Notification implements OnInit {
       this.generalService.getNotificationByPatientId(this.patientDetails.id).subscribe({
         next: (value) => {
           this.notification = value.reverse();
-        
+
           value.forEach((notification) =>
             this.generalService.markNotificationAsSeen(notification.id!).subscribe({
-              next:(result => {})
+              next: (result) => {},
             })
           );
           this.msg = value.length === 0 ? 'You have no notifications.' : '';

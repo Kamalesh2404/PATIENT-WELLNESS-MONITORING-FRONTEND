@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { GeneralService } from '../../../Services/general-service';
 import { Doctor } from '../../../Models/Doctor';
@@ -10,11 +10,11 @@ import { Patient } from '../../../Models/Patient';
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
-export class Navbar {
+export class Navbar implements OnInit {
   router = inject(Router);
   route = inject(ActivatedRoute);
   generalService = inject(GeneralService);
-  new: number = 0;
+  new = 0;
   patientDetails = JSON.parse(localStorage.getItem('currentPatient')!) || '0';
   doctorDetails = JSON.parse(localStorage.getItem('currentDoctor')!) || '0';
   isLogged = localStorage.getItem('currentDoctor') || localStorage.getItem('currentPatient') || '0';
@@ -23,19 +23,19 @@ export class Navbar {
     if (!isDoctor) {
       this.generalService.getNotificationByPatientId(this.patientDetails.id).subscribe({
         next: (result) => {
-          result= result.filter(notification => notification.isSeen == false);
-          this.new=result.length;
+          result = result.filter((notification) => notification.isSeen == false);
+          this.new = result.length;
         },
       });
     } else {
       this.generalService.getNotificationByDoctorId(this.doctorDetails.id).subscribe({
         next: (result) => {
-          result= result.filter(notification => notification.isSeen == false);
-          this.new=result.length;
+          result = result.filter((notification) => notification.isSeen == false);
+          this.new = result.length;
         },
       });
     }
-  } 
+  }
   ngOnInit() {
     this.patientDetails = JSON.parse(localStorage.getItem('currentPatient')!) || '0';
     this.doctorDetails = JSON.parse(localStorage.getItem('currentDoctor')!) || '0';
