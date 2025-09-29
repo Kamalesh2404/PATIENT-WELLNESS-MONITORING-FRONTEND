@@ -18,6 +18,10 @@ export class Authentication {
     return this.http.post<SignUpDoctorModel>(this.doctorApiUrl, doctor);
   }
 
+  getDoctorByMobile(mobile: string): Observable<SignUpDoctorModel[]>{
+    return this.http.get<SignUpDoctorModel[]>(`http://localhost:3000/doctors?mobile=${mobile}`);
+  }
+
   getPatients(): Observable<SignUpPatientModel[]> {
     return this.http.get<SignUpPatientModel[]>(this.patientApiUrl);
   }
@@ -25,4 +29,9 @@ export class Authentication {
   addPatient(patient: SignUpPatientModel): Observable<SignUpPatientModel> {
     return this.http.post<SignUpPatientModel>(this.patientApiUrl, patient);
   }
+
+  getPatientByMobile(mobile: string): Observable<SignUpPatientModel[]>{
+    return this.http.get<SignUpPatientModel[]>(`http://localhost:3000/patients?mobile=${mobile}`);
+  }
+
 }

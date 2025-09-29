@@ -12,6 +12,7 @@ import { HttpClient, HttpClientModule, HttpErrorResponse } from '@angular/common
 import { SignUpPatientModel } from '../../../Models/SignUpPatientModel';
 import { SignUpDoctorModel } from '../../../Models/SignUpDoctorModel';
 import { catchError, throwError } from 'rxjs';
+import { Authentication } from '../../../Services/authentication';
 
 @Component({
   selector: 'app-login',
@@ -23,7 +24,7 @@ export class Login {
   selectedForm = 'Form1';
   msg = '';
 
-  constructor(private http: HttpClient, private router: Router) {}
+  constructor(private http: HttpClient, private router: Router, private authService: Authentication) {}
 
   goToSignUp() {
     this.router.navigate(['auth/signup']);
@@ -49,8 +50,7 @@ export class Login {
 
     this.msg = '';
 
-    this.http
-      .get<SignUpDoctorModel[]>(`http://localhost:3000/doctors?mobile=${mobile}`)
+    this.authService.getDoctorByMobile(mobile!)
       .pipe(
         catchError((error: HttpErrorResponse) => {
           this.msg = 'Failed to connect to the server. Please try again later.';
@@ -84,8 +84,7 @@ export class Login {
 
     this.msg = '';
 
-    this.http
-      .get<SignUpPatientModel[]>(`http://localhost:3000/patients?mobile=${mobile}`)
+    this.authService.getPatientByMobile(mobile!)
       .pipe(
         catchError((error: HttpErrorResponse) => {
           this.msg = 'Failed to connect to the server. Please try again later.';

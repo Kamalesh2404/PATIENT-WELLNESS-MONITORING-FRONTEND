@@ -6,8 +6,6 @@ export const authGuard: CanActivateFn = (route, state) => {
   const isDoctor = localStorage.getItem('currentDoctor');
   const isPatient = localStorage.getItem('currentPatient');
   if (isDoctor != null) {
-    console.log('yeah i m triggered');
-
     return router.createUrlTree(['/doctor']);
   } else if (isPatient != null) {
     return router.createUrlTree(['/patient']);
