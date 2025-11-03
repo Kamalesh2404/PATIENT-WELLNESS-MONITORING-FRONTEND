@@ -7,6 +7,7 @@ import { Patient } from '../Models/Patient';
 import { Request } from '../Models/Request';
 import { Category } from '../Models/Category';
 import { DoctorDashboardResponse } from '../Models/DoctorDashboardResponse';
+import { PatientDoc } from '../Models/PatientDoc';
 
 @Injectable({
   providedIn: 'root',
@@ -26,14 +27,16 @@ export class DoctorService {
     };
   }
 
-  getDoctorById(id: string): Observable<Doctor> {
-    return this.http.get<Doctor>(`${this.api}/doctors/${id}`);
+  getPatientDetails(patientId: number): Observable<ApiResponse<PatientDoc>> {
+    return this.http
+      .get<ApiResponse<PatientDoc>>(`${this.baseUrl}/patient-details/${patientId}`)
+      .pipe(catchError(this.handleError<ApiResponse<PatientDoc>>()));
   }
-  updateDoctor(id: number, doctordata: Doctor): Observable<Doctor> {
-    return this.http.patch<Doctor>(`${this.api}/doctors/${id}`, doctordata);
-  }
-  getAllDoctors(): Observable<Doctor[]> {
-    return this.http.get<Doctor[]>(this.api);
+
+  updateProfile(doctorId: number, mobile: number): Observable<ApiResponse<Doctor>> {
+    return this.http
+      .patch<ApiResponse<Doctor>>(`${this.baseUrl}/${doctorId}/edit-profile`, { mobile })
+      .pipe(catchError(this.handleError<ApiResponse<Doctor>>()));
   }
 
   getAssignedPatients(doctorId: number): Observable<ApiResponse<Patient[]>> {

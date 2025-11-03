@@ -20,9 +20,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 })
 export class PatientDetails implements OnInit {
   patientsDetail: Patient = {} as Patient;
-  patientProgress: Progres = {} as Progres;
-  wellnessPlanAssigned: WellnessPlan[] = [];
-  trackerDetails: Tracker = {} as Tracker;
+  assignedDate: Date = new Date();
   router: Router = inject(Router);
   docApi = inject(DoctorService);
   patApi = inject(PatientService);
@@ -31,44 +29,18 @@ export class PatientDetails implements OnInit {
   msg = '';
 
   ngOnInit(): void {
-    const id = this.route.snapshot.paramMap.get('id');
-    if (!id) {
+    const patientId = this.route.snapshot.paramMap.get('id');
+    if (!patientId) {
       this.msg = 'No patient ID provided in the URL.';
       return;
     }
 
-    this.patApi
-      .getPatient()
-      .pipe(
-        catchError((error: HttpErrorResponse) => {
-          this.msg = 'Failed to load patient data. Please try again.';
-          console.error('API Error:', error);
-          return throwError(() => new Error('Failed to load patient data.'));
-        })
-      )
-      .subscribe((data: Patient[]) => {
-        const patient = data.find((p: Patient) => p.id === id);
-        if (patient) {
-          this.patientsDetail = patient;
-        } else {
-          this.msg = 'Patient not found.';
-        }
-      });
-
-    this.patApi
-      .getProgressByPatientId(id)
-      .pipe(
-        catchError((error: HttpErrorResponse) => {
-          this.msg = 'Failed to load patient progress. Please try again.';
-          console.error('API Error:', error);
-          return throwError(() => new Error('Failed to load patient progress.'));
-        })
-      )
-      .subscribe((data: Progres[]) => {
-        if (data && data.length > 0) {
-          this.patientProgress = data[0];
-        } else {
-          this.msg = 'No progress record found for this patient.';
+    this.docApi
+      .getPatientDetails(parseInt(patientId)).subscribe((response) => {
+        this.msg=response.message;
+        if (response.status) {
+          this.patientsDetail = response.data?.patient!;
+          this.assignedDate = response.data?.assignDate!;
         }
       });
   }

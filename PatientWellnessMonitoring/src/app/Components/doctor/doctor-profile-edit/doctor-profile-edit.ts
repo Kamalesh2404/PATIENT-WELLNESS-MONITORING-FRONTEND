@@ -31,20 +31,20 @@ export class DoctorProfileEdit {
       lname: ['', Validators.required],
       mobile: ['', [Validators.required, Validators.pattern(/^\d{10}$/)]],
       totalExperience: ['', Validators.required],
+      department: [''],
     });
-    
+
     this.loadDoctor();
   }
   loadDoctor() {
-    this.doctorDetails=JSON.parse(localStorage.getItem('currentDoctor')!) as Doctor;
-    this.profileForm.patchValue(this.doctorDetails);
-    // this.doctorService.getDoctorById(this.doctorDetails.id).subscribe((data) => {
-    //   console.log(data);
-
-    //   this.profileForm.patchValue(this.doctorDetails);
-    //   console.log(this.profileForm.value);
-    //   this.profileForm.disable();
-    // });
+    this.doctorDetails = JSON.parse(localStorage.getItem('currentDoctor')!) as Doctor;
+    this.profileForm.patchValue({
+      fname: this.doctorDetails.fname,
+      lname: this.doctorDetails.lname,
+      mobile: this.doctorDetails.mobile,
+      department: this.doctorDetails.department.toString(),
+      totalExperience: this.doctorDetails.totalExperience,
+    });
   }
   onEdit() {
     this.isEditing = true;
@@ -56,33 +56,23 @@ export class DoctorProfileEdit {
         id: this.doctorDetails.id,
         ...this.profileForm.getRawValue(),
       };
-      // this.generalService.checkNumber(updatedDoctor.mobile).then((exists) => {
-      //   if (exists) {
-      //     console.log('Mobile already there');
-
-      //     this.msg = 'Mobile number already exists!';
-      //   } else {
-      //     this.doctorService.updateDoctor(this.doctorDetails.id, updatedDoctor).subscribe(() => {
-      //       console.log('Doctor profile updated successfully');
-      //       console.log(updatedDoctor);
-      //       localStorage.setItem('currentDoctor', JSON.stringify(this.doctorDetails));
-      //       this.router.navigate(['doctor']);
-      //       this.loadDoctor();
-      //       console.log(this.profileForm.value);
-      //       this.profileForm.disable();
-      //       this.isEditing = false;
-      //     });
-      //   }
-      // });
-    } else {
-      console.log('Form is Invalid');
-    }
+      this.doctorService.updateProfile(updatedDoctor.id, updatedDoctor.mobile).subscribe((reponse) => {
+          this.msg=reponse.message;
+          if (reponse.status) {
+            localStorage.setItem('currentDoctor', JSON.stringify(reponse.data));
+            this.router.navigate(['doctor']);
+            this.loadDoctor();
+            this.profileForm.disable();
+            this.isEditing = false;
+          }   
+          });
+        }
   }
   onCancel() {
-  this.isEditing = false; 
-  this.profileForm.reset(this.doctorDetails); 
-  this.profileForm.disable();
-  this.msg = ''; 
-  console.log('Editing cancelled.');
-}
+    this.isEditing = false;
+    this.profileForm.reset(this.doctorDetails);
+    this.profileForm.disable();
+    this.msg = '';
+    console.log('Editing cancelled.');
+  }
 }
