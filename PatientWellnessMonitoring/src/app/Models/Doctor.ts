@@ -1,8 +1,10 @@
+import { Category } from "./Category";
+
 export interface Doctor{
-  id:string;
+  id:number;
   fname:string;
   lname:string;
-  mobile:string
+  mobile:number;
+  department:Category;
   totalExperience:number;
-  patientIds:string[];
 }

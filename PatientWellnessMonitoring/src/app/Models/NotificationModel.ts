@@ -1,7 +1,6 @@
 export interface NotificationModel {
-  id?:string;
+  id: number;
   description: string;
-  patientId: string;
-  doctorId: string;
+  timeStamp: Date;
   isSeen: boolean;
 }

@@ -1,40 +1,126 @@
-<div class="container p-5 flex flex-col align-top h-[60vh] w-[60vw] my-20 mx-auto bg-[#ebe6d5]">
-  <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
-    <p style="text-align: center"><strong>Doctor Profile Edit</strong></p>
-    <div class="flex flex-row gap-4">
-      <div class="flex flex-col w-1/2">
-        <label>First Name</label>
-        <input formControlName="fname" class="p-2 border rounded" value="Harpreet" />
-      </div>
-      <div class="flex flex-col w-1/2">
-        <label>Last Name</label>
-        <input formControlName="lname" class="p-2 border rounded" value="Singh" />
-      </div>
-    </div>
-    <br /><br />
-    <div class="flex flex-row gap-4">
-      <div class="flex flex-col w-1/2">
-        <label>PhoneNumber</label>
-        <input formControlName="mobile" class="p-2 border rounded" value="8978654321" />
-      </div>
-      <div class="flex flex-col w-1/2">
-        <label>Years of experience</label>
-        <input formControlName="totalExperience" class="p-2 border rounded" value="12" />
+<div class="bg-gradient-to-br from-green-100 to-blue-100 min-h-screen w-full p-4 lg:p-8 flex items-center justify-center">
+
+
+  <div class="bg-white shadow-2xl rounded-2xl p-6 sm:p-8 border border-gray-200 w-full max-w-2xl">
+
+    <!-- Profile Icon SVG with Theme Gradient - Placed at Top Center -->
+    <div class="relative flex items-center justify-center w-40 h-40 mx-auto -mt-24 mb-4">
+      <div class="absolute inset-0 rounded-full bg-gradient-to-br from-green-500 to-blue-500 blur-md opacity-20"></div>
+      <div class="relative rounded-full bg-gradient-to-br from-green-500 to-blue-500 p-1 shadow-lg">
+        <div class="bg-white rounded-full p-4">
+          <svg class="h-22 w-22 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A1.5 1.5 0 0118 21.75H6a1.5 1.5 0 01-1.499-1.632z" />
+          </svg>
+        </div>
       </div>
     </div>
-    <br /><br />
-    <div class="flex flex-row gap-4">
-      <button
-        type="button"
-        (click)="onEdit()"
-        class="bg-green-500 text-white px-6 py-3 text-lg rounded-md"
-      >
-        EDIT
-      </button>
+    
+    <!-- Header -->
+    <h2 class="text-3xl font-extrabold text-center text-gray-800 mb-8 pb-4 border-b border-gray-200">
+      Profile Details
+    </h2>
+
+    <!-- Form Fields -->
+    <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" id="profileForm">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <fieldset 
+          class="border-2 rounded-lg p-3 h-14 bg-white transition-shadow duration-300 focus-within:shadow-lg focus-within:border-green-600"
+          [ngClass]="{'border-green-500': isEditing, 'bg-gray-50 border-gray-300': !isEditing}">
+          <legend class="text-xs font-medium px-1" [ngClass]="{'text-green-600': isEditing, 'text-gray-500': !isEditing}">
+            First Name
+          </legend>
+          <input
+            formControlName="fname"
+            type="text"
+            placeholder="First Name"
+            class="w-full pt-0.5 text-base text-gray-700 focus:outline-none placeholder-gray-400 bg-transparent"
+          />
+        </fieldset>
+
+        <fieldset 
+          class="border-2 rounded-lg p-3 h-14 bg-white transition-shadow duration-300 focus-within:shadow-lg focus-within:border-green-600"
+          [ngClass]="{'border-green-500': isEditing, 'bg-gray-50 border-gray-300': !isEditing}">
+          <legend class="text-xs font-medium px-1" [ngClass]="{'text-green-600': isEditing, 'text-gray-500': !isEditing}">
+            Last Name
+          </legend>
+          <input
+            formControlName="lname"
+            type="text"
+            placeholder="Last Name"
+            class="w-full pt-0.5 text-base text-gray-700 focus:outline-none placeholder-gray-400 bg-transparent"
+          />
+        </fieldset>
+
+        <fieldset 
+          class="border-2 rounded-lg p-3 h-14 bg-white transition-shadow duration-300 focus-within:shadow-lg focus-within:border-green-600"
+          [ngClass]="{'border-green-500': isEditing, 'bg-gray-50 border-gray-300': !isEditing}">
+          <legend class="text-xs font-medium px-1" [ngClass]="{'text-green-600': isEditing, 'text-gray-500': !isEditing}">
+            Phone Number
+          </legend>
+          <input
+            formControlName="mobile"
+            type="tel"
+            placeholder="Phone Number"
+            class="w-full pt-0.5 text-base text-gray-700 focus:outline-none placeholder-gray-400 bg-transparent"
+          />
+        </fieldset>
+
+        <fieldset 
+          class="border-2 rounded-lg p-3 h-14 bg-white transition-shadow duration-300 focus-within:shadow-lg focus-within:border-green-600"
+          [ngClass]="{'border-green-500': isEditing, 'bg-gray-50 border-gray-300': !isEditing}">
+          <legend class="text-xs font-medium px-1" [ngClass]="{'text-green-600': isEditing, 'text-gray-500': !isEditing}">
+            Years of Experience
+          </legend>
+          <input
+            formControlName="totalExperience"
+            type="number"
+            placeholder="Years of Experience"
+            class="w-full pt-0.5 text-base text-gray-700 focus:outline-none placeholder-gray-400 bg-transparent"
+          />
+        </fieldset>
+      </div>
+    </form>
+    
+    <!-- Action Buttons -->
+    <div class="flex justify-end items-center gap-4 mt-8 pt-6 border-t border-gray-200">
+      @if(!isEditing){
+        <button
+          type="button"
+          (click)="onEdit()"
+          class="px-6 py-3 font-semibold text-white text-base rounded-xl shadow-lg transition-all duration-300 ease-in-out transform enabled:hover:scale-[1.02] enabled:hover:shadow-xl bg-gradient-to-r from-blue-500 to-blue-700 enabled:hover:from-blue-600 enabled:hover:to-blue-800"
+        >
+          Edit Profile
+        </button>
+      }
+      
       @if(isEditing){
-      <button type="submit" class="bg-blue-500 text-white px-6 py-3 text-lg rounded-md">DONE</button
-      >}
+        <button
+          type="button"
+          (click)="onCancel()"
+          class="px-6 py-3 font-semibold text-red-600 bg-white border-2 border-red-500 text-base rounded-xl shadow-lg transition-all duration-300 ease-in-out transform enabled:hover:scale-[1.02] enabled:hover:shadow-xl enabled:hover:bg-red-50"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          form="profileForm"
+          [disabled]="profileForm.invalid"
+          class="px-6 py-3 font-semibold text-white text-base rounded-xl shadow-lg transition-all duration-300 ease-in-out transform disabled:opacity-50 disabled:cursor-not-allowed enabled:hover:scale-[1.02] enabled:hover:shadow-xl bg-gradient-to-r from-green-500 to-green-700 enabled:hover:from-green-600 enabled:hover:to-green-800"
+        >
+          Save Changes
+        </button>
+      }
     </div>
-  </form>
-  <p class="text-center text-sm mt-2">{{ msg }}</p>
+
+    <!-- Feedback Message -->
+    <p class="text-center text-base mt-6 font-medium"
+        [ngClass]="{
+          'text-green-600': msg.includes('successful'),
+          'text-red-500': msg.includes('Failed') || msg.includes('Error')
+        }">
+      {{ msg }}
+    </p>
+    
+  </div>
 </div>
+

@@ -1,37 +1,80 @@
 import { inject, Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { SignUpDoctorModel } from '../Models/SignUpDoctorModel';
-import { SignUpPatientModel } from '../Models/SignUpPatientModel';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Observable, of } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import { Doctor } from '../Components/doctor/doctor'; 
+import { Patient } from '../Models/Patient';
+import { ApiResponse } from '../Models/ApiResponse';
+import { DoctorSignupRequest } from '../Models/DoctorSignupRequest'; 
+import { PatientSignupRequest } from '../Models/PatientSignupRequest'; 
+import { LoginRequest } from '../Models/LoginRequest'; 
+import { ChangePasswordRequest } from '../Models/ChangePasswordRequest';
+import { DoctorSignupResponse } from '../Models/DoctorSignupResponse';
+import { DoctorLoginResponse } from '../Models/DoctorLoginResponse';
+import { PatientSignupResponse } from '../Models/PatientSignupResponse';
+import { PatientLoginResponse } from '../Models/PatientLoginResponse';
 
 @Injectable({ providedIn: 'root' })
 export class Authentication {
-  private doctorApiUrl = 'http://localhost:3000/doctors';
-  private patientApiUrl = 'http://localhost:3000/patients';
-  private http: HttpClient = inject(HttpClient);
+    
+    private baseUrl = 'http://localhost:8081/api/v1/auth';
+    private http: HttpClient = inject(HttpClient);
 
-  getDoctors(): Observable<SignUpDoctorModel[]> {
-    return this.http.get<SignUpDoctorModel[]>(this.doctorApiUrl);
-  }
+    private handleError<T>() {
+        return (error: HttpErrorResponse): Observable<T> => {
+            const errorResponse: any = {
+                success: false, 
+                message: error.error?.message || `API error. Please try again.`,
+                data: null,
+            };
+            return of(errorResponse as T); 
+        };
+    }
 
-  addDoctor(doctor: SignUpDoctorModel): Observable<SignUpDoctorModel> {
-    return this.http.post<SignUpDoctorModel>(this.doctorApiUrl, doctor);
-  }
+    registerDoctor(request: DoctorSignupRequest): Observable<ApiResponse<DoctorSignupResponse>> {
+        return this.http
+            .post<ApiResponse<DoctorSignupResponse>>(`${this.baseUrl}/doctor-register`, request)
+            .pipe(catchError(this.handleError<ApiResponse<DoctorSignupResponse>>()));
+    }
 
-  getDoctorByMobile(mobile: string): Observable<SignUpDoctorModel[]>{
-    return this.http.get<SignUpDoctorModel[]>(`http://localhost:3000/doctors?mobile=${mobile}`);
-  }
+    getAllDoctors(): Observable<ApiResponse<Doctor[]>> {
+        return this.http
+            .get<ApiResponse<Doctor[]>>(`${this.baseUrl}/doctor-all`)
+            .pipe(catchError(this.handleError<ApiResponse<Doctor[]>>()));
+    }
 
-  getPatients(): Observable<SignUpPatientModel[]> {
-    return this.http.get<SignUpPatientModel[]>(this.patientApiUrl);
-  }
+    loginDoctor(request: LoginRequest): Observable<ApiResponse<DoctorLoginResponse>> {
+        return this.http
+            .post<ApiResponse<DoctorLoginResponse>>(`${this.baseUrl}/login-doctor`, request)
+            .pipe(catchError(this.handleError<ApiResponse<DoctorLoginResponse>>()));
+    }
+    
+    registerPatient(request: PatientSignupRequest): Observable<ApiResponse<PatientSignupResponse>> {
+        return this.http
+            .post<ApiResponse<PatientSignupResponse>>(`${this.baseUrl}/register-patient`, request)
+            .pipe(catchError(this.handleError<ApiResponse<PatientSignupResponse>>()));
+    }
 
-  addPatient(patient: SignUpPatientModel): Observable<SignUpPatientModel> {
-    return this.http.post<SignUpPatientModel>(this.patientApiUrl, patient);
-  }
+    loginPatient(request: LoginRequest): Observable<ApiResponse<PatientLoginResponse>> {
+        return this.http
+            .post<ApiResponse<PatientLoginResponse>>(`${this.baseUrl}/Login-patient`, request)
+            .pipe(catchError(this.handleError<ApiResponse<PatientLoginResponse>>()));
+    }
 
-  getPatientByMobile(mobile: string): Observable<SignUpPatientModel[]>{
-    return this.http.get<SignUpPatientModel[]>(`http://localhost:3000/patients?mobile=${mobile}`);
-  }
+    getAllPatientDetails(): Observable<ApiResponse<Patient[]>> {
+        return this.http
+            .get<ApiResponse<Patient[]>>(`${this.baseUrl}/patient-details`)
+            .pipe(catchError(this.handleError<ApiResponse<Patient[]>>()));
+    }
 
+    changePassword(
+        request: ChangePasswordRequest
+    ): Observable<ApiResponse<string>> {
+        return this.http
+            .patch<ApiResponse<string>>(
+                `${this.baseUrl}/changepassword`,
+                request
+            )
+            .pipe(catchError(this.handleError<ApiResponse<string>>()));
+    }
 }

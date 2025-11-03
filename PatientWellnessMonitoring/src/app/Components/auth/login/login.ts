@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   FormsModule,
@@ -7,12 +7,14 @@ import {
   Validators,
   ReactiveFormsModule,
 } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
-import { HttpClient, HttpClientModule, HttpErrorResponse } from '@angular/common/http';
-import { SignUpPatientModel } from '../../../Models/SignUpPatientModel';
-import { SignUpDoctorModel } from '../../../Models/SignUpDoctorModel';
-import { catchError, throwError } from 'rxjs';
+import { Router } from '@angular/router';
+import { HttpClientModule } from '@angular/common/http';
 import { Authentication } from '../../../Services/authentication';
+import { LoginRequest } from '../../../Models/LoginRequest';
+import { ApiResponse } from '../../../Models/ApiResponse';
+
+import { DoctorLoginResponse } from '../../../Models/DoctorLoginResponse';
+import { PatientLoginResponse } from '../../../Models/PatientLoginResponse';
 
 @Component({
   selector: 'app-login',
@@ -24,87 +26,64 @@ export class Login {
   selectedForm = 'Form1';
   msg = '';
 
-  constructor(private http: HttpClient, private router: Router, private authService: Authentication) {}
+  constructor(private router: Router, private authService: Authentication) {}
 
   goToSignUp() {
     this.router.navigate(['auth/signup']);
   }
 
-  doctorLoginForm = new FormGroup({
+  loginForm = new FormGroup({
     mobile: new FormControl('', [Validators.required, Validators.pattern(/^\d{10}$/)]),
     password: new FormControl('', [Validators.required]),
   });
 
-  patientLoginForm = new FormGroup({
-    mobile: new FormControl('', [Validators.required, Validators.pattern(/^\d{10}$/)]),
-    password: new FormControl('', [Validators.required]),
-  });
-
-  onDoctorSubmit() {
-    if (!this.doctorLoginForm.valid) {
-      this.msg = 'Please enter a valid mobile number and password.';
+  onSubmit() {
+    if (!this.loginForm.valid) {
+      this.msg = 'Please enter a valid 10-digit mobile number and password.';
       return;
     }
 
-    const { mobile, password } = this.doctorLoginForm.value;
+    const { mobile, password } = this.loginForm.value;
+    this.msg = 'Logging in...';
 
-    this.msg = '';
+    const role = this.selectedForm === 'Form1' ? 'doctor' : 'patient';
+    const redirectPath = role;
+    const localStorageKey = this.selectedForm === 'Form1' ? 'currentDoctor' : 'currentPatient';
+    const mobileNumber = parseInt(mobile!);
 
-    this.authService.getDoctorByMobile(mobile!)
-      .pipe(
-        catchError((error: HttpErrorResponse) => {
-          this.msg = 'Failed to connect to the server. Please try again later.';
-          console.error('HTTP Error:', error);
-          return throwError(() => new Error('Server connection failed.'));
-        })
-      )
-      .subscribe((users) => {
-        const user = users.find((u) => u.mobile === mobile && u.password === password);
+    const loginRequest: LoginRequest = {
+      mobile: mobileNumber,
+      password: password!,
+    };
 
-        if (user) {
-          this.msg = 'Login successful!';
-          delete user.password;
-          localStorage.setItem('currentDoctor', JSON.stringify(user));
-          setTimeout(() => {
-            this.router.navigate(['doctor']);
-          }, 500);
-        } else {
-          this.msg = 'Invalid mobile number or password.';
-        }
-      });
-  }
+    if (this.selectedForm === 'Form1') {
+      this.authService
+        .loginDoctor(loginRequest)
+        .subscribe((response: ApiResponse<DoctorLoginResponse>) => {
+          this.msg = response.message;
+          if (response.status && response.data) {
+            const user = response.data;
+            localStorage.setItem(localStorageKey, JSON.stringify(user));
 
-  onPatientSubmit() {
-    if (!this.patientLoginForm.valid) {
-      this.msg = 'Please enter a valid mobile number and password.';
-      return;
+            setTimeout(() => {
+              this.router.navigate([redirectPath]);
+            }, 500);
+          }
+        });
+    } else {
+      this.authService
+        .loginPatient(loginRequest)
+        .subscribe((response: ApiResponse<PatientLoginResponse>) => {
+          this.msg = response.message;
+          if (response.status && response.data) {
+            const user = response.data;
+            localStorage.setItem(localStorageKey, JSON.stringify(user));
+
+            setTimeout(() => {
+              this.router.navigate([redirectPath]);
+            }, 500);
+          }
+        });
     }
-
-    const { mobile, password } = this.patientLoginForm.value;
-
-    this.msg = '';
-
-    this.authService.getPatientByMobile(mobile!)
-      .pipe(
-        catchError((error: HttpErrorResponse) => {
-          this.msg = 'Failed to connect to the server. Please try again later.';
-          console.error('HTTP Error:', error);
-          return throwError(() => new Error('Server connection failed.'));
-        })
-      )
-      .subscribe((users) => {
-        const user = users.find((u) => u.mobile === mobile && u.password === password);
-
-        if (user) {
-          this.msg = 'Login successful!';
-          delete user.password;
-          localStorage.setItem('currentPatient', JSON.stringify(user));
-          setTimeout(() => {
-            this.router.navigate(['patient']);
-          }, 500);
-        } else {
-          this.msg = 'Invalid mobile number or password.';
-        }
-      });
   }
 }

@@ -4,20 +4,30 @@ import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-wellness-plan-info',
+  standalone: true, // Added standalone: true
   imports: [CommonModule],
   templateUrl: './wellness-plan-info.html',
-  styleUrl: './wellness-plan-info.css',
+  styleUrl: './wellness-plan-info.css', // Corrected typo styleUrls
 })
 export class WellnessPlanInfo implements OnInit {
   @Input() wellnessPlan: WellnessPlan = {} as WellnessPlan;
 
-  tasks: string[][] = this.wellnessPlan.tasks;
+  tasks: string[][] = []; // Initialize as empty, will be set in ngOnInit
+  eachDayTasks: string[] = [];
+  selectedDayIndex: number | null = 1; // Added to track selected day index
+
   ngOnInit() {
-    this.tasks = this.wellnessPlan.tasks;
+    // Ensure tasks are populated after @Input() wellnessPlan is available
+    if (this.wellnessPlan && this.wellnessPlan.tasks) {
+      this.tasks = this.wellnessPlan.tasks;
+    }
+  }
+  closeInfo(){
+    
   }
 
-  eachDayTasks: string[] = [];
-  setDay(eachDayTasks: string[], i: number) {
+  setDay(eachDayTasks: string[], index: number) {
     this.eachDayTasks = eachDayTasks;
+    this.selectedDayIndex = index; // Update the selected index
   }
 }

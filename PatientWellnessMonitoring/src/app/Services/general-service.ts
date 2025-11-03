@@ -1,92 +1,88 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { catchError, Observable, of } from 'rxjs';
 import { WellnessPlan } from '../Models/WellnessPlan';
 import { NotificationModel } from '../Models/NotificationModel';
 import { Tracker } from '../Models/Tracker';
 import { Progres } from '../Models/Progress';
-import { forkJoin } from 'rxjs';
 import { Authentication } from './authentication';
+import { ApiResponse } from '../Models/ApiResponse';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root',
 })
 export class GeneralService {
-  http = inject(HttpClient);
-  authenticationService = inject(Authentication);
-  private api = 'http://localhost:3000';
+  http = inject(HttpClient);
+  authenticationService = inject(Authentication);
+    
+  private apiBaseUrl = 'http://localhost:8081/api/v1';
+  private mockApiUrl = 'http://localhost:3000';
 
-  checkNumber(mobile: string): Promise<boolean> {
-    return new Promise((resolve) => {
-      forkJoin({
-        doctors: this.authenticationService.getDoctors(),
-        patients: this.authenticationService.getPatients(),
-      }).subscribe(({ doctors, patients }) => {
-        const exists =
-          doctors.some((doc) => doc.mobile === mobile) ||
-          patients.some((pat) => pat.mobile === mobile);
-        resolve(exists);
-      });
-    });
-  }
+  private handleError<T>() {
+    return (error: HttpErrorResponse): Observable<T> => {
+        console.error('API Error:', error);
+        const errorResponse: any = {
+            status: false,
+            message: error.error?.message || 'A network error occurred. Please try again.',
+            data: null,
+        };
+        return of(errorResponse as T);
+    };
+  }
 
-  getWellnessPlanById(id: string): Observable<WellnessPlan> {
-    return this.http.get<WellnessPlan>(`${this.api}/wellnessPlans/${id}`);
-  }
+getNotificationByDoctorId(doctorId: number): Observable<ApiResponse<NotificationModel[]>> {
+    return this.http
+        .get<ApiResponse<NotificationModel[]>>(
+            `${this.apiBaseUrl}/doctor/${doctorId}`
+        )
+        .pipe(catchError(this.handleError<ApiResponse<NotificationModel[]>>()));
+}
 
-  addTracker(newTracker: Tracker): Observable<Tracker> {
-    return this.http.post<Tracker>(`${this.api}/tracker`, newTracker);
-  }
+getNotificationByPatientId(patientId: number): Observable<ApiResponse<NotificationModel[]>> {
+    return this.http
+        .get<ApiResponse<NotificationModel[]>>(
+            `${this.apiBaseUrl}/patient/${patientId}`
+        )
+        .pipe(catchError(this.handleError<ApiResponse<NotificationModel[]>>()));
+}
 
-  addProgress(newProgress: Progres): Observable<Progres> {
-    return this.http.post<Progres>(`${this.api}/progress`, newProgress);
-  }
+  getWellnessPlanById(id: string): Observable<WellnessPlan> {
+    return this.http.get<WellnessPlan>(`${this.mockApiUrl}/wellnessPlans/${id}`);
+  }
 
-  addWellnessPlan(newPlan: WellnessPlan): Observable<WellnessPlan> {
-    return this.http.post<WellnessPlan>(`${this.api}/wellnessPlans`, newPlan);
-  }
+  addTracker(newTracker: Tracker): Observable<Tracker> {
+    return this.http.post<Tracker>(`${this.mockApiUrl}/tracker`, newTracker);
+  }
 
-  getWellnessPlan(): Observable<WellnessPlan[]> {
-    return this.http.get<WellnessPlan[]>(`${this.api}/wellnessPlans/`);
-  }
+  addProgress(newProgress: Progres): Observable<Progres> {
+    return this.http.post<Progres>(`${this.mockApiUrl}/progress`, newProgress);
+  }
 
-  getTracker(id: string): Observable<Tracker> {
-    return this.http.get<Tracker>(`${this.api}/tracker/${id}`);
-  }
+  addWellnessPlan(newPlan: WellnessPlan): Observable<WellnessPlan> {
+    return this.http.post<WellnessPlan>(`${this.mockApiUrl}/wellnessPlans`, newPlan);
+  }
 
-  updateTracker(trackerId: string, updatedTrack: string[][]): Observable<Tracker> {
-    console.log(updatedTrack);
+  getWellnessPlan(): Observable<WellnessPlan[]> {
+    return this.http.get<WellnessPlan[]>(`${this.mockApiUrl}/wellnessPlans/`);
+  }
 
-    return this.http.patch<Tracker>(`${this.api}/tracker/${trackerId}`, {
-      track: updatedTrack,
-    });
-  }
-  getNotificationByPatientId(id: string): Observable<NotificationModel[]> {
-    return this.http.get<NotificationModel[]>(
-      `http://localhost:3000/notifications?patientId=${id}`
-    );
-  }
-  getNotificationByDoctorId(id: string): Observable<NotificationModel[]> {
-    return this.http.get<NotificationModel[]>(`http://localhost:3000/notifications?doctorId=${id}`);
-  }
-  setNotification(
-    patientId: string,
-    doctorId: string,
-    text: string
-  ): Observable<NotificationModel> {
-    const payLoad: NotificationModel = {
-      patientId: patientId,
-      doctorId: doctorId,
-      description: text,
-      isSeen: false,
-    };
-    return this.http.post<NotificationModel>(`http://localhost:3000/notifications`, payLoad);
-  }
-  markNotificationAsSeen(id: string): Observable<NotificationModel> {
-    console.log(id);
+  getTracker(id: string): Observable<Tracker> {
+    return this.http.get<Tracker>(`${this.mockApiUrl}/tracker/${id}`);
+  }
 
-    return this.http.patch<NotificationModel>(`http://localhost:3000/notifications/${id}`, {
-      isSeen: true,
-    });
-  }
+  updateTracker(trackerId: string, updatedTrack: string[][]): Observable<Tracker> {
+    console.log(updatedTrack);
+
+    return this.http.patch<Tracker>(`${this.mockApiUrl}/tracker/${trackerId}`, {
+      track: updatedTrack,
+    });
+  }
+
+  markNotificationAsSeen(id: string): Observable<NotificationModel> {
+    console.log(id);
+
+    return this.http.patch<NotificationModel>(`${this.mockApiUrl}/notifications/${id}`, {
+      isSeen: true,
+    });
+  }
 }

@@ -1,0 +1,7 @@
+export enum Category {
+  CARDIOLOGY,
+  DERMATOLOGY,
+  NEUROLOGY,
+  ENDOCRINOLOGY,
+  PSYCHIATRY,
+}

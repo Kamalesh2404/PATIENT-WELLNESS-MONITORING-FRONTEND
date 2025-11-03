@@ -14,6 +14,10 @@ export class AssignedDoctorInfo implements OnInit {
   @Input('patient') patientDetails: any = {};
   doctorDetails: Doctor = {} as Doctor;
   doctorService: DoctorService = inject(DoctorService);
+
+  closeInfo(){
+    
+  }
   ngOnInit() {
     this.doctorService.getDoctorById(this.patientDetails!.doctor).subscribe({
       next: (result) => (this.doctorDetails = result),

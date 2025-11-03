@@ -1,138 +1,146 @@
 import { Component, inject } from '@angular/core';
 import {
-  FormsModule,
-  FormGroup,
-  FormControl,
-  Validators,
-  ReactiveFormsModule,
-  ValidationErrors,
-  AbstractControl,
+  FormsModule,
+  FormGroup,
+  FormControl,
+  Validators,
+  ReactiveFormsModule,
+  ValidationErrors,
+  AbstractControl,
 } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { Authentication } from '../../../Services/authentication';
 import { GeneralService } from '../../../Services/general-service';
 import { CommonModule } from '@angular/common';
-import { HttpErrorResponse } from '@angular/common/http';
-import { SignUpDoctorModel } from '../../../Models/SignUpDoctorModel';
-import { SignUpPatientModel } from '../../../Models/SignUpPatientModel';
+import { DoctorSignupRequest } from '../../../Models/DoctorSignupRequest';
+import { PatientSignupRequest } from '../../../Models/PatientSignupRequest';
+import { ApiResponse } from '../../../Models/ApiResponse';
+import { Category } from '../../../Models/Category';
+import { DoctorSignupResponse } from '../../../Models/DoctorSignupResponse';
+import { PatientSignupResponse } from '../../../Models/PatientSignupResponse';
 
 @Component({
-  selector: 'app-signup',
-  imports: [FormsModule, ReactiveFormsModule, CommonModule],
-  templateUrl: './signup.html',
-  styleUrl: './signup.css',
+  selector: 'app-signup',
+  standalone: true,
+  imports: [FormsModule, ReactiveFormsModule, CommonModule],
+  templateUrl: './signup.html',
+  styleUrl: './signup.css',
 })
 export class Signup {
-  selectedForm: 'form1' | 'form2' = 'form1';
-  userService = inject(Authentication);
-  generalService = inject(GeneralService);
-  constructor(private router: Router) {}
+  selectedForm: 'form1' | 'form2' = 'form1';
+  authService = inject(Authentication);
+  generalService = inject(GeneralService);
+  constructor(private router: Router) {}
 
-  doctorSignUpForm = new FormGroup(
-    {
-      fname: new FormControl('', [Validators.required, Validators.pattern(/^[A-Za-z]+$/)]),
-      lname: new FormControl('', [Validators.pattern(/^[A-Za-z]+$/)]),
-      totalExperience: new FormControl(0, [Validators.required, Validators.min(0), Validators.max(100)]),
-      mobile: new FormControl('', [Validators.required, Validators.pattern(/^\d{10}$/)]),
-      password: new FormControl('', [Validators.required, Validators.pattern(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%&]).{6,}$/)]),
-      cpassword: new FormControl('', [Validators.required]),
-    },
-    { validators: this.matchPasswords }
-  );
+  departments: string[] = Object.keys(Category).filter(key => isNaN(Number(key))); 
 
-  patientSignUpForm = new FormGroup(
-    {
-      fname: new FormControl('', [Validators.required, Validators.pattern(/^[A-Za-z]+$/)]),
-      lname: new FormControl('', [Validators.pattern(/^[A-Za-z]+$/)]),
-      age: new FormControl(0, [Validators.required, Validators.min(1), Validators.max(100)]),
-      mobile: new FormControl('', [Validators.required, Validators.pattern(/^\d{10}$/)]),
-      password: new FormControl('', [Validators.required, Validators.pattern(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%&]).{6,}$/)]),
-      cpassword: new FormControl('', [Validators.required]),
-      medicalHistory: new FormControl(''),
-    },
-    { validators: this.matchPasswords }
-  );
+  doctorSignUpForm = new FormGroup(
+    {
+      fname: new FormControl('', [Validators.required, Validators.pattern(/^[A-Za-z]+$/)]),
+      lname: new FormControl('', [Validators.pattern(/^[A-Za-z]+$/)]),
+      department: new FormControl('', [Validators.required]), 
+      totalExperience: new FormControl(0, [
+        Validators.required,
+        Validators.min(0),
+        Validators.max(100),
+      ]),
+      mobile: new FormControl('', [Validators.required, Validators.pattern(/^\d{10}$/)]),
+      password: new FormControl('', [
+        Validators.required,
+        Validators.pattern(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%&]).{6,}$/),
+      ]),
+      cpassword: new FormControl('', [Validators.required]),
+    },
+    { validators: this.matchPasswords }
+  );
 
-  matchPasswords(form: AbstractControl): ValidationErrors | null {
-    const password = form.get('password')?.value;
-    const cpassword = form.get('cpassword')?.value;
-    if (password && cpassword && password !== cpassword) return { passwordsMismatch: true };
-    return null;
-  }
+  patientSignUpForm = new FormGroup(
+    {
+      fname: new FormControl('', [Validators.required, Validators.pattern(/^[A-Za-z]+$/)]),
+      lname: new FormControl('', [Validators.pattern(/^[A-Za-z]+$/)]),
+      age: new FormControl(0, [Validators.required, Validators.min(1), Validators.max(100)]),
+      mobile: new FormControl('', [Validators.required, Validators.pattern(/^\d{10}$/)]),
+      password: new FormControl('', [
+        Validators.required,
+        Validators.pattern(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%&]).{6,}$/),
+      ]),
+      cpassword: new FormControl('', [Validators.required]),
+      medicalHistory: new FormControl(''),
+    },
+    { validators: this.matchPasswords }
+  );
 
-  msg = '';
+  matchPasswords(form: AbstractControl): ValidationErrors | null {
+    const password = form.get('password')?.value;
+    const cpassword = form.get('cpassword')?.value;
+    if (password && cpassword && password !== cpassword) return { passwordsMismatch: true };
+    return null;
+  }
 
-  onDoctorSubmit() {
-    if (!this.doctorSignUpForm.valid) {
-      this.msg = 'Please fill out the form correctly.';
-      return;
-    }
+  msg = '';
 
-    const newDoctor = this.doctorSignUpForm.value;
-    delete newDoctor.cpassword;
+  onDoctorSubmit() {
+    if (this.doctorSignUpForm.invalid) {
+      this.msg = 'Please fill out the form correctly.';
+      return;
+    } 
+    
 
-    this.generalService.checkNumber(newDoctor.mobile!).then((exists) => {
-      if (exists) {
-        this.msg = 'Mobile number already registered!';
-      } else {
-        const signupRequest = {
-          ...this.doctorSignUpForm.value,
-          patientIds: [],
-        } as SignUpDoctorModel;
+    const formValue = this.doctorSignUpForm.value;
+    const signupRequest: DoctorSignupRequest = {
+        fname: formValue.fname!,
+        lname: formValue.lname!,
+        totalExperience: formValue.totalExperience!,
+        mobile: parseInt(formValue.mobile!),
+        password: formValue.password!,
+        department: formValue.department as unknown as Category
+    };
+    
+    this.msg = 'Registering doctor...';
 
-        this.userService.addDoctor(signupRequest).subscribe({
-          next: () => {
-            this.msg = 'Doctor registered successfully!';
+    this.authService.registerDoctor(signupRequest).subscribe((response: ApiResponse<DoctorSignupResponse>) => {
+        this.msg = response.message;
+        if (response.status) { 
             this.doctorSignUpForm.reset();
             setTimeout(() => {
-              this.router.navigate(['auth/login'])
+                this.router.navigate(['auth/login']);
             }, 700);
-          },
-          error: (err: HttpErrorResponse) => {
-            this.msg = `Failed to register doctor. Error: ${err.message}`;
-            console.error(err);
-          },
-        });
-      }
+        }
     });
-  }
+  }
 
-  onPatientSubmit() {
-    if (!this.patientSignUpForm.valid) {
-      this.msg = 'Please fill out the form correctly.';
-      return;
-    }
+  onPatientSubmit() {
+    if (this.patientSignUpForm.invalid) {
+      this.msg = 'Please fill out the form correctly.';
+      return;
+    } 
+    
 
-    const newPatient = this.patientSignUpForm.value;
-    delete newPatient.cpassword;
+    const formValue = this.patientSignUpForm.value;
+    const signupRequest: PatientSignupRequest = {
+        fname: formValue.fname!,
+        lname: formValue.lname!,
+        age: formValue.age!,
+        mobile: parseInt(formValue.mobile!),
+        password: formValue.password!,
+        medicalHistory: formValue.medicalHistory!
+    };
+    
+    this.msg = 'Registering patient...';
+    
+    this.authService.registerPatient(signupRequest).subscribe((response: ApiResponse<PatientSignupResponse>) => {
+        this.msg = response.message;
 
-    this.generalService.checkNumber(newPatient.mobile!).then((exists) => {
-      if (exists) {
-        this.msg = 'Mobile number already registered!';
-      } else {
-        const signupRequest = {
-          ...this.patientSignUpForm.value,
-          doctor: '0',
-        } as SignUpPatientModel;
+        if (response.status) {
+          this.patientSignUpForm.reset();
+          setTimeout(() => {
+            this.router.navigate(['auth/login']);
+          }, 700);
+        }
+    });
+  }
 
-        this.userService.addPatient(signupRequest).subscribe({
-          next: () => {
-            this.msg = 'Patient registered successfully!';
-            this.patientSignUpForm.reset();
-            setTimeout(() => {
-              this.router.navigate(['auth/login'])
-            }, 700);
-          },
-          error: (err: HttpErrorResponse) => {
-            this.msg = `Failed to register patient. Error: ${err.message}`;
-            console.error(err);
-          },
-        });
-      }
-    });
-  }
-
-  toLogInPage() {
-    this.router.navigate(['auth/login']);
-  }
+  toLogInPage() {
+    this.router.navigate(['auth/login']);
+  }
 }

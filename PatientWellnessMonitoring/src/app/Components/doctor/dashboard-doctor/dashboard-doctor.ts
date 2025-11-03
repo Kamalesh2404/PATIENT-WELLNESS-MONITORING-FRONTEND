@@ -1,6 +1,6 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common'; // Import CommonModule for ngIf
+import { CommonModule } from '@angular/common';
 
 import { ActivatedRoute, Router } from '@angular/router';
 import { DoctorService } from '../../../Services/doctor-service';
@@ -8,6 +8,7 @@ import { PatientService } from '../../../Services/patient-service';
 import { Doctor } from '../../../Models/Doctor';
 import { Patient } from '../../../Models/Patient';
 import { catchError, throwError } from 'rxjs';
+import { Request } from '../../../Models/Request';
 
 @Component({
   selector: 'app-dashboard-doctor',
@@ -27,47 +28,31 @@ export class DashboardDoctor implements OnInit {
   route = inject(ActivatedRoute);
   docId: string | null = null;
   msg = '';
-
+  newPatientRequests: Request[] = [];
+  acceptRequest(id: number | undefined) {
+    this.docApi.acceptRequest(id!, this.doctorDetails.id).subscribe((response)=>{
+      this.msg = response.message;
+    })
+  }
   ngOnInit(): void {
-    // Check if doctorDetails exists in local storage
     if (!this.doctorDetails || !this.doctorDetails.id) {
       this.msg = 'Doctor information not found. Please log in again.';
       return;
     }
 
-    // Fetch doctor information
-    this.docApi
-      .getDoctorById(this.doctorDetails.id)
-      .pipe(
-        catchError((error: HttpErrorResponse) => {
-          this.msg = 'Failed to load doctor information. Please check your connection.';
-          console.error('API Error:', error);
-          return throwError(() => new Error('Failed to load doctor data.'));
-        })
-      )
-      .subscribe((data) => {
-        this.doctorInfo = data;
-        this.docId = this.doctorInfo.id;
-      });
+    this.docApi.getAssignedPatients(this.doctorDetails.id).subscribe((response) => {
+      this.msg = response.message;
+      if (response.status) {
+        this.patientDetails = response.data!;
+      }
+    });
+    this.docApi.getNewRequests(this.doctorDetails.department).subscribe((response) => {
+      this.msg = response.message;
+      if (response.status) {
+        this.newPatientRequests = response.data!;
+      }
+    });
 
-    // Fetch and filter patient data
-    this.patApi
-      .getPatient()
-      .pipe(
-        catchError((error: HttpErrorResponse) => {
-          this.msg = 'Failed to load patient data. Please try again later.';
-          console.error('API Error:', error);
-          return throwError(() => new Error('Failed to load patient data.'));
-        })
-      )
-      .subscribe((data) => {
-        this.patientDetails = data.filter((p: Patient) => p.doctor === this.doctorDetails.id);
-        this.unassigned = data.filter((an: Patient) => an.doctor === '0');
-
-        if (this.patientDetails.length === 0) {
-          this.msg = 'You have no assigned patients.';
-        }
-      });
   }
 
   viewInfo(patientId: string) {

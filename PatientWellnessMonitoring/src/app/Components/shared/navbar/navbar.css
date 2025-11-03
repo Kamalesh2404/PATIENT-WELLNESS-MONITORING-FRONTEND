@@ -25,13 +25,12 @@
   justify-content: center;
   gap: 10px;
   color: black;
-  
 }
 
 .user-profile-inner svg {
   width: 27px;
   height: 27px;
-  fill: #00B500;
+  fill: #00b500;
 }
 
 .user-profile-inner p {
@@ -39,11 +38,19 @@
 }
 
 .user-profile-inner p span.green {
-  color: #00B500;
+  color: #00b500;
 }
 
 .router-link-active {
-   background-color: rgba(0, 181, 0, 0.7);
+  background-color: rgba(0, 181, 0, 0.7);
   box-shadow: 0 0 10px rgba(0, 181, 0, 0.5);
   outline: none;
+}
+
+.active-link {
+  background-color: #059669;
+}
+
+.active-link span {
+  color: #ffffff;
 }
