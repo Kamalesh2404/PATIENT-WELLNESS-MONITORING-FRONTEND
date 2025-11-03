@@ -1,13 +1,10 @@
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
 import { ActivatedRoute, Router } from '@angular/router';
 import { DoctorService } from '../../../Services/doctor-service';
 import { PatientService } from '../../../Services/patient-service';
 import { Doctor } from '../../../Models/Doctor';
 import { Patient } from '../../../Models/Patient';
-import { catchError, throwError } from 'rxjs';
 import { Request } from '../../../Models/Request';
 
 @Component({
@@ -19,8 +16,12 @@ import { Request } from '../../../Models/Request';
 })
 export class DashboardDoctor implements OnInit {
   doctorInfo!: Doctor;
-  patientDetails: Patient[] = [];
+  assigned: Patient[] = [];
   unassigned: Patient[] = [];
+  newPatientRequests: Request[] = [];
+
+  patientDetails: Patient[] = [];
+ 
   docApi = inject(DoctorService);
   patApi = inject(PatientService);
   doctorDetails: Doctor = JSON.parse(localStorage.getItem('currentDoctor')!);
@@ -28,7 +29,7 @@ export class DashboardDoctor implements OnInit {
   route = inject(ActivatedRoute);
   docId: string | null = null;
   msg = '';
-  newPatientRequests: Request[] = [];
+ 
   acceptRequest(id: number | undefined) {
     this.docApi.acceptRequest(id!, this.doctorDetails.id).subscribe((response)=>{
       this.msg = response.message;
@@ -40,10 +41,11 @@ export class DashboardDoctor implements OnInit {
       return;
     }
 
-    this.docApi.getAssignedPatients(this.doctorDetails.id).subscribe((response) => {
+    this.docApi.getDoctorDashboardData(this.doctorDetails.id).subscribe((response) => {
       this.msg = response.message;
       if (response.status) {
-        this.patientDetails = response.data!;
+        this.assigned = response.data?.assignedPatients!;
+        this.unassigned = response.data?.unassignedPatients!;
       }
     });
     this.docApi.getNewRequests(this.doctorDetails.department).subscribe((response) => {
@@ -55,7 +57,7 @@ export class DashboardDoctor implements OnInit {
 
   }
 
-  viewInfo(patientId: string) {
+  viewInfo(patientId: number) {
     this.router.navigate(['doctor/patientinfo', patientId]);
   }
 

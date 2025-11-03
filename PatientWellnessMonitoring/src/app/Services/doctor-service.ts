@@ -6,13 +6,25 @@ import { ApiResponse } from '../Models/ApiResponse';
 import { Patient } from '../Models/Patient';
 import { Request } from '../Models/Request';
 import { Category } from '../Models/Category';
+import { DoctorDashboardResponse } from '../Models/DoctorDashboardResponse';
 
 @Injectable({
   providedIn: 'root',
 })
 export class DoctorService {
   http = inject(HttpClient);
-  private api = 'http://localhost:3000';
+  private baseUrl = 'http://localhost:8081/api/v1/doctor';
+
+  private handleError<T>() {
+    return (error: HttpErrorResponse): Observable<T> => {
+      const errorResponse: any = {
+        success: false,
+        message: error.error?.message || `API error. Please try again.`,
+        data: null,
+      };
+      return of(errorResponse as T);
+    };
+  }
 
   getDoctorById(id: string): Observable<Doctor> {
     return this.http.get<Doctor>(`${this.api}/doctors/${id}`);
@@ -26,9 +38,7 @@ export class DoctorService {
 
   getAssignedPatients(doctorId: number): Observable<ApiResponse<Patient[]>> {
     return this.http
-      .get<ApiResponse<Patient[]>>(
-        `http://localhost:8081/api/v1/doctor/my-patients/${doctorId}`
-      )
+      .get<ApiResponse<Patient[]>>(`http://localhost:8081/api/v1/doctor/my-patients/${doctorId}`)
       .pipe(
         catchError((err: HttpErrorResponse) =>
           of({
@@ -40,33 +50,21 @@ export class DoctorService {
       );
   }
 
-  acceptRequest(requestId: number, doctorId: number ): Observable<ApiResponse<Request>> {
-    console.log("Accept request called with", requestId, doctorId);
-    
+  acceptRequest(requestId: number, doctorId: number): Observable<ApiResponse<Request>> {
     return this.http
-      .patch<ApiResponse<Request>>(`http://localhost:8081/api/v1/doctor/acceptRequest`, {requestId, doctorId})
-      .pipe(
-        catchError((err: HttpErrorResponse) =>
-          of({
-            status: false,
-            message: err.error?.message || 'Failed to fetch assigned patients.',
-            data: null,
-          })
-        )
-      );
+      .patch<ApiResponse<Request>>(`${this.baseUrl}/plan-requests/accept`, { requestId, doctorId })
+      .pipe(catchError(this.handleError<ApiResponse<Request>>()));
   }
 
   getNewRequests(department: Category): Observable<ApiResponse<Request[]>> {
     return this.http
-      .get<ApiResponse<Request[]>>(`http://localhost:8081/api/v1/doctor/requests/${department}`)
-      .pipe(
-        catchError((err: HttpErrorResponse) =>
-          of({
-            status: false,
-            message: err.error?.message || 'Failed to fetch requests.',
-            data: null,
-          })
-        )
-      );
+      .get<ApiResponse<Request[]>>(`${this.baseUrl}/plan-requests/${department}`)
+      .pipe(catchError(this.handleError<ApiResponse<Request[]>>()));
+  }
+
+  getDoctorDashboardData(doctorId: number): Observable<ApiResponse<DoctorDashboardResponse>> {
+    return this.http
+      .get<ApiResponse<DoctorDashboardResponse>>(`${this.baseUrl}/dashboard/${doctorId}`)
+      .pipe(catchError(this.handleError<ApiResponse<DoctorDashboardResponse>>()));
   }
 }

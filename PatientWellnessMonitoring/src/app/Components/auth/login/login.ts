@@ -64,7 +64,8 @@ export class Login {
           if (response.status && response.data) {
             const user = response.data;
             localStorage.setItem(localStorageKey, JSON.stringify(user));
-
+            let jwt=user.token;
+            this.authService.setToken(jwt);
             setTimeout(() => {
               this.router.navigate([redirectPath]);
             }, 500);
@@ -78,7 +79,8 @@ export class Login {
           if (response.status && response.data) {
             const user = response.data;
             localStorage.setItem(localStorageKey, JSON.stringify(user));
-
+            let jwt=user.token;
+            this.authService.setToken(jwt);
             setTimeout(() => {
               this.router.navigate([redirectPath]);
             }, 500);

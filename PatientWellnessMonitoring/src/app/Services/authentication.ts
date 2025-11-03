@@ -19,6 +19,13 @@ export class Authentication {
     
     private baseUrl = 'http://localhost:8081/api/v1/auth';
     private http: HttpClient = inject(HttpClient);
+    private token:string = "";
+    public setToken(token:string):void{
+      this.token=token;
+    }
+    private getToken():string{
+      return this.token;
+    }
 
     private handleError<T>() {
         return (error: HttpErrorResponse): Observable<T> => {
@@ -57,7 +64,7 @@ export class Authentication {
 
     loginPatient(request: LoginRequest): Observable<ApiResponse<PatientLoginResponse>> {
         return this.http
-            .post<ApiResponse<PatientLoginResponse>>(`${this.baseUrl}/Login-patient`, request)
+            .post<ApiResponse<PatientLoginResponse>>(`${this.baseUrl}/login-patient`, request)
             .pipe(catchError(this.handleError<ApiResponse<PatientLoginResponse>>()));
     }
 
