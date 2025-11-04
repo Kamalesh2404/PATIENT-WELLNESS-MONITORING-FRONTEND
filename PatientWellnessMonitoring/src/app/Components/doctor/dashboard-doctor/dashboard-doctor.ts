@@ -21,7 +21,7 @@ export class DashboardDoctor implements OnInit {
   newPatientRequests: Request[] = [];
 
   patientDetails: Patient[] = [];
- 
+
   docApi = inject(DoctorService);
   patApi = inject(PatientService);
   doctorDetails: Doctor = JSON.parse(localStorage.getItem('currentDoctor')!);
@@ -29,11 +29,13 @@ export class DashboardDoctor implements OnInit {
   route = inject(ActivatedRoute);
   docId: string | null = null;
   msg = '';
- 
+
   acceptRequest(id: number | undefined) {
-    this.docApi.acceptRequest(id!, this.doctorDetails.id).subscribe((response)=>{
+    this.docApi.acceptRequest(id!, this.doctorDetails.id).subscribe((response) => {
       this.msg = response.message;
-    })
+      this.checkRequests();
+      this.getDashboardData();
+    });
   }
   ngOnInit(): void {
     if (!this.doctorDetails || !this.doctorDetails.id) {
@@ -41,6 +43,10 @@ export class DashboardDoctor implements OnInit {
       return;
     }
 
+    this.getDashboardData();
+    this.checkRequests();
+  }
+  getDashboardData(){
     this.docApi.getDoctorDashboardData(this.doctorDetails.id).subscribe((response) => {
       this.msg = response.message;
       if (response.status) {
@@ -48,20 +54,21 @@ export class DashboardDoctor implements OnInit {
         this.unassigned = response.data?.unassignedPatients!;
       }
     });
+  }
+  checkRequests() {
     this.docApi.getNewRequests(this.doctorDetails.department).subscribe((response) => {
       this.msg = response.message;
       if (response.status) {
         this.newPatientRequests = response.data!;
       }
     });
-
   }
 
   viewInfo(patientId: number) {
     this.router.navigate(['doctor/patientinfo', patientId]);
   }
 
-  assignPlan(patientId: string) {
+  assignPlan(patientId: number) {
     this.router.navigate([`doctor/assign/${patientId}/${this.doctorDetails.id}`]);
   }
 }

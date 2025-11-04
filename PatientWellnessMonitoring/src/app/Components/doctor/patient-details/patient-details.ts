@@ -4,10 +4,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { DoctorService } from '../../../Services/doctor-service';
 import { PatientService } from '../../../Services/patient-service';
 import { GeneralService } from '../../../Services/general-service';
-import { Progres } from '../../../Models/Progress';
 import { Patient } from '../../../Models/Patient';
 import { WellnessPlan } from '../../../Models/WellnessPlan';
-import { Tracker } from '../../../Models/Tracker';
 import { catchError, throwError } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 
@@ -36,7 +34,7 @@ export class PatientDetails implements OnInit {
     }
 
     this.docApi
-      .getPatientDetails(parseInt(patientId)).subscribe((response) => {
+      .getPatientDetailsWithAssign(parseInt(patientId)).subscribe((response) => {
         this.msg=response.message;
         if (response.status) {
           this.patientsDetail = response.data?.patient!;
@@ -45,7 +43,7 @@ export class PatientDetails implements OnInit {
       });
   }
 
-  showPlan(id: string) {
+  showPlan() {
     this.router.navigateByUrl(`doctor/patient-overview?patient=${this.patientsDetail.id}`);
   }
 }

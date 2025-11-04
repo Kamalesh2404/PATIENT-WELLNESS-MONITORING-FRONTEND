@@ -6,6 +6,7 @@ import { DoctorService } from '../../../Services/doctor-service';
 import { Router } from '@angular/router';
 import { GeneralService } from '../../../Services/general-service';
 import { NgClass } from '@angular/common';
+import { Authentication } from '../../../Services/authentication';
 
 @Component({
   selector: 'app-doctor-profile-edit',
@@ -24,7 +25,7 @@ export class DoctorProfileEdit {
   constructor(
     private fb: FormBuilder,
     private doctorService: DoctorService,
-    private generalService: GeneralService
+    private authService: Authentication
   ) {
     this.profileForm = this.fb.group({
       fname: ['', Validators.required],
@@ -45,6 +46,7 @@ export class DoctorProfileEdit {
       department: this.doctorDetails.department.toString(),
       totalExperience: this.doctorDetails.totalExperience,
     });
+    this.profileForm.disable();
   }
   onEdit() {
     this.isEditing = true;
@@ -56,18 +58,20 @@ export class DoctorProfileEdit {
         id: this.doctorDetails.id,
         ...this.profileForm.getRawValue(),
       };
-      this.doctorService.updateProfile(updatedDoctor.id, updatedDoctor.mobile).subscribe((reponse) => {
-          this.msg=reponse.message;
+      this.doctorService
+        .updateProfile(updatedDoctor.id, updatedDoctor.mobile)
+        .subscribe((reponse) => {
+          this.msg = reponse.message;
           if (reponse.status) {
-            localStorage.setItem('currentDoctor', JSON.stringify(reponse.data));
-            this.router.navigate(['doctor']);
-            this.loadDoctor();
-            this.profileForm.disable();
-            this.isEditing = false;
-          }   
-          });
-        }
+            this.authService.setToken(' ');
+            localStorage.removeItem('currentDoctor');
+            localStorage.removeItem('currentPatient');
+            this.router.navigateByUrl("auth/login");
+          }
+        });
+    }
   }
+
   onCancel() {
     this.isEditing = false;
     this.profileForm.reset(this.doctorDetails);

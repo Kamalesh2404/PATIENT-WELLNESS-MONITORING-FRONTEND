@@ -4,6 +4,7 @@ import { GeneralService } from '../../../Services/general-service';
 import { Doctor } from '../../../Models/Doctor';
 import { Patient } from '../../../Models/Patient';
 import { NotificationModel } from '../../../Models/NotificationModel';
+import { Authentication } from '../../../Services/authentication';
 
 @Component({
   selector: 'app-navbar',
@@ -15,13 +16,14 @@ export class Navbar implements OnInit {
   router = inject(Router);
   route = inject(ActivatedRoute);
   generalService = inject(GeneralService);
+  authService = inject(Authentication);
   new = 0;
   msg = '';
-  patientDetails:Patient = JSON.parse(localStorage.getItem('currentPatient')!) || null;
-  doctorDetails:Doctor = JSON.parse(localStorage.getItem('currentDoctor')!) || null;
-  isLogged = localStorage.getItem('currentDoctor') || localStorage.getItem('currentPatient') || null;
+  patientDetails: Patient = JSON.parse(localStorage.getItem('currentPatient')!) || null;
+  doctorDetails: Doctor = JSON.parse(localStorage.getItem('currentDoctor')!) || null;
+  isLogged =
+    localStorage.getItem('currentDoctor') || localStorage.getItem('currentPatient') || null;
   notifications: NotificationModel[] = [];
-
 
   checkNotifications(isDoctor: boolean) {
     if (!isDoctor) {
@@ -37,27 +39,29 @@ export class Navbar implements OnInit {
           }
         });
     } else {
-      this.generalService.getNotificationByDoctorId(this.doctorDetails.id)
-        .subscribe((response) => {
-          console.log(response.message);
-          if (response.status) {
-            this.notifications = response.data!.filter(
-              (notification: NotificationModel) => notification.isSeen == false
-            );
-            this.new = this.notifications.length;
-          }
-        });
+      this.generalService.getNotificationByDoctorId(this.doctorDetails.id).subscribe((response) => {
+        console.log(response.message);
+        if (response.status) {
+          this.notifications = response.data!.filter(
+            (notification: NotificationModel) => notification.isSeen == false
+          );
+          this.new = this.notifications.length;
+        }
+      });
     }
   }
   ngOnInit() {
-    this.patientDetails = JSON.parse(localStorage.getItem('currentPatient')!) || '0';
-    this.doctorDetails = JSON.parse(localStorage.getItem('currentDoctor')!) || '0';
+    this.patientDetails = JSON.parse(localStorage.getItem('currentPatient')!) || null;
+    this.doctorDetails = JSON.parse(localStorage.getItem('currentDoctor')!) || null;
     setInterval(() => {
-      this.checkNotifications(this.doctorDetails != null);
+      if (!this.patientDetails == null || !this.doctorDetails == null ) {
+        this.checkNotifications(this.doctorDetails != null);
+      }
     }, 2000);
   }
 
   logout() {
+    this.authService.setToken(' ');
     localStorage.removeItem('currentDoctor');
     localStorage.removeItem('currentPatient');
     this.isLogged = '0';

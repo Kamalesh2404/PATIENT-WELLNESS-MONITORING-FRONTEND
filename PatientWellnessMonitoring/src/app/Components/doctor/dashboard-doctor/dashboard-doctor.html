@@ -12,7 +12,7 @@
       style="height: calc(100vh - 4rem)"
     >
       <div class="bg-white shadow-2xl rounded-2xl p-6 border border-gray-200">
-        <h3 class="text-2xl font-bold text-gray-700 mb-4">Your Assigned Patients</h3>
+        <h3 class="text-2xl font-bold text-gray-700 mb-4">Plan Assigned Patients</h3>
         <div
           class="rounded-lg shadow-md overflow-hidden border border-gray-200 relative h-[200px] overflow-y-scroll"
         >
@@ -34,7 +34,7 @@
               </tr>
             </thead>
             <tbody class="text-gray-700">
-              @for(items of patientDetails; track items){
+              @for(items of assigned; track items){
               <tr class="border-t border-gray-200 hover:bg-green-50 transition duration-200">
                 <td class="px-6 py-4 whitespace-nowrap">{{ items.fname }} {{ items.lname }}</td>
                 <td class="px-6 py-4 whitespace-nowrap">{{ items.age }}</td>
@@ -55,7 +55,7 @@
       </div>
 
       <div class="bg-white shadow-2xl rounded-2xl p-6 border border-gray-200">
-        <h3 class="text-2xl font-bold text-gray-700 mb-4">Unassigned Patients</h3>
+        <h3 class="text-2xl font-bold text-gray-700 mb-4">Plan Unassigned Patients</h3>
         <div
           class="rounded-lg shadow-md overflow-hidden border border-gray-200 relative h-[200px] overflow-y-scroll"
         >

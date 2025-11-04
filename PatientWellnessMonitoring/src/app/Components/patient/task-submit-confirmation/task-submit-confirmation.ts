@@ -7,7 +7,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
   styleUrl: './task-submit-confirmation.css',
 })
 export class TaskSubmitConfirmation {
-  @Input() message = 'Are you sure you want to proceed?';
+  @Input() message = 'Are you sure you want to update the status of task?';
   @Output() confirmed = new EventEmitter<boolean>();
 
   onConfirm() {

@@ -1,227 +1,246 @@
-<div
-  class="container mx-auto p-6 sm:p-8 bg-white shadow-2xl rounded-2xl my-10 w-full max-w-4xl border border-gray-200"
->
-  <div class="text-center border-b border-gray-200 pb-6 mb-6">
-    <h3 class="text-3xl sm:text-4xl font-extrabold text-gray-800">Wellness Plan Assignment</h3>
-    <p class="text-lg text-gray-500 mt-2">
-      Assign or create a new wellness plan for
-      <span class="font-bold text-green-600">{{ patientDetail.fname }}</span>
-    </p>
-  </div>
+<div class="bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen w-full p-4 lg:p-8">
 
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 mb-8 text-base text-gray-700">
-    <p><b>Name:</b> {{ patientDetail.fname }} {{ patientDetail.lname }}</p>
-    <p><b>Age:</b> {{ patientDetail.age }}</p>
-    <p><b>Contact:</b> {{ patientDetail.mobile }}</p>
-    <div class="md:col-span-2">
-      <p class="font-semibold"><b>Medical History:</b></p>
-      <pre class="mt-1 p-3 bg-gray-50 rounded-lg text-gray-600 whitespace-pre-wrap font-sans">{{
-        patientDetail.medicalHistory | newLine
-      }}</pre>
+  <div
+    class="container mx-auto p-6 sm:p-8 bg-white shadow-2xl rounded-2xl my-10 w-full max-w-4xl border border-gray-200"
+  >
+    <div class="text-center border-b border-gray-200 pb-6 mb-6">
+      <h3 class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
+        Wellness Plan Assignment
+      </h3>
+      <p class="text-lg text-gray-500 mt-2">
+        Assign or create a new wellness plan for
+        <span class="font-bold text-green-600">{{ patientDetail.fname }}</span>
+      </p>
     </div>
-  </div>
 
-  <!-- Animated Toggle Switch for Plan Type Selection -->
-  <div class="w-full flex justify-center items-center mb-8">
-    <div class="relative flex w-full max-w-md bg-gray-200 rounded-full p-1 h-12">
-      <div
-        class="absolute top-1 left-1 h-10 bg-green-600 rounded-full shadow-md transition-all duration-300 ease-in-out"
-        [style.width]="'50%'"
-        [ngClass]="{
-          'transform translate-x-0': planType === 'existing',
-          'transform translate-x-full': planType === 'new'
-        }"
-      ></div>
-      <button
-        type="button"
-        (click)="planType = 'existing'; clearForm()"
-        class="flex-1 text-base font-semibold h-10 rounded-full transition-colors duration-300 z-10"
-        [ngClass]="{
-          'text-white': planType === 'existing',
-          'text-gray-700 hover:text-green-800': planType === 'new'
-        }"
-      >
-        Assign Existing Plan
-      </button>
-      <button
-        type="button"
-        (click)="planType = 'new'; clearForm()"
-        class="flex-1 text-base font-semibold h-10 rounded-full transition-colors duration-300 z-10"
-        [ngClass]="{
-          'text-white': planType === 'new',
-          'text-gray-700 hover:text-green-800': planType === 'existing'
-        }"
-      >
-        Create New Plan
-      </button>
-    </div>
-  </div>
-
-  <!-- Conditional Section: Assign Existing Plan -->
-  @if(planType==='existing'){
-  <div class="bg-gray-50 p-6 rounded-lg shadow-inner animate-fadeIn">
-    <h4 class="text-2xl font-bold mb-4 text-gray-700">Select an Existing Plan</h4>
-    <div class="flex flex-col space-y-4">
-      <!-- Styled Select Dropdown -->
-      <fieldset
-        class="border-2 border-gray-300 rounded-lg p-2 h-14 bg-white transition-shadow duration-300 hover:shadow-md"
-      >
-        <legend class="text-xs font-medium text-gray-500 px-1">Wellness Plan</legend>
-        <div class="relative">
-          <select
-            [(ngModel)]="selectedId"
-            class="w-full pt-0.5 text-base text-gray-700 focus:outline-none bg-transparent appearance-none pr-8"
-          >
-            <option value="" disabled selected>Select a plan from the list</option>
-            @for(item of wellnessPlan; track item.id){
-            <option [value]="item.id">{{ item.planName }} ({{ item.days }} Days)</option>
-            }
-          </select>
-          <div
-            class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700"
-          >
-            <svg
-              class="h-5 w-5"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path
-                fill-rule="evenodd"
-                d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.25 4.25a.75.75 0 01-1.06 0L5.23 8.27a.75.75 0 01.02-1.06z"
-                clip-rule="evenodd"
-              />
-            </svg>
-          </div>
-        </div>
-      </fieldset>
-
-      <!-- Themed Button -->
-      <button
-        type="button"
-        [disabled]="!selectedId"
-        (click)="updatePatient()"
-        class="mt-2 w-full p-3 font-bold text-white text-lg rounded-xl shadow-lg transition-all duration-300 ease-in-out transform disabled:opacity-50 disabled:cursor-not-allowed enabled:hover:scale-[1.02] enabled:hover:shadow-xl bg-gradient-to-r from-blue-500 to-blue-700 enabled:hover:from-blue-600 enabled:hover:to-blue-800"
-      >
-        Assign Selected Plan
-      </button>
-    </div>
-  </div>
-  }
-
-  <!-- Conditional Section: Create New Plan -->
-  @if(planType==='new'){
-  <div class="bg-gray-50 p-6 rounded-lg shadow-inner animate-fadeIn">
-    <h4 class="text-2xl font-bold mb-4 text-gray-700">Create a New Plan</h4>
-
-    <!-- Styled Plan Name Input -->
-    <fieldset
-      class="border-2 border-gray-300 rounded-lg p-2 h-14 bg-white transition-shadow duration-300 hover:shadow-md mb-6"
+    <div
+      class="flex flex-col items-center w-full mb-8 text-base text-gray-700"
     >
-      <legend class="text-xs font-medium text-gray-500 px-1">Plan Name</legend>
-      <input
-        type="text"
-        [(ngModel)]="newPlan.planName"
-        placeholder="e.g., Post-Surgery Recovery"
-        class="w-full pt-0.5 text-base text-gray-700 focus:outline-none placeholder-gray-400 bg-transparent"
-      />
-    </fieldset>
-
-    <!-- Tasks Section -->
-    <div class="space-y-4">
-      @for(dayTasks of newPlan.tasks; track $index; let dayIndex = $index){
-      <div class="p-4 border border-gray-200 rounded-lg shadow-sm bg-white">
-        <div class="flex justify-between items-center mb-4">
-          <span class="font-bold text-lg text-green-700">Day {{ $index + 1 }}</span>
-          @if(dayIndex>0){
-          <button
-            (click)="removeDay($index)"
-            class="text-sm font-medium text-red-500 hover:text-red-700 transition duration-200"
-          >
-            Remove Day
-          </button>
-          }
+      <div class="w-full max-w-lg space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-4">
+          <p><b>Name:</b> {{ patientDetail.fname }} {{ patientDetail.lname }}</p>
+          <p><b>Age:</b> {{ patientDetail.age }}</p>
         </div>
-        <div class="space-y-3">
-          @for(task of dayTasks; track $index; let taskIndex = $index){
-          <div class="flex items-center space-x-2">
-            <!-- Styled Task Input -->
-            <fieldset
-              class="flex-grow border-2 border-gray-300 rounded-lg p-2 h-12 bg-white transition-shadow duration-300 hover:shadow-sm"
+
+        <p><b>Contact:</b> {{ patientDetail.mobile }}</p>
+        <div>
+          <p class="font-semibold"><b>Medical History:</b></p>
+          <pre
+            class="mt-1 p-3 bg-gray-50 rounded-lg text-gray-600 whitespace-pre-wrap font-sans"
+            >{{ patientDetail.medicalHistory | newLine }}</pre
+          >
+        </div>
+      </div>
+    </div>
+    
+    <div class="w-full flex justify-center items-center mb-8">
+      <div
+        class="relative flex w-full max-w-md bg-gray-200 rounded-full p-1 h-12"
+      >
+        <div
+          class="absolute top-1 left-1 h-10 bg-green-600 rounded-full shadow-md transition-all duration-300 ease-in-out"
+          [style.width]="'50%'"
+          [ngClass]="{
+            'transform translate-x-0': planType === 'existing',
+            'transform translate-x-full': planType === 'new'
+          }"
+        ></div>
+        <button
+          type="button"
+          (click)="planType = 'existing'; clearForm()"
+          class="flex-1 text-base font-semibold h-10 rounded-full transition-colors duration-300 z-10"
+          [ngClass]="{
+            'text-white': planType === 'existing',
+            'text-gray-700 hover:text-green-800': planType === 'new'
+          }"
+        >
+          Assign Existing Plan
+        </button>
+        <button
+          type="button"
+          (click)="planType = 'new'; clearForm()"
+          class="flex-1 text-base font-semibold h-10 rounded-full transition-colors duration-300 z-10"
+          [ngClass]="{
+            'text-white': planType === 'new',
+            'text-gray-700 hover:text-green-800': planType === 'existing'
+          }"
+        >
+          Create New Plan
+        </button>
+      </div>
+    </div>
+
+    @if(planType==='existing'){
+    <div class="bg-gray-50 p-6 rounded-lg shadow-inner animate-fadeIn">
+      <h4 class="text-2xl font-bold mb-4 text-gray-700">
+        Select an Existing Plan
+      </h4>
+      <div class="flex flex-col space-y-4">
+        <fieldset
+          class="border-2 border-gray-300 rounded-lg px-3 py-2 bg-white transition-shadow duration-300 hover:shadow-md"
+        >
+          <legend class="text-xs font-medium text-gray-500 px-1">
+            Wellness Plan
+          </legend>
+          <div class="relative">
+            <select
+              [(ngModel)]="selectedId"
+              class="w-full text-base text-gray-700 focus:outline-none bg-transparent appearance-none pr-8"
             >
-              <legend class="text-xs font-medium text-gray-500 px-1">
-                Task {{ taskIndex + 1 }}
-              </legend>
-              <input
-                type="text"
-                [(ngModel)]="dayTasks[taskIndex]"
-                (ngModelChange)="checkForEmptyTasks()"
-                placeholder="Enter a wellness task"
-                class="w-full pt-0.5 text-sm text-gray-700 focus:outline-none placeholder-gray-400 bg-transparent"
-              />
-            </fieldset>
-            @if(taskIndex>0){
-            <button
-              (click)="removeTask(dayIndex, taskIndex)"
-              class="text-gray-400 hover:text-red-600 transition duration-200 p-2 rounded-full"
+              <option value="" disabled selected>Select a plan from the list</option>
+              @for(item of wellnessPlans; track item.id){
+              <option [value]="item.id">
+                {{ item.name }} ({{ item.days }} Days)
+              </option>
+              }
+            </select>
+            <div
+              class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700"
             >
               <svg
-                xmlns="http://www.w3.org/2000/svg"
                 class="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
               >
                 <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M6 18L18 6M6 6l12 12"
+                  fill-rule="evenodd"
+                  d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.25 4.25a.75.75 0 01-1.06 0L5.23 8.27a.75.75 0 01.02-1.06z"
+                  clip-rule="evenodd"
                 />
               </svg>
+            </div>
+          </div>
+        </fieldset>
+
+        <button
+          type="button"
+          [disabled]="!selectedId"
+          (click)="assignPlan()"
+          class="mt-2 w-full p-3 font-bold text-white text-lg rounded-xl shadow-lg transition-all duration-300 ease-in-out transform disabled:opacity-50 disabled:cursor-not-allowed enabled:hover:scale-[1.02] enabled:hover:shadow-xl bg-gradient-to-r from-blue-500 to-indigo-600 enabled:hover:from-blue-600 enabled:hover:to-indigo-700"
+        >
+          Assign Selected Plan
+        </button>
+      </div>
+    </div>
+    } 
+    
+    @if(planType==='new'){
+    <div class="bg-gray-50 p-6 rounded-lg shadow-inner animate-fadeIn">
+      <h4 class="text-2xl font-bold mb-4 text-gray-700">Create a New Plan</h4>
+
+      <fieldset
+        class="border-2 border-gray-300 rounded-lg px-3 py-2 bg-white transition-shadow duration-300 hover:shadow-md mb-6"
+      >
+        <legend class="text-xs font-medium text-gray-500 px-1">Plan Name</legend>
+        <input
+          type="text"
+          [(ngModel)]="newPlan.planName"
+          placeholder="e.g., Post-Surgery Recovery"
+          class="w-full text-base text-gray-700 focus:outline-none placeholder-gray-400 bg-transparent"
+        />
+      </fieldset>
+
+      <div class="space-y-4">
+        @for(dayTasks of newPlan.tasks; track $index; let dayIndex = $index){
+        <div class="p-4 border border-gray-200 rounded-lg shadow-sm bg-white">
+          <div class="flex justify-between items-center mb-4">
+            <span class="font-bold text-lg text-green-700"
+              >Day {{ $index + 1 }}</span
+            >
+            @if(dayIndex>0){
+            <button
+              (click)="removeDay($index)"
+              class="text-sm font-medium text-red-500 hover:text-red-700 transition duration-200"
+            >
+              Remove Day
             </button>
             }
           </div>
-          }
+
+          <div class="space-y-3">
+            @for(task of dayTasks; track $index; let taskIndex = $index){
+            <div class="flex items-center space-x-2">
+              <fieldset
+                class="flex-grow border-2 border-gray-300 rounded-lg px-3 py-2 bg-white transition-shadow duration-300 hover:shadow-sm"
+              >
+                <legend class="text-xs font-medium text-gray-500 px-1">
+                  Task {{ taskIndex + 1 }}
+                </legend>
+                <input
+                  type="text"
+                  [(ngModel)]="dayTasks[taskIndex]"
+                  (ngModelChange)="checkForEmptyTasks()"
+                  placeholder="Enter a wellness task"
+                  class="w-full text-sm text-gray-700 focus:outline-none placeholder-gray-400 bg-transparent"
+                />
+              </fieldset>
+              @if(taskIndex>0){
+              <button
+                (click)="removeTask(dayIndex, taskIndex)"
+                class="text-gray-400 hover:text-red-600 transition duration-200 p-2 rounded-full"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                </svg>
+              </button>
+              }
+            </div>
+            }
+          </div>
+
+          <button
+            (click)="addTask(dayIndex)"
+            [disabled]="dayTasks.length >= 10"
+            class="mt-4 px-4 py-2 text-sm font-semibold text-white rounded-lg shadow-md transition duration-200 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed"
+          >
+            Add Task
+          </button>
         </div>
+        }
+      </div>
+
+      <div
+        class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 mt-6"
+      >
         <button
-          (click)="addTask(dayIndex)"
-          [disabled]="dayTasks.length >= 2"
-          class="mt-4 px-4 py-2 text-sm font-semibold text-white rounded-lg shadow-md transition duration-200 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed"
+          (click)="addDay()"
+          class="w-full p-3 font-bold text-gray-700 text-lg rounded-xl shadow-md transition-all duration-300 ease-in-out transform enabled:hover:scale-[1.02] enabled:hover:shadow-lg bg-white border-2 border-green-500"
         >
-          Add Task
+          Add New Day
+        </button>
+
+        <button
+          (click)="createAndAssignPlan()"
+          [disabled]="!newPlan.planName || newPlan.tasks.length === 0 || emptyTask"
+          class="w-full p-3 font-bold text-white text-lg rounded-xl shadow-lg transition-all duration-300 ease-in-out transform disabled:opacity-50 disabled:cursor-not-allowed enabled:hover:scale-[1.02] enabled:hover:shadow-xl bg-gradient-to-r from-blue-500 to-indigo-600 enabled:hover:from-blue-600 enabled:hover:to-indigo-700"
+        >
+          Create and Assign Plan
         </button>
       </div>
-      }
     </div>
+    }
 
-    <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 mt-6">
-      <button
-        (click)="addDay()"
-        class="w-full p-3 font-bold text-gray-700 text-lg rounded-xl shadow-md transition-all duration-300 ease-in-out transform enabled:hover:scale-[1.02] enabled:hover:shadow-lg bg-white border-2 border-green-500"
-      >
-        Add New Day
-      </button>
-      <button
-        (click)="createAndAssignPlan()"
-        [disabled]="!newPlan.planName || newPlan.tasks.length === 0 || emptyTask"
-        class="w-full p-3 font-bold text-white text-lg rounded-xl shadow-lg transition-all duration-300 ease-in-out transform disabled:opacity-50 disabled:cursor-not-allowed enabled:hover:scale-[1.02] enabled:hover:shadow-xl bg-gradient-to-r from-blue-500 to-blue-700 enabled:hover:from-blue-600 enabled:hover:to-blue-800"
-      >
-        Create and Assign Plan
-      </button>
-    </div>
+    <p
+      class="text-center text-base mt-6 font-medium"
+      [ngClass]="{
+        'text-green-600': msg.includes('successful'),
+        'text-red-500': msg.includes('Failed')
+      }"
+    >
+      {{ msg }}
+    </p>
   </div>
-  }
-
-  <!-- Global Feedback Message -->
-  <p
-    class="text-center text-base mt-6 font-medium"
-    [ngClass]="{
-      'text-green-600': msg.includes('successful'),
-      'text-red-500': msg.includes('Failed')
-    }"
-  >
-    {{ msg }}
-  </p>
 </div>

@@ -1,7 +1,9 @@
+import { Category } from "./Category";
+
 export interface Request {
-  id?: number;
-  requestDescription: String;
+  id: number;
+  requestDescription: string;
   isAccepted: boolean;
-  category: String;
+  category: Category;
   patientId: number;
 }

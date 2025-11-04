@@ -8,6 +8,10 @@ import { Request } from '../Models/Request';
 import { Category } from '../Models/Category';
 import { DoctorDashboardResponse } from '../Models/DoctorDashboardResponse';
 import { PatientDoc } from '../Models/PatientDoc';
+import { GetWellnessPlanResponse } from '../Models/GetWellnessPlanResponse';
+import { CreateAndAssignPlanRequest } from '../Models/CreateAndAssignPlanRequest';
+import { AssignExistingPlanRequest } from '../Models/AssignExistingPlanRequest';
+import { PatientOverviewDto } from '../Models/PatientOverview';
 
 @Injectable({
   providedIn: 'root',
@@ -26,31 +30,42 @@ export class DoctorService {
       return of(errorResponse as T);
     };
   }
+  getPatientOverviewData(patientId: number): Observable<ApiResponse<PatientOverviewDto>> {
+    return this.http
+      .get<ApiResponse<PatientOverviewDto>>(`${this.baseUrl}/adherence/${patientId}`)
+      .pipe(catchError(this.handleError<ApiResponse<PatientOverviewDto>>()));
+  }
 
-  getPatientDetails(patientId: number): Observable<ApiResponse<PatientDoc>> {
+  getPatientDetailsWithAssign(patientId: number): Observable<ApiResponse<PatientDoc>> {
     return this.http
       .get<ApiResponse<PatientDoc>>(`${this.baseUrl}/patient-details/${patientId}`)
       .pipe(catchError(this.handleError<ApiResponse<PatientDoc>>()));
+  }
+
+  
+
+  createAndAssignNewPlan(request: CreateAndAssignPlanRequest): Observable<ApiResponse<any>> {
+    return this.http
+      .post<ApiResponse<any>>(`${this.baseUrl}/createAndAssignPlan`, request)
+      .pipe(catchError(this.handleError<ApiResponse<any>>()));
+  }
+
+  assignExistingPlan(request: AssignExistingPlanRequest): Observable<ApiResponse<any>> {
+    return this.http
+      .post<ApiResponse<any>>(`${this.baseUrl}/assign-plan`, request)
+      .pipe(catchError(this.handleError<ApiResponse<any>>()));
+  }
+
+  getAllWellnessPlans(): Observable<ApiResponse<GetWellnessPlanResponse[]>> {
+    return this.http
+      .get<ApiResponse<GetWellnessPlanResponse[]>>(`${this.baseUrl}/wellness-plans`)
+      .pipe(catchError(this.handleError<ApiResponse<GetWellnessPlanResponse[]>>()));
   }
 
   updateProfile(doctorId: number, mobile: number): Observable<ApiResponse<Doctor>> {
     return this.http
       .patch<ApiResponse<Doctor>>(`${this.baseUrl}/${doctorId}/edit-profile`, { mobile })
       .pipe(catchError(this.handleError<ApiResponse<Doctor>>()));
-  }
-
-  getAssignedPatients(doctorId: number): Observable<ApiResponse<Patient[]>> {
-    return this.http
-      .get<ApiResponse<Patient[]>>(`http://localhost:8081/api/v1/doctor/my-patients/${doctorId}`)
-      .pipe(
-        catchError((err: HttpErrorResponse) =>
-          of({
-            status: false,
-            message: err.error?.message || 'Failed to fetch assigned patients.',
-            data: null,
-          })
-        )
-      );
   }
 
   acceptRequest(requestId: number, doctorId: number): Observable<ApiResponse<Request>> {

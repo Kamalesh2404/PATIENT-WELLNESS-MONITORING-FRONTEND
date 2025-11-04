@@ -1,19 +1,16 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { catchError, throwError } from 'rxjs';
 import { DoctorService } from '../../../Services/doctor-service';
 import { PatientService } from '../../../Services/patient-service';
 import { GeneralService } from '../../../Services/general-service';
-import { WellnessPlan } from '../../../Models/WellnessPlan';
 import { Doctor } from '../../../Models/Doctor';
 import { Patient } from '../../../Models/Patient';
 import { ActivatedRoute, Router } from '@angular/router';
-import { HttpErrorResponse } from '@angular/common/http';
 import { NewLinePipe } from '../../../new-line-pipe';
-import { ApiResponse } from '../../../Models/ApiResponse';
 import { AssignExistingPlanRequest } from '../../../Models/AssignExistingPlanRequest';
 import { CreateAndAssignPlanRequest } from '../../../Models/CreateAndAssignPlanRequest';
+import { GetWellnessPlanResponse } from '../../../Models/GetWellnessPlanResponse';
 
 @Component({
   selector: 'app-assign-plan',
@@ -31,7 +28,8 @@ export class AssignPlan implements OnInit {
   router = inject(Router);
   patientDetail: Patient = {} as Patient;
   planType: 'existing' | 'new' = 'existing';
-  wellnessPlan: WellnessPlan[] = [];
+  wellnessPlans: GetWellnessPlanResponse[] = [];
+
   doctorId: string | null = null;
   docInfo!: Doctor;
   emptyTask = false;
@@ -50,29 +48,27 @@ export class AssignPlan implements OnInit {
   ngOnInit(): void {
     const patientId = this.route.snapshot.paramMap.get('patientId');
     this.doctorId = this.route.snapshot.paramMap.get('doctorId');
+    if (!patientId) {
+      this.msg = 'No patient ID provided in the URL.';
+      return;
+    }
+    if (!this.doctorId) {
+      this.msg = 'No doctor ID provided in the URL.';
+      return;
+    }
+    this.docApi.getPatientDetailsWithAssign(parseInt(patientId)).subscribe((response) => {
+      this.msg = response.message;
+      if (response.status) {
+        this.patientDetail = response.data?.patient!;
+      }
+    });
 
-    this.docApi
-      .getDoctorById(this.doctorId!)
-      .pipe(
-        catchError((error: HttpErrorResponse) => {
-          this.msg = 'Failed to load doctor information. Please check your connection.';
-          console.error('API Error:', error);
-          return throwError(() => new Error('Failed to load doctor data.'));
-        })
-      )
-      .subscribe((data) => (this.docInfo = data));
-    this.genApi
-      .getWellnessPlan()
-      .pipe(
-        catchError((error: HttpErrorResponse) => {
-          this.msg = 'Failed to load existing wellness plans. Please try again.';
-          console.error('API Error:', error);
-          return throwError(() => new Error('Failed to load wellness plans.'));
-        })
-      )
-      .subscribe((data) => {
-        this.wellnessPlan = data;
-      });
+    this.docApi.getAllWellnessPlans().subscribe((response) => {
+      this.msg = response.message;
+      if (response.status) {
+        this.wellnessPlans = response.data!;
+      }
+    });
   }
 
   addDay() {
@@ -112,25 +108,18 @@ export class AssignPlan implements OnInit {
       planName: this.newPlan.planName,
       days: rawTasks.length,
       tasks: rawTasks,
-      patientId: this.patientDetail.id 
+      patientId: this.patientDetail.id,
     };
 
     this.msg = 'Creating and assigning plan...';
-    this.docApi
-      .createAndAssignNewPlan(planToSend)
-      .subscribe({
-        next: (response: ApiResponse<any>) => {
-          this.msg = response.message || 'Wellness plan assigned successfully!';
-          this.router.navigate(['doctor']);
-        },
-        error: (err: HttpErrorResponse) => {
-          this.msg = 'An error occurred during assignment. Please try again.';
-          console.error('API Error:', err);
-        },
-      });
+    this.docApi.createAndAssignNewPlan(planToSend).subscribe((response) => {
+      this.msg = response.message;
+      if (response.status) {
+        this.router.navigate(['doctor']);
+      }
+    });
   }
-
-  updatePatient() {
+  assignPlan() {
     if (!this.selectedId) {
       this.msg = 'Please select a wellness plan from the list.';
       return;
@@ -138,21 +127,15 @@ export class AssignPlan implements OnInit {
 
     const request: AssignExistingPlanRequest = {
       planId: parseInt(this.selectedId, 10),
-      patientId: this.patientDetail.id
+      patientId: this.patientDetail.id,
     };
 
     this.msg = 'Assigning selected plan...';
-    this.docApi
-      .assignExistingPlan(request)
-      .subscribe({
-        next: (response: ApiResponse<any>) => {
-          this.msg = response.message || 'Wellness plan assigned successfully!';
-          this.router.navigate(['doctor']);
-        },
-        error: (err: HttpErrorResponse) => {
-          this.msg = 'An error occurred during assignment. Please try again.';
-          console.error('API Error:', err);
-        },
-      });
+    this.docApi.assignExistingPlan(request).subscribe((response) => {
+      this.msg = response.message;
+      if (response.status) {
+        this.router.navigate(['doctor']);
+      }
+    });
   }
 }

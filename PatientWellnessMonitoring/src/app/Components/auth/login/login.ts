@@ -61,10 +61,19 @@ export class Login {
         .loginDoctor(loginRequest)
         .subscribe((response: ApiResponse<DoctorLoginResponse>) => {
           this.msg = response.message;
+          console.log(this.msg , "here");
+          
           if (response.status && response.data) {
-            const user = response.data;
+            const user = {
+              id:response.data.doctorId,
+                fname:response.data.fname,
+                lname:response.data.lname,
+                mobile:response.data.mobile,
+                department:response.data.department,
+                totalExperience:response.data.totalExperience
+            };
             localStorage.setItem(localStorageKey, JSON.stringify(user));
-            let jwt=user.token;
+            let jwt=response.data.token;
             this.authService.setToken(jwt);
             setTimeout(() => {
               this.router.navigate([redirectPath]);
@@ -77,9 +86,16 @@ export class Login {
         .subscribe((response: ApiResponse<PatientLoginResponse>) => {
           this.msg = response.message;
           if (response.status && response.data) {
-            const user = response.data;
+            const user = {
+              id:response.data.patientId,
+                fname:response.data.fname,
+                lname:response.data.lname,
+                mobile:response.data.mobile,
+                medicalHistory:response.data.medicalHistory,
+                age:response.data.age
+            };
             localStorage.setItem(localStorageKey, JSON.stringify(user));
-            let jwt=user.token;
+            let jwt=response.data.token;
             this.authService.setToken(jwt);
             setTimeout(() => {
               this.router.navigate([redirectPath]);

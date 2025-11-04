@@ -1,145 +1,362 @@
-<div class="bg-gradient-to-br from-green-100 to-blue-100 min-h-screen w-full p-4 lg:p-8 flex items-center justify-center">
+<div
+  class="bg-gradient-to-br from-green-100 to-blue-100 min-h-screen w-full p-4 lg:p-8 flex items-center justify-center"
+>
+  <div
+    class="bg-white shadow-2xl rounded-2xl p-6 sm:p-8 border border-gray-200 w-full max-w-4xl"
+  >
+    <div
+      class="flex flex-col sm:flex-row justify-between items-center mb-6 border-b border-gray-200 pb-6 gap-4"
+    >
+      <h1
+        class="text-center sm:text-left text-2xl lg:text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-blue-600"
+      >
+        {{ patientDetails!.fname }}, Welcome Back!
+      </h1>
+      @if (hasDoctor) {
+      <button
+        (click)="showDoctor()"
+        title="View Your Doctor Details"
+        class="flex items-center space-x-1 px-2 py-2 bg-gray-100 rounded-lg text-gray-600 hover:bg-green-100 hover:text-green-700 transition duration-200 shadow-sm hover:shadow-md"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z"
+          />
+        </svg>
+        <span class="text-sm font-medium">{{
+          dashboardData!.assignedDoctor.fname
+        }}</span>
+      </button>
+      }
+    </div>
 
-    <div class="bg-white shadow-2xl rounded-2xl p-6 sm:p-8 border border-gray-200 w-full max-w-4xl">
+    @if (hasPlan) {
+    <p class="text-center text-sm mb-6 text-gray-600">
+      Current Plan:
+      <span
+        class="font-semibold text-blue-600 hover:text-blue-800 cursor-pointer underline decoration-dotted"
+        (click)="showPlan()"
+        title="View Plan Info"
+      >
+        {{ dashboardData!.wellnessPlan.planName }}
+      </span>
+    </p>
+    }
 
-        <div class="flex flex-col sm:flex-row justify-between items-center mb-6 border-b border-gray-200 pb-6 gap-4">
-            <h1 class="text-center sm:text-left text-3xl lg:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-blue-600">
-        {{ patientDetails!.fname }}, Welcome Back!
-      </h1>
-            @if (hasDoctor) {
-        <button
-          (click)="showDoctor()"
-          title="View Your Doctor Details"
-          class="flex items-center space-x-2 px-4 py-2 bg-gray-100 rounded-lg text-gray-600 hover:bg-green-100 hover:text-green-700 transition duration-200 shadow-sm hover:shadow-md"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
-          <span class="text-sm font-medium">{{ dashboardData!.doctorDto.fname }}</span>
-        </button>
-      }
-    </div>
-
-        @if (hasPlan) {
-      <p class="text-center text-sm mb-6 text-gray-600">
-        Current Plan:
-        <span
-          class="font-semibold text-blue-600 hover:text-blue-800 cursor-pointer underline decoration-dotted"
-          (click)="showPlan()"
-          title="View Plan Info">
-            {{ dashboardData!.wellnessPlanDto.planName }}
-        </span>
-      </p>
-    }
-
-        @if(!isShowDoctor() && !isShowPlan()){
-      <div class="bg-gray-50 rounded-xl border border-gray-200 p-6 min-h-[300px] flex flex-col">
-        
-
-                <div *ngIf="loading && !errorMessage" class="flex flex-col justify-center items-center flex-grow text-green-600">
-          <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600"></div>
-          <p class="mt-4 font-medium">Loading your data...</p>
-        </div>
-
-                        <div *ngIf="errorMessage && !loading && !hasPlan && !hasPendingRequest" class="bg-red-100 border border-red-300 text-red-700 p-4 rounded-xl text-center flex-grow flex flex-col items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <p class="font-semibold">{{ errorMessage }}</p>
-        </div>
-
-
-                <div *ngIf="!loading && !hasDoctor && hasPendingRequest" class="flex flex-col justify-center items-center flex-grow text-blue-600 p-6">
-          <div class="animate-spin rounded-full h-12 w-12 border-t-4 border-b-4 border-blue-500 mb-3"></div>
-          <p class="font-semibold text-lg">A request is already raised, waiting for doctor to accept.</p>
-          <p class="mt-1 text-sm text-gray-500">We'll notify you once a doctor has reviewed your request.</p>
-        </div>
-
-
-                <div *ngIf="!loading && !hasDoctor && !hasPendingRequest" class="flex flex-col justify-center items-center flex-grow text-gray-500 p-6">
-          <h2 class="text-xl font-bold text-gray-700 mb-4 text-center">Start Your Wellness Journey</h2>
-          <p class="mb-6 text-center text-sm">You currently don't have a doctor assigned or a plan active. Raise a request to get started.</p>
-          
-          <button
-            (click)="requestPlan()"
-            [disabled]="isRequestingPlan"
-            class="px-6 py-3 font-semibold text-white text-base rounded-xl shadow-lg transition-all duration-300 ease-in-out bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 disabled:opacity-50"
-          >
-            <span *ngIf="isRequestingPlan">Submitting Request...</span>
-            <span *ngIf="!isRequestingPlan">Raise New Plan Request</span>
-          </button>
-        </div>
-        
-
-                <div *ngIf="!loading && hasDoctor && !hasPlan" class="bg-yellow-100 border border-yellow-300 text-yellow-700 p-4 rounded-xl text-center flex-grow flex flex-col items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-          </svg>
-          <p class="font-semibold">No plan is assigned yet.</p>
-          <p class="mt-1 text-sm">Your assigned doctor ({{ dashboardData!.doctorDto.fname }}) needs to create your first wellness plan.</p>
-        </div>
-
-                <div *ngIf="!loading && hasPlan && todaysTasks.length > 0" class="flex flex-col flex-grow">
-          <h2 class="text-xl font-bold text-gray-700 mb-4 text-center">Today's Wellness Tasks (Day {{ dayNumber }})</h2>
-
-          <div class="space-y-4 flex-grow overflow-y-auto max-h-[40vh] p-1">
-            @for(task of todaysTasks; track task.id){
-                            <div 
-                [class.bg-green-50]="task.taskStatus === 1"
-                [class.bg-white]="task.taskStatus !== 1"
-                class="flex items-center justify-between space-x-4 p-4 rounded-lg border border-gray-200 shadow-sm transition duration-200"
-              >
-                <label class="flex-1 text-base font-medium cursor-default" [class.text-gray-400]="task.taskStatus === 1" [class.text-gray-700]="task.taskStatus !== 1">
-                  {{ task.taskName }}
-                </label>
-                
-                                <button
-                  (click)="markTaskAsDone(task)"
-                  [disabled]="task.taskStatus === 1 || loading"
-                  [class.bg-green-500]="task.taskStatus !== 1"
-                  [class.bg-gray-300]="task.taskStatus === 1"
-                  class="px-3 py-1 text-xs font-semibold text-white rounded-full transition duration-150 ease-in-out disabled:cursor-not-allowed"
-                >
-                  {{ task.taskStatus === 1 ? 'COMPLETED' : 'Mark Done' }}
-                </button>
-              </div>
-            }
-          </div>
-        </div>
-        
-        <div *ngIf="!loading && hasPlan && todaysTasks.length > 0 && todaysTasks.every(t => t.taskStatus === 1)" 
-             class="text-center text-green-600 p-6 bg-green-50 rounded-lg border border-green-200 flex flex-col items-center justify-center mt-6">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <p class="text-md font-semibold">All tasks completed for today. Great job!</p>
+    @if(!isShowDoctor() && !isShowPlan()){
+    <div
+      class="bg-gray-50 rounded-xl border border-gray-200 p-6 min-h-[300px] flex flex-col"
+    >
+      @if (loading && !errorMessage) {
+      <div
+        class="flex flex-col justify-center items-center flex-grow text-green-600"
+      >
+        <div
+          class="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600"
+        ></div>
+        <p class="mt-4 font-medium">Loading your data...</p>
+      </div>
+      }
+      @if (errorMessage && !loading && !hasPlan && !hasPendingRequest) {
+      <div
+        class="bg-red-100 border border-red-300 text-red-700 p-4 rounded-xl text-center flex-grow flex flex-col items-center justify-center"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-10 w-10 mb-2"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
+        </svg>
+        <p class="font-semibold">{{ errorMessage }}</p>
+      </div>
+      }
+      @if (!loading && !hasDoctor && hasPendingRequest) {
+      <div
+        class="flex flex-col justify-center items-center flex-grow text-blue-600 p-6"
+      >
+        <div
+          class="animate-spin rounded-full h-12 w-12 border-t-4 border-b-4 border-blue-500 mb-3"
+        ></div>
+        <p class="font-semibold text-lg">
+          A request is already raised, waiting for doctor to accept.
+        </p>
+        <p class="mt-1 text-sm text-gray-500">
+          We'll notify you once a doctor has reviewed your request.
+        </p>
+      </div>
+      }
+      @if (!loading && !hasDoctor && !hasPendingRequest) {
+      <div
+        class="flex flex-col justify-center items-center flex-grow text-gray-500 p-6"
+      >
+        @if(!showRequestForm()){
+        <div class="flex flex-col justify-center items-center text-center">
+          <h2 class="text-xl font-bold text-gray-700 mb-4">
+            Start Your Wellness Journey
+          </h2>
+          <p class="mb-6 text-sm">
+            You currently don't have a doctor assigned or a plan active. Raise
+            a request to get started.
+          </p>
+          <button
+            (click)="showRequestForm.set(true)"
+            class="px-6 py-3 font-semibold text-white text-base rounded-xl shadow-lg transition-all duration-300 ease-in-out bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700"
+          >
+            <span>Raise New Plan Request</span>
+          </button>
         </div>
+        } @if(showRequestForm()){
+        <form (ngSubmit)="requestPlan()" class="w-full max-w-lg animate-fadeIn">
+          <h2 class="text-xl font-bold text-gray-700 mb-6 text-center">
+            New Plan Request
+          </h2>
+          <div class="mb-6">
+            <label
+              for="category"
+              class="block text-sm font-medium text-gray-700 mb-1"
+              >Select Category</label
+            >
+            <select
+              id="category"
+              name="category"
+              [(ngModel)]="newRequest.category"
+              required
+              class="w-full p-3 text-base text-gray-700 focus:outline-none bg-white border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            >
+              @for(cat of categories; track cat.key){
+              <option [ngValue]="cat.value">
+                {{ cat.key }}
+              </option>
+              }
+            </select>
+          </div>
+          <div class="mb-6">
+            <label
+              for="description"
+              class="block text-sm font-medium text-gray-700 mb-1"
+              >Request Details</label
+            >
+            <textarea
+              id="description"
+              name="description"
+              [(ngModel)]="newRequest.requestDescription"
+              required
+              rows="4"
+              placeholder="Briefly describe your symptoms or what you're looking for in a plan..."
+              class="w-full p-3 text-base text-gray-700 focus:outline-none bg-white border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            ></textarea>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <button
+              type="button"
+              (click)="cancelRequest()"
+              [disabled]="isRequestingPlan"
+              class="w-full px-6 py-3 font-semibold text-gray-700 text-base rounded-xl shadow-md transition-all duration-300 bg-gray-100 hover:bg-gray-200 disabled:opacity-50"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              [disabled]="isRequestingPlan || !newRequest.requestDescription"
+              class="w-full px-6 py-3 font-semibold text-white text-base rounded-xl shadow-lg transition-all duration-300 ease-in-out bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 disabled:opacity-50"
+            >
+              @if (isRequestingPlan) {
+              <span>Submitting Request...</span>
+              } @if (!isRequestingPlan) {
+              <span>Submit Request</span>
+              }
+            </button>
+          </div>
+        </form>
+        }
+      </div>
+      }
+      @if (!loading && hasDoctor && !hasPlan) {
+      <div
+        class="bg-yellow-100 border border-yellow-300 text-yellow-700 p-4 rounded-xl text-center flex-grow flex flex-col items-center justify-center"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-10 w-10 mb-2"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+          />
+        </svg>
+        <p class="font-semibold">No plan is assigned yet.</p>
+        <p class="mt-1 text-sm">
+          Your assigned doctor ({{ dashboardData!.assignedDoctor.fname }}) needs
+          to create your first wellness plan.
+        </p>
+      </div>
+      }
+      @if (!loading && hasPlan && todaysTasks.length > 0) {
+      <div class="flex flex-col flex-grow">
+        <h2 class="text-xl font-bold text-gray-700 mb-4 text-center">
+          Today's Wellness Tasks (Day {{ dayNumber }})
+        </h2>
 
+        <div class="space-y-4 flex-grow overflow-y-scroll max-h-[40vh] p-1">
+          @for(task of todaysTasks; track task.id){
+          <div
+            class="flex items-center justify-between p-4 rounded-lg bg-white shadow border border-gray-100"
+          >
+            <label class="flex-1 text-base font-medium text-gray-700">
+              {{ task.taskName }}
+            </label>
 
-                <div *ngIf="!loading && hasPlan && todaysTasks.length === 0" class="flex flex-col justify-center items-center flex-grow text-gray-500">
-           <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-300 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <p class="font-semibold text-lg">No tasks scheduled for today.</p>
-          <p class="mt-1 text-sm">Enjoy your day!</p>
-        </div>
+            <div
+              class="flex items-center space-x-4 min-w-[180px] justify-end"
+            >
+              @if (task.taskStatus === "Not_Started" || !task.taskStatus) {
+              <label class="flex items-center cursor-pointer">
+                <input
+                  type="radio"
+                  [name]="'task-status-' + task.id"
+                  (change)="onTaskChange(task, taskStatusEnum.Completed)"
+                  [checked]="false" [disabled]="loading"
+                  class="h-4 w-4 text-green-600 focus:ring-green-500"
+                />
+                <span class="ml-2 text-sm">Completed</span>
+              </label>
 
+              <label class="flex items-center cursor-pointer">
+                <input
+                  type="radio"
+                  [name]="'task-status-' + task.id"
+                  (change)="onTaskChange(task, taskStatusEnum.Not_Completed)"
+                  [checked]="false" [disabled]="loading"
+                  class="h-4 w-4 text-red-600 focus:ring-red-500"
+                />
+                <span class="ml-2 text-sm">Incomplete</span>
+              </label>
+              } @else {
+              <span
+                class="text-xs font-semibold px-2.5 py-1 rounded-full flex-shrink-0"
+                [ngClass]="{
+                  'bg-green-100 text-green-700':
+                    task.taskStatus === 'Completed',
+                  'bg-red-100 text-red-700':
+                    task.taskStatus === 'Not_Completed'
+                }"
+              >
+                {{
+                  task.taskStatus === 'Completed' ? 'Completed' : 'Incomplete'
+                }}
+              </span>
+              }
+            </div>
+          </div>
+          }
+        </div>
+      </div>
 
-      </div>
+      @if (!loading && hasPlan && todaysTasks.length > 0 && allTasksCompleted) {
+      <div
+        class="text-center text-green-600 p-6 bg-green-50 rounded-lg border border-green-200 flex flex-col items-center justify-center mt-6"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-8 w-8 mb-2"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
+        </svg>
+        <p class="text-md font-semibold">
+          All tasks completed for today. Great job!
+        </p>
+      </div>
+      } }
+      @if (!loading && hasPlan && todaysTasks.length === 0) {
+      <div
+        class="flex flex-col justify-center items-center flex-grow text-gray-500"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-12 w-12 text-gray-300 mb-3"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
+        </svg>
+        <p class="font-semibold text-lg">No tasks scheduled for today.</p>
+        <p class="mt-1 text-sm">Enjoy your day!</p>
+      </div>
+      }
+    </div>
+    }
+    @else if(isShowDoctor()){
+    <div
+      class="bg-gray-50 rounded-xl border border-gray-200 p-4 relative max-w-3xl mx-auto"
+    >
+      <app-assigned-doctor-info
+        [doctorDetails]="dashboardData!.assignedDoctor"
+      ></app-assigned-doctor-info>
+      <button
+        (click)="isShowDoctor.set(false)"
+        class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-3xl font-bold leading-none z-20"
+      >
+        &times;
+      </button>
+    </div>
+    } @else {
+    <div
+      class="bg-gray-50 rounded-xl border border-gray-200 p-4 relative max-w-3xl mx-auto"
+    >
+      <app-wellness-plan-info
+        [wellnessPlan]="dashboardData!.wellnessPlan"
+      ></app-wellness-plan-info>
+      <button
+        (click)="isShowPlan.set(false)"
+        class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-3xl font-bold leading-none z-20"
+      >
+        &times;
+      </button>
+    </div>
+    }
+  </div>
 
-                }
-    @else if(isShowDoctor()){
-            <div class="bg-gray-50 rounded-xl border border-gray-200 p-4 relative max-w-3xl mx-auto">
-         <app-assigned-doctor-info [doctorDetails]="dashboardData!.doctorDto"></app-assigned-doctor-info>
-         <button (click)="isShowDoctor.set(false)" class="absolute top-6 right-6 text-gray-400 hover:text-gray-600 z-20">&times;</button>
-      </div>
-    }
-    @else {
-            <div class="bg-gray-50 rounded-xl border border-gray-200 p-4 relative max-w-3xl mx-auto">
-        <app-wellness-plan-info [wellnessPlan]="dashboardData!.wellnessPlanDto"></app-wellness-plan-info>
-         <button (click)="isShowPlan.set(false)" class="absolute top-6 right-6 text-gray-400 hover:text-gray-600 z-20">&times;</button>
-      </div>
-    }
-
-  </div>
+  @if (showConfirmationDialog()) {
+  <app-task-submit-confirmation
+    (onConfirm)="confirmTaskUpdate()"
+    (confirmed)="handleConfirmation($event)"
+  >
+  </app-task-submit-confirmation>
+  }
 </div>
