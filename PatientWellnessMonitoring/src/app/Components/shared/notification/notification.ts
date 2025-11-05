@@ -48,12 +48,12 @@ export class Notification implements OnInit {
     if (this.patientDetails && this.patientDetails.id) {
       id = this.patientDetails.id;
       apiCall = this.generalService.getNotificationByPatientId(id);
-    } 
+    }
     // 3. If no patient, check for a valid doctor.
     else if (this.doctorDetails && this.doctorDetails.id) {
       id = this.doctorDetails.id;
       apiCall = this.generalService.getNotificationByDoctorId(id);
-    } 
+    }
     // 4. If neither, set message and exit.
     else {
       this.msg = 'User not logged in or ID missing.';
@@ -69,7 +69,7 @@ export class Notification implements OnInit {
           // 6. Changed to 'response.status' for consistency
           if (response.status && response.data) {
             this.notification = response.data || [];
-            this.newCount = this.notification.filter(n => !n.isSeen).length;
+            this.newCount = this.notification.filter((n) => !n.isSeen).length;
             this.msg = this.notification.length === 0 ? 'You have no notifications.' : '';
           } else {
             this.msg = response.message || 'Failed to fetch notifications.';
@@ -84,35 +84,51 @@ export class Notification implements OnInit {
   }
 
   markAsSeen(notificationId: number): void {
-    const index = this.notification.findIndex(n => n.id === notificationId);
-    
-    // Check if the notification exists and is not already seen
+    const index = this.notification.findIndex((n) => n.id === notificationId);
     if (index !== -1 && !this.notification[index].isSeen) {
-      // Optimistic update: Update UI immediately
       this.notification[index].isSeen = true;
       this.newCount--;
     } else if (index === -1) {
       console.warn('Notification not found locally.');
       return;
     } else {
-      // It's already seen, do nothing.
       return;
     }
 
-    // Call API to mark as seen on the backend
-    this.generalService.markNotificationAsSeen(notificationId.toString()).subscribe({
-      next: (response) => {
-        console.log(`Notification ${notificationId} marked as seen successfully.`);
-      },
-      error: (err: HttpErrorResponse) => {
-        console.error(`Failed to mark notification ID ${notificationId} as seen on backend:`, err);
-        
-        // Rollback on error
-        if (index !== -1) {
-          this.notification[index].isSeen = false;
-          this.newCount++;
-        }
-      }
-    });
+    if (this.patientDetails && this.patientDetails.id) {
+      this.generalService.markNotificationAsSeen(notificationId, 'patient').subscribe({
+        next: (response) => {
+          console.log(`Notification ${notificationId} marked as seen successfully.`);
+        },
+        error: (err: HttpErrorResponse) => {
+          console.error(
+            `Failed to mark notification ID ${notificationId} as seen on backend:`,
+            err
+          );
+
+          // Rollback on error
+          if (index !== -1) {
+            this.notification[index].isSeen = false;
+            this.newCount++;
+          }
+        },
+      });
+    } else if (this.doctorDetails && this.doctorDetails.id) {
+      this.generalService.markNotificationAsSeen(notificationId, 'doctor').subscribe({
+        next: (response) => {
+          console.log(`Notification ${notificationId} marked as seen successfully.`);
+        },
+        error: (err: HttpErrorResponse) => {
+          console.error(
+            `Failed to mark notification ID ${notificationId} as seen on backend:`,
+            err
+          );
+          if (index !== -1) {
+            this.notification[index].isSeen = false;
+            this.newCount++;
+          }
+        },
+      });
+    }
   }
 }
