@@ -53,11 +53,6 @@ export class Navbar implements OnInit {
   ngOnInit() {
     this.patientDetails = JSON.parse(localStorage.getItem('currentPatient')!) || null;
     this.doctorDetails = JSON.parse(localStorage.getItem('currentDoctor')!) || null;
-    setInterval(() => {
-      if (!this.patientDetails == null || !this.doctorDetails == null ) {
-        this.checkNotifications(this.doctorDetails != null);
-      }
-    }, 2000);
   }
 
   logout() {

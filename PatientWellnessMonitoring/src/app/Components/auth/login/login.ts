@@ -61,7 +61,6 @@ export class Login {
         .loginDoctor(loginRequest)
         .subscribe((response: ApiResponse<DoctorLoginResponse>) => {
           this.msg = response.message;
-          console.log(this.msg , "here");
           
           if (response.status && response.data) {
             const user = {
