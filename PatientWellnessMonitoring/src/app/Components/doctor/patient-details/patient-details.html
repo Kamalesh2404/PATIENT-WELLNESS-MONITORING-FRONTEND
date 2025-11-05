@@ -1,45 +1,58 @@
-<div class="container mx-auto p-8 bg-[#ebe6d5] shadow-lg rounded-xl my-20 w-[60vw]">
-  <h2 class="text-4xl font-bold text-center text-black mb-6">
-    Currently viewing, <span class="text-green-400">{{ patientsDetail.fname }}</span>
-  </h2>
+<div class="bg-gradient-to-br from-green-100 to-blue-100 min-h-screen w-full p-4 lg:p-8 flex items-center justify-center">
 
-  <div class="space-y-4 text-[20px] text-black">
-    <div>
-      <label class="block text-[16px] font-semibold text-gray-700">Name</label>
-      <p>{{ patientsDetail.fname }} {{ patientsDetail.lname }}</p>
+  <div class="bg-white shadow-2xl rounded-2xl p-8 sm:p-12 w-full max-w-3xl">
+
+    <div class="text-center border-b border-gray-200 pb-8 mb-8">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-blue-600">
+        Patient Record: {{ patientsDetail.fname }}
+      </h2>
     </div>
-    <div>
-      <label class="block text-[16px] font-semibold text-gray-700">Age</label>
-      <p>{{ patientsDetail.age }}</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 text-gray-800">
+      <div>
+        <label class="block text-sm font-medium text-gray-500">Full Name</label>
+        <p class="text-lg font-semibold">{{ patientsDetail.fname }} {{ patientsDetail.lname }}</p>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-500">Age</label>
+        <p class="text-lg font-semibold">{{ patientsDetail.age }}</p>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-500">Mobile</label>
+        <p class="text-lg font-semibold">{{ patientsDetail.mobile }}</p>
+      </div>
+      
+      <div>
+        <label class="block text-sm font-medium text-gray-500">Assigned Date</label>
+        <p class="text-lg font-semibold text-green-700">{{ assignedDate }}</p>
+      </div>
+
+      <div class="md:col-span-2 mt-4">
+        <label class="block text-sm font-medium text-gray-500">Medical History</label>
+        <pre class="mt-1 p-4 bg-gray-50 rounded-lg text-base whitespace-pre-wrap font-sans border border-gray-200">{{ patientsDetail.medicalHistory }}</pre>
+      </div>
     </div>
-    <div>
-      <label class="block text-[16px] font-semibold text-gray-700">Medical History</label>
-      <p>{{ patientsDetail.medicalHistory }}</p>
-    </div>
-    <div>
-      <label class="block text-[16px] font-semibold text-gray-700">Mobile</label>
-      <p>{{ patientsDetail.mobile }}</p>
+
+    <div class="mt-10 pt-8 border-t border-gray-200 text-center">
+      <button
+        (click)="showPlan()"
+        class="px-8 py-3 bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 font-semibold text-base"
+      >
+        View Wellness Plan
+      </button>
+      
+      <p 
+        class="text-center text-sm mt-4 text-gray-600"
+        [ngClass]="{
+          'text-red-500': msg.includes('Failed'),
+          'text-green-600': msg.includes('Success')
+        }"
+      >
+        {{ msg }}
+      </p>
     </div>
   </div>
 
-  <hr class="my-8 border-gray-400" />
-
-  <div class="space-y-4 text-[20px] text-black">
-    <div>
-      <label class="block text-[16px] font-semibold text-gray-700">Assigned Date</label>
-      <p class="font-bold">{{ patientProgress.assignedDate }}</p>
-    </div>
-    <div>
-      <label class="block text-[16px] font-semibold text-gray-700">Ending Date</label>
-      <p class="font-bold">{{ patientProgress.endDate }}</p>
-    </div>
-
-    <button
-      (click)="showPlan(patientProgress.planId)"
-      class="px-6 py-3 bg-blue-500 text-white rounded-lg shadow-md hover:bg-blue-600 transition duration-200 font-semibold"
-    >
-      Show Plan
-    </button>
-  </div>
-  <p class="text-center text-sm mt-2">{{ msg }}</p>
 </div>

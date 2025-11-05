@@ -1,33 +1,67 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { catchError, Observable, of } from 'rxjs';
+import { ApiResponse } from '../Models/ApiResponse';
+import { Request } from '../Models/Request';
+import { PatientDashboard } from '../Models/PatientDashboard';
+import { CreateRequest } from '../Models/CreateRequest';
+import { TaskStatus } from '../Models/TaskStatus';
 import { Patient } from '../Models/Patient';
-import { Progres } from '../Models/Progress';
 
 @Injectable({
   providedIn: 'root',
 })
 export class PatientService {
   http = inject(HttpClient);
-  private api = 'http://localhost:3000';
+  private baseUrl = 'http://localhost:8081/api/v1/patient';
 
-  getPatientById(id: string): Observable<Patient> {
-    return this.http.get<Patient>(`${this.api}/patients/${id}`);
+  private handleError<T>() {
+    return (error: HttpErrorResponse): Observable<T> => {
+      const errorResponse: any = {
+        success: false,
+        message: error.error?.message || `API error. Please try again.`,
+        data: null,
+      };
+      return of(errorResponse as T);
+    };
+  }
+  updateProfile(
+    patientId: number,
+    mobile: number,
+    medicalHistory: string
+  ): Observable<ApiResponse<Patient>> {
+    return this.http
+      .patch<ApiResponse<Patient>>(`${this.baseUrl}/profile/edit`, {
+        id: patientId,
+        mobile,
+        medicalHistory,
+      })
+      .pipe(catchError(this.handleError<ApiResponse<Patient>>()));
   }
 
-  getPatient(): Observable<Patient[]> {
-    return this.http.get<Patient[]>(`${this.api}/patients/`);
+  getUnacceptedRequestByPatientId(id: number): Observable<ApiResponse<Request>> {
+    return this.http
+      .get<ApiResponse<Request>>(`${this.baseUrl}/getUnacceptedRequests/${id}`)
+      .pipe(catchError(this.handleError<ApiResponse<Request>>()));
   }
 
-  getProgressByPatientId(id: string): Observable<Progres[]> {
-    return this.http.get<Progres[]>(`${this.api}/progress/?patientId=${id}`);
+  getPatientDashboardData(id: number): Observable<ApiResponse<PatientDashboard>> {
+    return this.http
+      .get<ApiResponse<PatientDashboard>>(`${this.baseUrl}/${id}/dashboard`)
+      .pipe(catchError(this.handleError<ApiResponse<PatientDashboard>>()));
   }
 
-  updatePatient(patientToUpdate: Patient): Observable<Patient> {
-    return this.http.patch<Patient>(`${this.api}/patients/${patientToUpdate.id}`, patientToUpdate);
+  requestNewPlan(request: CreateRequest): Observable<ApiResponse<Request>> {
+    return this.http
+      .post<ApiResponse<Request>>(`${this.baseUrl}/request-plan`, request)
+      .pipe(catchError(this.handleError<ApiResponse<Request>>()));
   }
 
-  getAssignedPatients(doctorId: string): Observable<Patient[]> {
-    return this.http.get<Patient[]>(`${this.api}/patients/?doctor=${doctorId}`);
+  updateTaskStatus(id: number, status: TaskStatus): Observable<ApiResponse<string>> {
+    return this.http
+      .patch<ApiResponse<string>>(`http://localhost:8081/api/v1/task/update-status/${id}`, {
+        taskStatus: status,
+      })
+      .pipe(catchError(this.handleError<ApiResponse<string>>()));
   }
 }

@@ -1,9 +1,8 @@
 export interface Patient{
-  id:string;
+  id:number;
   fname:string;
   lname:string;
-  mobile:string
+  mobile:number
   age:number;
   medicalHistory:string;
-  doctor:string
 }

@@ -1,43 +1,74 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, ChangeDetectorRef } from '@angular/core'; // Added ChangeDetectorRef
 import { PatientService } from '../../../Services/patient-service';
-import { Patient } from '../../../Models/Patient';
-import { Progres } from '../../../Models/Progress';
 import { DoctorService } from '../../../Services/doctor-service';
 import { GeneralService } from '../../../Services/general-service';
-import { Tracker } from '../../../Models/Tracker';
 import { CommonModule } from '@angular/common';
-import { Observable, of, throwError } from 'rxjs';
+import { FormsModule } from '@angular/forms';
+import { Observable, EMPTY } from 'rxjs';
 import { catchError, switchMap, tap } from 'rxjs/operators';
-import { WellnessPlan } from '../../../Models/WellnessPlan';
 import { AssignedDoctorInfo } from '../assigned-doctor-info/assigned-doctor-info';
-import { TaskSubmitConfirmation } from '../task-submit-confirmation/task-submit-confirmation';
+import { TaskSubmitConfirmation } from '../task-submit-confirmation/task-submit-confirmation'; // Added Import
 import { WellnessPlanInfo } from '../wellness-plan-info/wellness-plan-info';
+
+import { Patient } from '../../../Models/Patient';
+import { ApiResponse } from '../../../Models/ApiResponse';
+import { PatientDashboard } from '../../../Models/PatientDashboard';
+import { TaskWithTrackerDto } from '../../../Models/TaskWithTrackerDto';
+import { TaskStatus } from '../../../Models/TaskStatus';
+import { CreateRequest } from '../../../Models/CreateRequest';
+import { Request } from '../../../Models/Request';
+import { Category } from '../../../Models/Category';
 
 @Component({
   selector: 'app-patient-tasks',
-  imports: [CommonModule, AssignedDoctorInfo, TaskSubmitConfirmation, WellnessPlanInfo],
+  imports: [
+    CommonModule,
+    FormsModule,
+    AssignedDoctorInfo,
+    WellnessPlanInfo,
+    TaskSubmitConfirmation, // Added Component to imports
+  ],
+  standalone: true,
   templateUrl: './patient-tasks.html',
   styleUrl: './patient-tasks.css',
 })
 export class PatientTasks implements OnInit {
   patientDetails: Patient = {} as Patient;
   patientService = inject(PatientService);
-  doctorService = inject(DoctorService);
   generalService = inject(GeneralService);
-  isSubmitted = false;
-  tracker: Tracker = {} as Tracker;
+  changeDetectorRef = inject(ChangeDetectorRef); // Injected ChangeDetectorRef
+
   patientId = '';
   loading = true;
-  isSubmitting = false;
   errorMessage = '';
-  planAssignment: Progres = {} as Progres;
-  wellnessPlan: WellnessPlan = {} as WellnessPlan;
-  todaysTasks: string[] = [];
-  taskCompletionStatus: string[] = [];
+
+  dashboardData: PatientDashboard | null = null;
+  todaysTasks: (Omit<TaskWithTrackerDto, 'taskStatus'> & {
+    taskStatus: string;
+  })[] = [];
+
+  hasPlan = false;
+  hasDoctor = false;
+  hasPendingRequest = false;
+  isRequestingPlan = false;
+
   today = this.getFormattedDate(new Date());
   dayNumber = 0;
   isShowDoctor = signal<boolean>(false);
   isShowPlan = signal<boolean>(false);
+
+  showRequestForm = signal<boolean>(false);
+  newRequest: CreateRequest = {} as CreateRequest;
+  categoryEnum = Category;
+
+  categories: { key: string; value: number }[] = [];
+  taskStatusEnum = TaskStatus;
+
+  // --- NEW PROPERTIES FOR CONFIRMATION DIALOG ---
+  showConfirmationDialog = signal(false);
+  taskToConfirm: (Omit<TaskWithTrackerDto, 'taskStatus'> & { taskStatus: string }) | null = null;
+  statusToConfirm: TaskStatus | null = null;
+  // ----------------------------------------------
 
   ngOnInit() {
     this.patientDetails = JSON.parse(localStorage.getItem('currentPatient')!) as Patient;
@@ -46,127 +77,208 @@ export class PatientTasks implements OnInit {
       this.loading = false;
       return;
     }
-    this.patientId = this.patientDetails.id;
-    this.getProgressByPatientId();
+    this.patientId = this.patientDetails.id.toString();
+
+    this.categories = Object.keys(this.categoryEnum)
+      .filter((v) => isNaN(Number(v)))
+      .map((key) => ({
+        key: key,
+        value: this.categoryEnum[key as keyof typeof Category] as number,
+      }));
+
+    this.resetRequestForm();
+    this.loadDashboardData();
   }
 
-  getProgressByPatientId() {
-    this.patientService
-      .getProgressByPatientId(this.patientId)
-      .pipe(
-        tap((result: Progres[]) => {
-          this.planAssignment = result[0];
+  resetRequestForm() {
+    this.newRequest = {
+      patientId: parseInt(this.patientId),
+      category: Category.NEUROLOGY,
+      requestDescription: '',
+    };
+  }
 
-          if (!this.planAssignment) {
-            throw new Error('No wellness plan has been assigned to you.');
+  loadDashboardData() {
+    this.loading = true;
+    this.errorMessage = '';
+    this.hasPlan = false;
+    this.hasDoctor = false;
+    this.hasPendingRequest = false;
+    this.dashboardData = null;
+    this.todaysTasks = [];
+
+    this.patientService
+      .getPatientDashboardData(parseInt(this.patientId))
+      .pipe(
+        tap((response: ApiResponse<PatientDashboard>) => {
+          if (response.status && response.data) {
+            this.dashboardData = response.data;
+            this.hasDoctor = !!response.data?.assignedDoctor;
+            this.hasPlan = !!response.data?.wellnessPlan;
+
+            if (this.hasDoctor && this.hasPlan) {
+              this.todaysTasks = (response.data?.todayTasks as any[]) || [];
+
+              this.errorMessage = '';
+            }
           }
-          this.dayNumber = this.getDateDifference(this.planAssignment.assignedDate, this.today) + 1;
         }),
-        switchMap(() => this.generalService.getWellnessPlanById(this.planAssignment.planId)),
-        tap((result: WellnessPlan) => {
-          this.wellnessPlan = result;
-          if (!this.wellnessPlan) {
-            throw new Error('Assigned wellness plan not found.');
+        switchMap((response: ApiResponse<PatientDashboard>) => {
+          if (this.hasDoctor) {
+            return EMPTY;
           }
-          if (this.wellnessPlan.tasks.length >= this.dayNumber) {
-            this.todaysTasks = this.wellnessPlan.tasks[this.dayNumber - 1].slice(1);
-            console.log(this.todaysTasks);
-          } else {
-            this.todaysTasks = [];
-          }
-        }),
-        switchMap(() => this.generalService.getTracker(this.planAssignment.trackerId))
+          return this.patientService.getUnacceptedRequestByPatientId(parseInt(this.patientId));
+        })
       )
       .subscribe({
-        next: (result: Tracker) => {
-          this.tracker = result;
-          if (this.tracker && this.tracker.track) {
-            const dailyTrack = this.tracker.track.find(
-              (t: string[]) => t[0] === this.dayNumber.toString()
-            );
-            if (dailyTrack) {
-              this.taskCompletionStatus = dailyTrack.slice(1).map(String);
-            } else {
-              this.taskCompletionStatus = new Array(this.todaysTasks.length).fill('0');
-            }
-          } else {
-            this.tracker = { id: this.planAssignment.trackerId, track: [] };
-            this.taskCompletionStatus = new Array(this.todaysTasks.length).fill('0');
+        next: (response) => {
+          if (response.status) {
+            this.hasPendingRequest = true;
+            this.errorMessage = 'A plan request is already raised, waiting for doctor to accept.';
+          } else if (!this.hasDoctor) {
+            this.hasPendingRequest = false;
+            this.errorMessage = 'Time to raise a new wellness plan request!';
+          } else if (this.hasDoctor && !this.hasPlan) {
+            this.errorMessage = 'No wellness plan is currently assigned by your doctor.';
           }
-
-          this.todaysTasks = this.todaysTasks.filter(
-            (_, index) => this.taskCompletionStatus[index] === '2'
-          );
-          this.taskCompletionStatus = this.taskCompletionStatus.filter((status) => status === '2');
-
-          const allTasksCompleted = this.taskCompletionStatus.every((status) => status === '1');
-          this.isSubmitted = allTasksCompleted;
           this.loading = false;
+          this.changeDetectorRef.detectChanges(); // Force UI update
         },
         error: (err) => {
-          this.errorMessage = err.message || 'Failed to load data.';
+          console.error('Failed to load dashboard data:', err);
+          this.errorMessage = 'Failed to load dashboard. Please try again.';
           this.loading = false;
-          console.error(err);
+          this.changeDetectorRef.detectChanges(); // Force UI update
+        },
+        complete: () => {
+          this.loading = false;
+          this.changeDetectorRef.detectChanges(); // Force UI update
         },
       });
   }
 
-  toggleTaskCompletion(index: number, event: Event) {
-    const isChecked = (event.target as HTMLInputElement).checked;
-    this.taskCompletionStatus[index] = isChecked ? '1' : '0';
+  // --- NEW FUNCTION ---
+  // Called by radio buttons to OPEN the dialog
+  onTaskChange(
+    task: Omit<TaskWithTrackerDto, 'taskStatus'> & { taskStatus: string },
+    newStatus: TaskStatus
+  ): void {
+    if (this.loading) return;
+
+    this.taskToConfirm = task;
+    this.statusToConfirm = newStatus;
+    this.showConfirmationDialog.set(true);
+  }
+
+  // --- NEW FUNCTION ---
+  // Called by the (onCancel) event from the dialog
+  cancelTaskUpdate(): void {
+    this.showConfirmationDialog.set(false);
+    this.taskToConfirm = null;
+    this.statusToConfirm = null;
+    // Reload data to reset the radio button's visual state
+    this.loadDashboardData();
+  }
+
+  handleConfirmation(didConfirm: boolean) {
+    if (didConfirm) {
+      this.confirmTaskUpdate();
+    } else {
+      this.cancelTaskUpdate();
+    }
+  }
+  confirmTaskUpdate(): void {
+    if (!this.taskToConfirm || this.statusToConfirm === null) return;
+
+    const task = this.taskToConfirm;
+    const newStatus = this.statusToConfirm;
+
+    this.errorMessage = '';
+    this.loading = true;
+    this.showConfirmationDialog.set(false); // Close dialog
+
+    this.patientService.updateTaskStatus(task.id, newStatus).subscribe({
+      next: (response: ApiResponse<any>) => {
+        if (response.status) {
+          // Manually update the local task's status
+          if (newStatus === TaskStatus.Completed) {
+            task.taskStatus = 'Completed';
+            this.errorMessage = `Task "${task.taskName}" submitted successfully!`;
+          } else if (newStatus === TaskStatus.Not_Completed) {
+            task.taskStatus = 'Not_Completed';
+            this.errorMessage = `Task "${task.taskName}" status updated.`;
+          }
+        } else {
+          this.errorMessage = response.message || 'Failed to update task status.';
+          // If it failed, reload to reset radio buttons
+          this.loadDashboardData();
+        }
+        this.loading = false;
+        this.taskToConfirm = null;
+        this.statusToConfirm = null;
+      },
+      error: (err) => {
+        console.error('Failed to update task status:', err);
+        this.errorMessage = 'Failed to update task. Please try again.';
+        this.loading = false;
+        this.taskToConfirm = null;
+        this.statusToConfirm = null;
+        // Reload to reset radio buttons
+        this.loadDashboardData();
+      },
+    });
+  }
+
+  public get allTasksCompleted(): boolean {
+    if (!this.todaysTasks || this.todaysTasks.length === 0) {
+      return false;
+    }
+    return this.todaysTasks.every((t) => t.taskStatus === 'Completed');
+  }
+
+  requestPlan() {
+    if (
+      this.hasPendingRequest ||
+      !this.newRequest.requestDescription ||
+      this.newRequest.category === null
+    )
+      return;
+
+    this.isRequestingPlan = true;
+    this.errorMessage = '';
+
+    this.patientService.requestNewPlan(this.newRequest).subscribe({
+      next: (response: ApiResponse<Request>) => {
+        if (response.status) {
+          this.hasPendingRequest = true;
+          this.errorMessage = 'Plan request submitted successfully! Waiting for doctor to accept.';
+          this.showRequestForm.set(false);
+          this.resetRequestForm();
+        } else {
+          this.errorMessage = response.message || 'Failed to submit plan request.';
+        }
+        this.isRequestingPlan = false;
+      },
+      error: (err) => {
+        this.errorMessage = 'Request failed. Please try again.';
+        this.isRequestingPlan = false;
+        console.error(err);
+      },
+    });
+  }
+
+  cancelRequest() {
+    this.showRequestForm.set(false);
+    this.resetRequestForm();
   }
 
   showDoctor() {
     this.isShowDoctor.set(!this.isShowDoctor());
     this.isShowPlan.set(false);
-    console.log('Doctor');
   }
   showPlan() {
     this.isShowDoctor.set(false);
     this.isShowPlan.set(!this.isShowPlan());
-    console.log('Plan');
-  }
-  submitTasks() {
-    this.isSubmitting = true;
-    this.errorMessage = '';
-    this.taskCompletionStatus = this.taskCompletionStatus.map((element) =>
-      element == '2' ? '0' : '1'
-    );
-    const newDailyStatus = [this.dayNumber.toString(), ...this.taskCompletionStatus];
-    const trackIndex = this.tracker.track.findIndex(
-      (t: string[]) => t[0] === this.dayNumber.toString()
-    );
-    if (trackIndex !== -1) {
-      this.tracker.track[trackIndex] = newDailyStatus;
-    } else {
-      this.tracker.track.push(newDailyStatus);
-    }
-    this.generalService.updateTracker(this.tracker.id, this.tracker.track).subscribe({
-      next: () => {
-        this.isSubmitting = false;
-        this.isSubmitted = true;
-        this.errorMessage = 'Tasks submitted successfully! No tasks left for today.';
-        console.log(this.patientDetails);
-
-        this.generalService
-          .setNotification(
-            this.patientDetails!.id,
-            this.patientDetails!.doctor,
-            `Task submitted for ${this.today}`
-          )
-          .subscribe({
-            next: (element) => {},
-            error: (error) => {
-              console.log('Error saving a notification');
-            },
-          });
-      },
-      error: (err) => {
-        this.isSubmitting = false;
-        this.errorMessage = 'Submission failed. Please try again.';
-        console.error(err);
-      },
-    });
   }
 
   private getFormattedDate(date: Date): string {
@@ -179,21 +291,9 @@ export class PatientTasks implements OnInit {
   private getDateDifference(date1: string, date2: string): number {
     const d1 = new Date(date1);
     const d2 = new Date(date2);
+    d1.setHours(0, 0, 0, 0);
+    d2.setHours(0, 0, 0, 0);
     const diffTime = Math.abs(d2.getTime() - d1.getTime());
     return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-  }
-  messageToShow =
-    'You can only submit you day progress once in a day. Are you sure that you want to submit ?';
-  showDialog = false;
-  onSubmitButtonClick() {
-    this.showDialog = true;
-  }
-  onConfirmation(confirmed: boolean) {
-    this.showDialog = false;
-    if (confirmed) {
-      this.submitTasks();
-    } else {
-      console.log('Action canceled.');
-    }
   }
 }

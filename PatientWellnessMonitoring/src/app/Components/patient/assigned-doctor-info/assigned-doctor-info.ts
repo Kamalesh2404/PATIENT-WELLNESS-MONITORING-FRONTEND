@@ -3,20 +3,20 @@ import { DoctorService } from '../../../Services/doctor-service';
 import { Patient } from '../../../Models/Patient';
 import { PatientTasks } from '../patient-tasks/patient-tasks';
 import { Doctor } from '../../../Models/Doctor';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-assigned-doctor-info',
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './assigned-doctor-info.html',
   styleUrl: './assigned-doctor-info.css',
 })
 export class AssignedDoctorInfo implements OnInit {
-  @Input('patient') patientDetails: any = {};
-  doctorDetails: Doctor = {} as Doctor;
+  @Input('doctorDetails') doctorDetails: Doctor = {} as Doctor;
   doctorService: DoctorService = inject(DoctorService);
+
+  closeInfo(){
+  }
   ngOnInit() {
-    this.doctorService.getDoctorById(this.patientDetails!.doctor).subscribe({
-      next: (result) => (this.doctorDetails = result),
-    });
   }
 }

@@ -1,60 +1,64 @@
-<div class="mx-auto max-w-screen-xl px-6 lg:px-8 relative">
-  <div class="relative flex h-16 w-full">
-    <div class="flex justify-center w-1/2">
+<nav class="bg-white sticky top-0 z-50 shadow-md border-b border-gray-200">
+  <div class="mx-auto max-w-screen-xl px-6 lg:px-8 h-16 flex items-center justify-between">
+    <div class="flex items-center space-x-2">
       <a class="flex flex-shrink-0 items-center" href="/">
-        <img src="/assets/Healware_1.svg" class="block h-10 w-auto" height="32" />
+        <img src="/assets/Healware_1.svg" alt="Healware Logo" class="block h-8 w-auto" />
       </a>
-      <p class="flex flex-shrink-0 items-center">
-        <span class="font-bold">HEAL</span>
-        <span>WARE</span>
+      <p class="text-xl font-semibold tracking-wide text-gray-800">
+        <span class="font-extrabold text-green-600">HEAL</span>
+        <span class="font-normal text-gray-700">WARE</span>
       </p>
     </div>
 
-    <div class="flex flex-row justify-end w-1/2 gap-5 ml-[550px]">
-      @if(isLogged != '0'){
-      <div class="flex-1 mt-4">
-        <button (click)="logout()" class="cursor-pointer">Logout🚪</button>
-      </div>
-      <div class="flex-1 mt-4">
-        <button (click)="editProfile()" class="cursor-pointer">Edit Profile</button>
-      </div>
-      <div class="flex-1 mt-4">
-        <button (click)="getNotifications()" class="cursor-pointer">
-          Notifications
-          <span class="text-lg text-[#b02000] font-bold mb-4 text-center">( {{ new }} new ) </span>
-        </button>
-      </div>
-      }@else{
-      <div
-        class="user-profile mt-2"
-        routerLinkActive="router-link-active"
-        [routerLinkActiveOptions]="{ exact: true }"
+    <div class="flex items-center space-x-6">
+      @if(isLogged != null){
+      <button
+        (click)="getNotifications()"
+        class="flex items-center text-sm font-medium text-gray-600 hover:text-green-700 transition duration-150"
       >
-        <div class="user-profile-inner">
-          <p>
-            <a routerLink="/auth/signup">
-              <span style="color: black">Sign-Up as </span>
-              <span style="color: #00b500">Doctor /Patient</span>
-            </a>
-          </p>
-        </div>
-      </div>
-      <div
-        class="user-profile mt-2"
-        routerLinkActive="router-link-active"
-        [routerLinkActiveOptions]="{ exact: true }"
-      >
-        <div class="user-profile-inner">
-          <p>
-            <a routerLink="/auth/login">
-              <span style="color: black">Sign-In as </span>
-              <span style="color: #00b500">Doctor /Patient</span>
-            </a>
-          </p>
-        </div>
-      </div>
+        Notifications
+        <span
+          class="ml-1 px-2 py-0.5 text-xs font-bold rounded-full bg-red-100 text-red-700 transition duration-300 transform hover:scale-105"
+        >
+          ({{ new }} new)
+        </span>
+      </button>
 
+      <button
+        (click)="editProfile()"
+        class="text-sm font-medium text-gray-600 hover:text-green-700 transition duration-150"
+      >
+        Edit Profile
+      </button>
+
+      <button
+        (click)="logout()"
+        class="px-4 py-2 text-sm font-semibold text-white bg-red-500 rounded-lg shadow-md hover:bg-red-600 transition duration-300 flex items-center space-x-1"
+      >
+        <span>Logout</span>
+
+      </button>
+      }@else{
+      <a
+        routerLink="/auth/signup"
+        class="px-4 py-2 text-sm font-semibold text-white rounded-lg shadow-md transition-all duration-300 hover:border-green-700 border-2 hover:shadow-lg"
+        [routerLinkActive]="['active-link']"
+      
+      >
+        <span class="text-green-700">Sign-Up as </span>
+        <span class="text-gray-700">Doctor / Patient</span>
+      </a>
+
+      <a
+        routerLink="/auth/login"
+        class="px-4 py-2 text-sm font-semibold text-white rounded-lg shadow-md transition-all duration-300 hover:border-green-700 border-2 hover:shadow-lg"
+        [routerLinkActive]="['active-link']"
+        
+      >
+        <span class="text-green-700">Sign-In as </span>
+        <span class="text-gray-700">Doctor / Patient</span>
+      </a>
       }
     </div>
   </div>
-</div>
+</nav>

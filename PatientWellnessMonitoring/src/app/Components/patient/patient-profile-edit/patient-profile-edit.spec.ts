@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PatientProfileEdit } from './patient-profile-edit';
+import { PatientProfileEditComponent } from './patient-profile-edit';
 
 describe('PatientProfileEdit', () => {
-  let component: PatientProfileEdit;
-  let fixture: ComponentFixture<PatientProfileEdit>;
+  let component: PatientProfileEditComponent;
+  let fixture: ComponentFixture<PatientProfileEditComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PatientProfileEdit]
+      imports: [PatientProfileEditComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(PatientProfileEdit);
+    fixture = TestBed.createComponent(PatientProfileEditComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

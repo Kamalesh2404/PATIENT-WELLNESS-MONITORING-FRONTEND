@@ -1,320 +1,460 @@
-<div
-  class="container p-5 flex flex-col align-top min-h-[60vh] w-[60vw] my-20 mx-auto bg-[#ebe6d5] rounded-lg shadow-lg"
->
-  <!-- Title -->
-  <h2 class="bg-white text-xl font-semibold flex justify-center py-4 shadow-sm rounded">Sign Up</h2>
+<div class="min-h-screen flex items-center justify-center bg-gray-100 p-2 sm:p-4">
+  <div
+    class="bg-white p-4 sm:p-6 rounded-xl shadow-2xl w-full max-w-md transform transition-all duration-500 hover:shadow-3xl border border-gray-200"
+    style="
+      --shadow-color: rgba(0, 176, 80, 0.4);
+      box-shadow: 0 10px 30px var(--shadow-color), 0 4px 10px rgba(0, 0, 0, 0.1);
+    "
+  >
+    <h2 class="text-2xl font-extrabold text-center text-gray-800 mb-4 border-b pb-2">
+      Create an Account
+    </h2>
 
-  <!-- Role Selector -->
-  <div class="w-full h-[10%] flex justify-center items-center mt-4">
-    <select
-      [(ngModel)]="selectedForm"
-      class="text-amber-200 bg-black w-[150px] text-center h-[40px] rounded border border-amber-50"
-    >
-      <option value="form2" class="bg-black">Patient</option>
-      <option value="form1" class="bg-black">Doctor</option>
-    </select>
-  </div>
+    <div class="w-full flex justify-center items-center mb-6">
+      <div class="relative flex w-full max-w-xs bg-gray-200 rounded-full p-1 h-10">
+        <div
+          class="absolute top-1 left-1 h-8 bg-green-600 rounded-full shadow-md transition-all duration-300 ease-in-out"
+          [style.width]="'50%'"
+          [ngClass]="{
+            'transform translate-x-0': selectedForm === 'form1',
+            'transform translate-x-full': selectedForm === 'form2'
+          }"
+        ></div>
 
-  <div class="mt-4">
-    <!-- Patient Form -->
+        <button
+          type="button"
+          (click)="selectedForm = 'form1'"
+          class="flex-1 text-sm font-semibold h-8 rounded-full transition-colors duration-300 z-10 py-1"
+          [ngClass]="{
+            'text-white': selectedForm === 'form1',
+            'text-gray-700 hover:text-green-800': selectedForm === 'form2'
+          }"
+        >
+          Doctor
+        </button>
+
+        <button
+          type="button"
+          (click)="selectedForm = 'form2'"
+          class="flex-1 text-sm font-semibold h-8 rounded-full transition-colors duration-300 z-10 py-1"
+          [ngClass]="{
+            'text-white': selectedForm === 'form2',
+            'text-gray-700 hover:text-green-800': selectedForm === 'form1'
+          }"
+        >
+          Patient
+        </button>
+      </div>
+    </div>
+
     <form
       *ngIf="selectedForm === 'form2'"
       [formGroup]="patientSignUpForm"
       (ngSubmit)="onPatientSubmit()"
-      class="grid grid-cols-2 gap-4 p-4"
+      class="grid grid-cols-2 gap-3 p-1 animate-fadeIn"
     >
-      <!-- First Name -->
       <div class="col-span-1 flex flex-col">
-        <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded">
-          <legend class="text-[10px] text-[#00B050]">First Name</legend>
+        <fieldset
+          class="border-2 border-green-500 rounded-lg p-1 pl-2 h-12 bg-white transition-shadow duration-300 hover:shadow-lg focus-within:shadow-xl focus-within:border-green-700"
+        >
+          <legend class="text-xs font-medium text-green-600 px-1">First Name</legend>
           <input
             formControlName="fname"
             type="text"
-            class="w-full p-[4px] text-sm text-black focus:outline-none"
+            placeholder="First name"
+            class="w-full pt-0 text-sm text-gray-700 focus:outline-none placeholder-gray-400 bg-transparent"
           />
         </fieldset>
         <div
-          class="text-red-500 text-xs mt-1"
+          class="text-red-500 text-xs mt-0.5 ml-1"
           *ngIf="patientSignUpForm.get('fname')?.invalid && patientSignUpForm.get('fname')?.touched"
         >
-          First Name is Invalid
+          Name is required.
         </div>
       </div>
 
-      <!-- Last Name -->
       <div class="col-span-1 flex flex-col">
-        <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded">
-          <legend class="text-[10px] text-[#00B050]">Last Name</legend>
+        <fieldset
+          class="border-2 border-green-500 rounded-lg p-1 pl-2 h-12 bg-white transition-shadow duration-300 hover:shadow-lg focus-within:shadow-xl focus-within:border-green-700"
+        >
+          <legend class="text-xs font-medium text-green-600 px-1">Last Name</legend>
           <input
             formControlName="lname"
             type="text"
-            class="w-full p-[4px] text-sm text-black focus:outline-none"
+            placeholder="Last name"
+            class="w-full pt-0 text-sm text-gray-700 focus:outline-none placeholder-gray-400 bg-transparent"
           />
         </fieldset>
         <div
-          class="text-red-500 text-xs mt-1"
+          class="text-red-500 text-xs mt-0.5 ml-1"
           *ngIf="patientSignUpForm.get('lname')?.invalid && patientSignUpForm.get('lname')?.touched"
         >
-          Last Name is Invalid
+          Name is required.
         </div>
       </div>
 
-      <!-- Age -->
       <div class="col-span-1 flex flex-col">
-        <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded">
-          <legend class="text-[10px] text-[#00B050]">Age</legend>
-          <input formControlName="age" type="number" class="w-full p-[4px] text-sm text-black focus:outline-none" min="1" max="100" />
+        <fieldset
+          class="border-2 border-green-500 rounded-lg p-1 pl-2 h-12 bg-white transition-shadow duration-300 hover:shadow-lg focus-within:shadow-xl focus-within:border-green-700"
+        >
+          <legend class="text-xs font-medium text-green-600 px-1">Age</legend>
+          <input
+            formControlName="age"
+            type="number"
+            placeholder="Age"
+            min="1"
+            max="100"
+            class="w-full pt-0 text-sm text-gray-700 focus:outline-none placeholder-gray-400 bg-transparent"
+          />
         </fieldset>
         <div
-          class="text-red-500 text-xs mt-1"
+          class="text-red-500 text-xs mt-0.5 ml-1"
           *ngIf="patientSignUpForm.get('age')?.invalid && patientSignUpForm.get('age')?.touched"
         >
-          Invalid Age
+          Invalid age.
         </div>
       </div>
 
-      <!-- Phone Number -->
       <div class="col-span-1 flex flex-col">
-        <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded">
-          <legend class="text-[10px] text-[#00B050]">Phone Number</legend>
+        <fieldset
+          class="border-2 border-green-500 rounded-lg p-1 pl-2 h-12 bg-white transition-shadow duration-300 hover:shadow-lg focus-within:shadow-xl focus-within:border-green-700"
+        >
+          <legend class="text-xs font-medium text-green-600 px-1">Phone Number</legend>
           <input
             formControlName="mobile"
             type="tel"
-            class="w-full p-[4px] text-sm text-black focus:outline-none"
+            placeholder="10-digit mobile"
+            class="w-full pt-0 text-sm text-gray-700 focus:outline-none placeholder-gray-400 bg-transparent"
           />
         </fieldset>
         <div
-          class="text-red-500 text-xs mt-1"
+          class="text-red-500 text-xs mt-0.5 ml-1"
           *ngIf="
             patientSignUpForm.get('mobile')?.invalid && patientSignUpForm.get('mobile')?.touched
           "
         >
-          Invalid Phone Number
+          Invalid phone number.
         </div>
       </div>
 
-
-      <!--- Password --->
-  <div class="col-span-1 flex flex-col">
-    <div class="relative">
-      <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded">
-        <legend class="text-[10px] text-[#00B050]">Password</legend>
-        <input formControlName="password" type="password" class="w-full p-[4px] pr-8 text-sm text-black focus:outline-none" />
-      </fieldset>
-      
-      <!-- Info Icon and Tooltip -->
-      <div class="absolute right-0 top-1/2 -translate-y-1/2 flex items-center pr-3 group">
-        <svg class="h-5 w-5 text-gray-400 cursor-pointer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>
-
-        <div class="absolute right-0 top-full mt-2 hidden group-hover:block w-64 p-3 bg-gray-700 text-white text-xs rounded-md shadow-lg z-10">
-          Password must contain:<br>
-          - At least 6 characters<br>
-          - One small letter<br>
-          - One capital letter<br>
-          - One number<br>
-          - One special character
-
-        </div>
-      </div>
-    </div>
-    
-    <!-- Error message for password field -->
-    <div class="text-red-500 text-xs mt-1" *ngIf="patientSignUpForm.get('password')?.invalid && patientSignUpForm.get('password')?.touched">
-      Invalid Password
-    </div>
-  </div>
-
-      <!-- Confirm Password -->
       <div class="col-span-1 flex flex-col">
-        <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded">
-          <legend class="text-[10px] text-[#00B050]">Confirm Password</legend>
+        <div class="relative">
+          <fieldset
+            class="border-2 border-green-500 rounded-lg p-1 pl-2 h-12 bg-white transition-shadow duration-300 hover:shadow-lg focus-within:shadow-xl focus-within:border-green-700"
+          >
+            <legend class="text-xs font-medium text-green-600 px-1">Password</legend>
+            <input
+              formControlName="password"
+              type="password"
+              placeholder="Create password"
+              class="w-full pt-0 text-sm text-gray-700 focus:outline-none placeholder-gray-400 bg-transparent pr-8"
+            />
+          </fieldset>
+          <div
+            class="absolute right-0 top-1/2 -translate-y-1/2 flex items-center pr-2 group h-full"
+          >
+            <svg
+              class="h-4 w-4 text-gray-400 cursor-pointer"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 512 512"
+            >
+              <path
+                d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"
+                fill="currentColor"
+              />
+            </svg>
+
+            <div
+              class="absolute right-0 top-full mt-2 hidden group-hover:block w-64 p-2 bg-gray-700 text-white text-xs rounded-md shadow-lg z-10 text-left whitespace-nowrap"
+            >
+              Password must contain: 6+ chars, 1 small, 1 capital, 1 number, 1 special.
+            </div>
+          </div>
+        </div>
+        <div
+          class="text-red-500 text-xs mt-0.5 ml-1"
+          *ngIf="
+            patientSignUpForm.get('password')?.invalid && patientSignUpForm.get('password')?.touched
+          "
+        >
+          Invalid Password.
+        </div>
+      </div>
+
+      <div class="col-span-1 flex flex-col">
+        <fieldset
+          class="border-2 border-green-500 rounded-lg p-1 pl-2 h-12 bg-white transition-shadow duration-300 hover:shadow-lg focus-within:shadow-xl focus-within:border-green-700"
+        >
+          <legend class="text-xs font-medium text-green-600 px-1">Confirm Password</legend>
           <input
             formControlName="cpassword"
             type="password"
-            class="w-full p-[4px] text-sm text-black focus:outline-none"
+            placeholder="Re-enter password"
+            class="w-full pt-0 text-sm text-gray-700 focus:outline-none placeholder-gray-400 bg-transparent"
           />
         </fieldset>
         <div
-          class="text-red-500 text-xs mt-1"
+          class="text-red-500 text-xs mt-0.5 ml-1"
           *ngIf="
             patientSignUpForm.get('cpassword')?.invalid &&
             patientSignUpForm.get('cpassword')?.touched
           "
         >
-          Confirm Password is Invalid
+          Confirm Password required.
         </div>
       </div>
 
-      <!-- Password Mismatch -->
-      <div class="col-span-2 flex justify-center">
-        <div
-          class="text-red-500 text-xs mt-1"
-          *ngIf="patientSignUpForm.hasError('passwordsMismatch')"
-        >
-          Passwords don't match
+      <div class="col-span-2 flex justify-center mt-[-10px] mb-[-5px]">
+        <div class="text-red-500 text-xs" *ngIf="patientSignUpForm.hasError('passwordsMismatch')">
+          Passwords don't match.
         </div>
       </div>
 
-      <!-- Medical History -->
       <div class="col-span-2 flex flex-col">
-        <fieldset class="border-2 bg-white p-1 border-[#00B050] rounded">
-          <legend class="text-[10px] text-[#00B050]">Medical History</legend>
+        <fieldset
+          class="border-2 border-green-500 rounded-lg p-1 pl-2 bg-white transition-shadow duration-300 hover:shadow-lg focus-within:shadow-xl focus-within:border-green-700"
+        >
+          <legend class="text-xs font-medium text-green-600 px-1">
+            Medical History (Optional)
+          </legend>
           <textarea
             formControlName="medicalHistory"
             rows="1"
-            class="w-full p-[4px] text-sm text-black focus:outline-none resize-none"
+            placeholder="Relevant conditions, allergies, or surgeries..."
+            class="w-full pt-0 text-sm text-gray-700 focus:outline-none placeholder-gray-400 bg-transparent resize-none"
           ></textarea>
         </fieldset>
       </div>
 
-      <!-- Submit -->
-
-      <input title="Click to Sign Up" type="submit" [disabled]="patientSignUpForm.invalid" class="col-span-2 p-2 bg-[#00B050] text-white w-28 mx-auto text-sm cursor-pointer rounded hover:bg-green-700 transition" value="Register" />
+      <button
+        type="submit"
+        [disabled]="patientSignUpForm.invalid"
+        class="mt-3 p-2 font-bold text-white text-base rounded-xl shadow-lg transition-all duration-300 ease-in-out transform disabled:opacity-50 disabled:cursor-not-allowed enabled:hover:scale-[1.02] enabled:hover:shadow-xl bg-gradient-to-r from-green-500 to-green-700 enabled:hover:from-green-600 enabled:hover:to-green-800 col-span-2"
+        title="Click to Register"
+      >
+        Register as Patient
+      </button>
     </form>
 
-    <!-- Doctor Form -->
     <form
       *ngIf="selectedForm === 'form1'"
       [formGroup]="doctorSignUpForm"
       (ngSubmit)="onDoctorSubmit()"
-      class="grid grid-cols-2 gap-4 p-4"
+      class="grid grid-cols-2 gap-3 p-1 animate-fadeIn"
     >
-      <!-- First Name -->
       <div class="col-span-1 flex flex-col">
-        <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded">
-          <legend class="text-[10px] text-[#00B050]">First Name</legend>
+        <fieldset
+          class="border-2 border-green-500 rounded-lg p-1 pl-2 h-12 bg-white transition-shadow duration-300 hover:shadow-lg focus-within:shadow-xl focus-within:border-green-700"
+        >
+          <legend class="text-xs font-medium text-green-600 px-1">First Name</legend>
           <input
             formControlName="fname"
             type="text"
-            class="w-full p-[4px] text-sm text-black focus:outline-none"
+            placeholder="First name"
+            class="w-full p-0 text-sm text-gray-700 focus:outline-none placeholder-gray-400 bg-transparent"
           />
         </fieldset>
         <div
-          class="text-red-500 text-xs mt-1"
+          class="text-red-500 text-xs mt-0.5 ml-1"
           *ngIf="doctorSignUpForm.get('fname')?.invalid && doctorSignUpForm.get('fname')?.touched"
         >
-          First Name is Invalid
+          Name is required.
         </div>
       </div>
 
-      <!-- Last Name -->
       <div class="col-span-1 flex flex-col">
-        <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded">
-          <legend class="text-[10px] text-[#00B050]">Last Name</legend>
+        <fieldset
+          class="border-2 border-green-500 rounded-lg p-1 pl-2 h-12 bg-white transition-shadow duration-300 hover:shadow-lg focus-within:shadow-xl focus-within:border-green-700"
+        >
+          <legend class="text-xs font-medium text-green-600 px-1">Last Name</legend>
           <input
             formControlName="lname"
             type="text"
-            class="w-full p-[4px] text-sm text-black focus:outline-none"
+            placeholder="Last name"
+            class="w-full pt-0 text-sm text-gray-700 focus:outline-none placeholder-gray-400 bg-transparent"
           />
         </fieldset>
         <div
-          class="text-red-500 text-xs mt-1"
+          class="text-red-500 text-xs mt-0.5 ml-1"
           *ngIf="doctorSignUpForm.get('lname')?.invalid && doctorSignUpForm.get('lname')?.touched"
         >
-          Last Name is Invalid
+          Name is required.
         </div>
       </div>
 
-
-  <!-- Total Experience -->
-  <div class="col-span-1 flex flex-col">
-    <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded">
-      <legend class="text-[10px] text-[#00B050]">Total Experience (Years)</legend>
-      <input formControlName="totalExperience" type="number" class="w-full p-[4px] text-sm text-black focus:outline-none" min="0" max="100" />
-    </fieldset>
-    <div class="text-red-500 text-xs mt-1" *ngIf="doctorSignUpForm.get('totalExperience')?.invalid && doctorSignUpForm.get('totalExperience')?.touched">
-      Invalid Input
-    </div>
-  </div>
-
-
-      <!-- Phone Number -->
       <div class="col-span-1 flex flex-col">
-        <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded">
-          <legend class="text-[10px] text-[#00B050]">Phone Number</legend>
+        <fieldset
+          class="border-2 border-green-500 rounded-lg p-1 pl-2 h-12 bg-white transition-shadow duration-300 hover:shadow-lg focus-within:shadow-xl focus-within:border-green-700"
+        >
+          <legend class="text-xs font-medium text-green-600 px-1">Department</legend>
+          <select
+            formControlName="department"
+            class="w-full pt-0 text-sm text-gray-700 focus:outline-none bg-transparent"
+            [ngClass]="{
+              'text-gray-400': !doctorSignUpForm.get('department')?.value
+            }"
+          >
+            <option value="" disabled selected>Select department</option>
+            <option *ngFor="let dept of departments" [value]="dept">
+              {{ dept }}
+            </option>
+          </select>
+        </fieldset>
+        <div
+          class="text-red-500 text-xs mt-0.5 ml-1"
+          *ngIf="
+            doctorSignUpForm.get('department')?.invalid &&
+            doctorSignUpForm.get('department')?.touched
+          "
+        >
+          Department is required.
+        </div>
+      </div>
+
+      <div class="col-span-1 flex flex-col">
+        <fieldset
+          class="border-2 border-green-500 rounded-lg p-1 pl-2 h-12 bg-white transition-shadow duration-300 hover:shadow-lg focus-within:shadow-xl focus-within:border-green-700"
+        >
+          <legend class="text-xs font-medium text-green-600 px-1">Experience (Yrs)</legend>
+          <input
+            formControlName="totalExperience"
+            type="number"
+            placeholder="Years of experience"
+            min="0"
+            max="100"
+            class="w-full pt-0 text-sm text-gray-700 focus:outline-none placeholder-gray-400 bg-transparent"
+          />
+        </fieldset>
+        <div
+          class="text-red-500 text-xs mt-0.5 ml-1"
+          *ngIf="
+            doctorSignUpForm.get('totalExperience')?.invalid &&
+            doctorSignUpForm.get('totalExperience')?.touched
+          "
+        >
+          Invalid experience.
+        </div>
+      </div>
+
+      <div class="col-span-1 flex flex-col">
+        <fieldset
+          class="border-2 border-green-500 rounded-lg p-1 pl-2 h-12 bg-white transition-shadow duration-300 hover:shadow-lg focus-within:shadow-xl focus-within:border-green-700"
+        >
+          <legend class="text-xs font-medium text-green-600 px-1">Phone Number</legend>
           <input
             formControlName="mobile"
             type="tel"
-            class="w-full p-[4px] text-sm text-black focus:outline-none"
+            placeholder="10-digit mobile"
+            class="w-full pt-0 text-sm text-gray-700 focus:outline-none placeholder-gray-400 bg-transparent"
           />
         </fieldset>
         <div
-          class="text-red-500 text-xs mt-1"
+          class="text-red-500 text-xs mt-0.5 ml-1"
           *ngIf="doctorSignUpForm.get('mobile')?.invalid && doctorSignUpForm.get('mobile')?.touched"
         >
-          Invalid Phone Number
+          Invalid phone number.
         </div>
       </div>
 
+      <div class="col-span-1 flex flex-col">
+        <div class="relative">
+          <fieldset
+            class="border-2 border-green-500 rounded-lg p-1 pl-2 h-12 bg-white transition-shadow duration-300 hover:shadow-lg focus-within:shadow-xl focus-within:border-green-700"
+          >
+            <legend class="text-xs font-medium text-green-600 px-1">Password</legend>
+            <input
+              formControlName="password"
+              type="password"
+              placeholder="Create password"
+              class="w-full pt-0 text-sm text-gray-700 focus:outline-none placeholder-gray-400 bg-transparent pr-8"
+            />
+          </fieldset>
+          <div
+            class="absolute right-0 top-1/2 -translate-y-1/2 flex items-center pr-2 group h-full"
+          >
+            <svg
+              class="h-4 w-4 text-gray-400 cursor-pointer"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 512 512"
+            >
+              <path
+                d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"
+                fill="currentColor"
+              />
+            </svg>
 
-  <!--- Password --->
-  <div class="col-span-1 flex flex-col">
-    <div class="relative">
-      <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded">
-        <legend class="text-[10px] text-[#00B050]">Password</legend>
-        <input formControlName="password" type="password" class="w-full p-[4px] pr-8 text-sm text-black focus:outline-none" />
-      </fieldset>
-      
-      <!-- Info Icon and Tooltip -->
-      <div class="absolute right-0 top-1/2 -translate-y-1/2 flex items-center pr-3 group">
-        <svg class="h-5 w-5 text-gray-400 cursor-pointer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>
-
-        <div class="absolute right-0 top-full mt-2 hidden group-hover:block w-64 p-3 bg-gray-700 text-white text-xs rounded-md shadow-lg z-10">
-          Password must contain:<br>
-          - At least 6 characters<br>
-          - One small letter<br>
-          - One capital letter<br>
-          - One number<br>
-          - One special character
+            <div
+              class="absolute right-0 top-full mt-2 hidden group-hover:block w-56 p-2 bg-gray-700 text-white text-xs rounded-md shadow-lg z-10 text-left"
+            >
+              Password must contain: 6+ chars, 1 small, 1 capital, 1 number, 1 special.
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
-    
-    <!-- Error message for password field -->
-    <div class="text-red-500 text-xs mt-1" *ngIf="doctorSignUpForm.get('password')?.invalid && doctorSignUpForm.get('password')?.touched">
-      Invalid Password
-    </div>
-  </div>
-
-
-  <!-- Confirm Password -->
-  <div class="col-span-1 flex flex-col">
-    <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px] rounded">
-      <legend class="text-[10px] text-[#00B050]">Confirm Password</legend>
-      <input formControlName="cpassword" type="password" class="w-full p-[4px] text-sm text-black focus:outline-none" />
-    </fieldset>
-    <div class="text-red-500 text-xs mt-1" *ngIf="doctorSignUpForm.get('cpassword')?.invalid && doctorSignUpForm.get('cpassword')?.touched">
-      Invalid Confirm Password
-    </div>
-  </div>
-
-
-      <!-- Password Mismatch -->
-      <div class="col-span-2 flex justify-center">
         <div
-          class="text-red-500 text-xs mt-1"
-          *ngIf="doctorSignUpForm.hasError('passwordsMismatch')"
+          class="text-red-500 text-xs mt-0.5 ml-1"
+          *ngIf="
+            doctorSignUpForm.get('password')?.invalid && doctorSignUpForm.get('password')?.touched
+          "
         >
-          Passwords don't match
+          Invalid Password.
         </div>
       </div>
 
+      <div class="col-span-1 flex flex-col">
+        <fieldset
+          class="border-2 border-green-500 rounded-lg p-1 pl-2 h-12 bg-white transition-shadow duration-300 hover:shadow-lg focus-within:shadow-xl focus-within:border-green-700"
+        >
+          <legend class="text-xs font-medium text-green-600 px-1">Confirm Password</legend>
+          <input
+            formControlName="cpassword"
+            type="password"
+            placeholder="Re-enter password"
+            class="w-full pt-0 text-sm text-gray-700 focus:outline-none placeholder-gray-400 bg-transparent"
+          />
+        </fieldset>
+        <div
+          class="text-red-500 text-xs mt-0.5 ml-1"
+          *ngIf="
+            doctorSignUpForm.get('cpassword')?.invalid && doctorSignUpForm.get('cpassword')?.touched
+          "
+        >
+          Confirm Password required.
+        </div>
+      </div>
 
-  <!-- Submit -->
-  <input title="Click to Sign Up" type="submit" [disabled]="doctorSignUpForm.invalid" class="col-span-2 p-2 bg-[#00B050] text-white w-28 mx-auto text-sm cursor-pointer rounded hover:bg-green-700 transition" value="Register" />
-</form>
+      <div class="col-span-2 flex justify-center mt-[-10px]">
+        <div class="text-red-500 text-xs" *ngIf="doctorSignUpForm.hasError('passwordsMismatch')">
+          Passwords don't match.
+        </div>
+      </div>
 
+      <button
+        type="submit"
+        [disabled]="doctorSignUpForm.invalid"
+        class="mt-3 p-2 font-bold text-white text-base rounded-xl shadow-lg transition-all duration-300 ease-in-out transform disabled:opacity-50 disabled:cursor-not-allowed enabled:hover:scale-[1.02] enabled:hover:shadow-xl bg-gradient-to-r from-green-500 to-green-700 enabled:hover:from-green-600 enabled:hover:to-green-800 col-span-2"
+        title="Click to Register"
+      >
+        Register as Doctor
+      </button>
+    </form>
 
-    <!-- Message -->
-    <p class="text-center text-sm mt-2">{{ msg }}</p>
+    <p
+      class="text-center text-sm mt-3 font-medium"
+      [ngClass]="{
+        'text-green-600': msg.includes('successful') || msg.includes('registered'),
+        'text-red-500': msg.includes('Invalid') || msg.includes('Failed')
+      }"
+    >
+      {{ msg }}
+    </p>
 
-    <!-- Login Link -->
-    <div class="text-center mt-4">
+    <div class="text-center mt-4 pt-3 border-t border-gray-100">
       <button
         (click)="toLogInPage()"
-        class="underline text-blue-600 text-sm hover:text-blue-800 transition"
+        class="text-sm text-blue-600 hover:text-blue-800 font-medium transition-colors duration-200"
       >
-        Already have an account? Click here to sign in
+        Already have an account?
+        <span class="underline">Click here to sign in</span>.
       </button>
     </div>
   </div>

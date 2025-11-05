@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { Navbar } from '../shared/navbar/navbar';
+import { Authentication } from '../../Services/authentication';
 
 @Component({
   selector: 'app-auth',
@@ -9,5 +10,4 @@ import { Navbar } from '../shared/navbar/navbar';
   styleUrl: './auth.css'
 })
 export class Auth {
-
 }

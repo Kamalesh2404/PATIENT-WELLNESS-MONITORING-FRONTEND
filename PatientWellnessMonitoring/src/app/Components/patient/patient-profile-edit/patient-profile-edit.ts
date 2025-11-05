@@ -1,99 +1,98 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { CommonModule } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
+import { CommonModule, NgClass } from '@angular/common';
 import { PatientService } from '../../../Services/patient-service';
 import { Patient } from '../../../Models/Patient';
 import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 import { GeneralService } from '../../../Services/general-service';
+import { Authentication } from '../../../Services/authentication'; // 1. Added Authentication import
+
 @Component({
   selector: 'app-patient-profile-edit',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, NgClass],
   templateUrl: './patient-profile-edit.html',
   styleUrls: ['./patient-profile-edit.css'],
 })
-export class PatientProfileEditComponent implements OnInit {
-  router: Router = inject(Router);
-  profileForm!: FormGroup;
-  isEditMode = false;
+export class PatientProfileEditComponent {
+  profileForm: FormGroup;
+  isEditing = false;
   patientDetails: Patient = JSON.parse(localStorage.getItem('currentPatient')!) as Patient;
+  originalPatientDetails: Patient;
   msg = '';
-
+  
+  // 2. Injected Router and Authentication service
   constructor(
     private fb: FormBuilder,
-    private http: HttpClient,
     private Patientservice: PatientService,
-    private generalService: GeneralService
+    private generalService: GeneralService,
+    private authService: Authentication,
+    private router: Router 
   ) {
     this.profileForm = this.fb.group({
       fname: ['', Validators.required],
       lname: ['', Validators.required],
       age: ['', Validators.required],
-      mobile: ['', [Validators.required, Validators.maxLength(10)]],
-      email: ['', [Validators.required, Validators.email]],
-      medicalHistory: ['', Validators.required],
+      mobile: ['', [Validators.required, Validators.pattern(/^\d{10}$/)]],
+      medicalHistory: [''],
     });
+
+    this.originalPatientDetails = { ...this.patientDetails };
+    this.profileForm.patchValue(this.patientDetails);
+    this.profileForm.disable();
   }
 
-  ngOnInit(): void {
-    this.loadPatient();
-  }
 
-  loadPatient() {
+  onCancel() {
+    this.isEditing = false;
+    this.profileForm.reset(this.originalPatientDetails); // Resets to original state
+    this.profileForm.disable(); // Disables form again
     this.msg = '';
-    this.Patientservice.getPatientById(this.patientDetails.id)
-      .pipe(
-        catchError((error: HttpErrorResponse) => {
-          this.msg = 'Failed to load patient data. Please try again.';
-          console.error('API Error:', error);
-          return throwError(() => new Error('Failed to load patient data.'));
-        })
-      )
-      .subscribe((data) => {
-        this.profileForm.patchValue(data);
-        this.profileForm.disable();
-      });
+    console.log('Editing cancelled.');
   }
+
 
   onEdit() {
-    this.isEditMode = true;
+    this.isEditing = true;
+    // Enable only the fields the user is allowed to edit
+    this.profileForm.get('fname')?.disable();
+    this.profileForm.get('lname')?.disable();
+    this.profileForm.get('age')?.disable();
     this.profileForm.get('mobile')?.enable();
     this.profileForm.get('medicalHistory')?.enable();
+    this.msg = '';
   }
 
+  // 3. Implemented onSubmit logic to match DoctorProfileEdit
   onSubmit() {
     this.msg = '';
     if (this.profileForm.valid) {
-      const updatedPatient: Patient = {
-        id: this.patientDetails.id,
-        ...this.profileForm.value,
-      };
-      this.generalService.checkNumber(updatedPatient.mobile).then((exists: any) => {
-        if (exists) {
-          console.log('Mobile already there');
+      // Get the values from the (now enabled) form controls
+      const updatedMobile = this.profileForm.get('mobile')?.value;
+      const updatedMedicalHistory = this.profileForm.get('medicalHistory')?.value;
 
-          this.msg = 'Mobile number already exists!';
-        } else {
-          this.Patientservice.updatePatient(updatedPatient)
-            .pipe(
-              catchError((error: HttpErrorResponse) => {
-                this.msg = 'Failed to update profile. Please try again.';
-                console.error('API Error:', error);
-                return throwError(() => new Error('Profile update failed.'));
-              })
-            )
-
-            .subscribe(() => {
-              this.msg = 'Profile updated successfully!';
-              localStorage.setItem('currentPatient', JSON.stringify(this.patientDetails));
-              this.router.navigate(['patient']);
-            });
-        }
-      });
+      // Call the patient service to update only the specified fields
+      this.Patientservice
+        .updateProfile(this.patientDetails.id, updatedMobile, updatedMedicalHistory)
+        .subscribe((response) => {
+          this.msg = response.message;
+          
+          if (response.status) {
+            this.authService.setToken(' ');
+            localStorage.removeItem('currentDoctor');
+            localStorage.removeItem('currentPatient');
+            this.router.navigateByUrl("auth/login");
+          } else {
+            // If update fails, stay on page and show message
+            this.isEditing = false;
+            this.profileForm.disable();
+          }
+        });
     } else {
       this.msg = 'Form is invalid. Please check the fields.';
+      console.log('Form is Invalid');
     }
   }
 }

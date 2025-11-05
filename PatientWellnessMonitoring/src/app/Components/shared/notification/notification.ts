@@ -3,51 +3,77 @@ import { CommonModule } from '@angular/common';
 import { GeneralService } from '../../../Services/general-service';
 import { NotificationModel } from '../../../Models/NotificationModel';
 import { HttpErrorResponse } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { Patient } from '../../../Models/Patient';
+import { Doctor } from '../../../Models/Doctor';
 
 @Component({
   selector: 'app-notification',
   imports: [CommonModule],
+  standalone: true,
   templateUrl: './notification.html',
   styleUrl: './notification.css',
 })
 export class Notification implements OnInit {
   notification: NotificationModel[] = [];
-  patientDetails = JSON.parse(localStorage.getItem('currentPatient')!) || '0';
-  doctorDetails = JSON.parse(localStorage.getItem('currentDoctor')!) || '0';
+  patientDetails: Patient | null = null;
+  doctorDetails: Doctor | null = null;
   msg = '';
-  new = 0;
+  newCount = 0;
 
-  constructor(private generalService: GeneralService) {}
+  constructor(private generalService: GeneralService) {
+    // 1. Safely parse data from localStorage in the constructor
+    try {
+      this.patientDetails = JSON.parse(localStorage.getItem('currentPatient')!) as Patient | null;
+    } catch (e) {
+      console.error('Failed to parse patient details from localStorage', e);
+    }
+
+    try {
+      this.doctorDetails = JSON.parse(localStorage.getItem('currentDoctor')!) as Doctor | null;
+    } catch (e) {
+      console.error('Failed to parse doctor details from localStorage', e);
+    }
+  }
 
   ngOnInit(): void {
-    console.log('here');
-
     this.getData();
   }
 
   getData() {
-    if (this.patientDetails != '0') {
-      this.generalService.getNotificationByPatientId(this.patientDetails.id).subscribe({
-        next: (value) => {
-          this.notification = value.reverse();
+    let id: number | null = null;
+    let apiCall: Observable<any> | null = null;
 
-          value.forEach((notification) =>
-            this.generalService.markNotificationAsSeen(notification.id!).subscribe({
-              next: (result) => {},
-            })
-          );
-          this.msg = value.length === 0 ? 'You have no notifications.' : '';
-        },
-        error: (err: HttpErrorResponse) => {
-          this.msg = 'Failed to load notifications. Please try again later.';
-          console.error('API Error:', err);
-        },
-      });
-    } else {
-      this.generalService.getNotificationByDoctorId(this.doctorDetails.id).subscribe({
-        next: (value) => {
-          this.notification = value.reverse();
-          this.msg = value.length === 0 ? 'You have no notifications.' : '';
+    // 2. Corrected logic: Check if a valid patient exists first.
+    if (this.patientDetails && this.patientDetails.id) {
+      id = this.patientDetails.id;
+      apiCall = this.generalService.getNotificationByPatientId(id);
+    } 
+    // 3. If no patient, check for a valid doctor.
+    else if (this.doctorDetails && this.doctorDetails.id) {
+      id = this.doctorDetails.id;
+      apiCall = this.generalService.getNotificationByDoctorId(id);
+    } 
+    // 4. If neither, set message and exit.
+    else {
+      this.msg = 'User not logged in or ID missing.';
+      return;
+    }
+
+    // 5. Only subscribe if apiCall was successfully set.
+    if (apiCall) {
+      this.msg = 'Loading notifications...';
+
+      apiCall.subscribe({
+        next: (response) => {
+          // 6. Changed to 'response.status' for consistency
+          if (response.status && response.data) {
+            this.notification = response.data || [];
+            this.newCount = this.notification.filter(n => !n.isSeen).length;
+            this.msg = this.notification.length === 0 ? 'You have no notifications.' : '';
+          } else {
+            this.msg = response.message || 'Failed to fetch notifications.';
+          }
         },
         error: (err: HttpErrorResponse) => {
           this.msg = 'Failed to load notifications. Please try again later.';
@@ -55,5 +81,38 @@ export class Notification implements OnInit {
         },
       });
     }
+  }
+
+  markAsSeen(notificationId: number): void {
+    const index = this.notification.findIndex(n => n.id === notificationId);
+    
+    // Check if the notification exists and is not already seen
+    if (index !== -1 && !this.notification[index].isSeen) {
+      // Optimistic update: Update UI immediately
+      this.notification[index].isSeen = true;
+      this.newCount--;
+    } else if (index === -1) {
+      console.warn('Notification not found locally.');
+      return;
+    } else {
+      // It's already seen, do nothing.
+      return;
+    }
+
+    // Call API to mark as seen on the backend
+    this.generalService.markNotificationAsSeen(notificationId.toString()).subscribe({
+      next: (response) => {
+        console.log(`Notification ${notificationId} marked as seen successfully.`);
+      },
+      error: (err: HttpErrorResponse) => {
+        console.error(`Failed to mark notification ID ${notificationId} as seen on backend:`, err);
+        
+        // Rollback on error
+        if (index !== -1) {
+          this.notification[index].isSeen = false;
+          this.newCount++;
+        }
+      }
+    });
   }
 }

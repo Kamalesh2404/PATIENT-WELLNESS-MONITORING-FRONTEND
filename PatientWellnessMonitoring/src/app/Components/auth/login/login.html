@@ -1,120 +1,125 @@
-<div
-  class="container p-5 flex flex-col align-top min-h-[60vh] w-[60vw] my-20 mx-auto bg-[#ebe6d5] rounded-lg shadow-lg"
->
-  <h2 class="bg-white text-xl font-semibold flex justify-center py-4 shadow-sm">Sign In</h2>
-
-  <div class="w-full h-[10%] flex justify-center items-center mt-4">
-    <select
-      [(ngModel)]="selectedForm"
-      class="text-amber-200 bg-black w-[150px] text-center h-[40px] rounded border border-amber-50"
-    >
-      <option value="Form1" class="bg-black">Doctor</option>
-      <option value="Form2" class="bg-black">Patient</option>
-    </select>
-  </div>
-
-  <!-- Doctor Login Form -->
-  <form
-    *ngIf="selectedForm === 'Form1'"
-    [formGroup]="doctorLoginForm"
-    (ngSubmit)="onDoctorSubmit()"
-    class="grid grid-cols-1 gap-4 p-4"
+<div class="min-h-screen flex items-center justify-center bg-gray-100 p-4">
+  <div
+    class="bg-white p-8 rounded-xl shadow-2xl w-full max-w-sm transform transition-all duration-500 hover:shadow-3xl border border-gray-200"
+    style="
+      --shadow-color: rgba(0, 176, 80, 0.4);
+      box-shadow: 0 10px 30px var(--shadow-color), 0 4px 10px rgba(0, 0, 0, 0.1);
+    "
   >
-    <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px]">
-      <legend class="text-[10px] text-[#00B050]">Phone Number</legend>
-      <input
-        type="tel"
-        formControlName="mobile"
-        class="w-full p-[4px] text-sm text-black focus:outline-none"
-      />
-    </fieldset>
-    <div
-      class="text-red-500 text-xs"
-      *ngIf="doctorLoginForm.get('mobile')?.invalid && doctorLoginForm.get('mobile')?.touched"
+    <h2
+      class="text-3xl font-extrabold text-center text-gray-800 mb-6 border-b pb-3"
     >
-      Invalid Phone Number
+      Sign In
+    </h2>
+
+    <div class="w-full flex justify-center items-center mb-8">
+      <div
+        class="relative flex w-full max-w-xs bg-gray-200 rounded-full p-1"
+      >
+        <div
+          class="absolute top-1 left-1 h-8 bg-green-600 rounded-full shadow-md transition-all duration-300 ease-in-out"
+          [style.width]="'50%'"
+          [ngClass]="{
+            'transform translate-x-0': selectedForm === 'Form1',
+            'transform translate-x-full': selectedForm === 'Form2'
+          }"
+        ></div>
+
+        <button
+          type="button"
+          (click)="selectedForm = 'Form1'"
+          class="flex-1 text-sm font-semibold h-8 rounded-full transition-colors duration-300 z-10"
+          [ngClass]="{
+            'text-white': selectedForm === 'Form1',
+            'text-gray-700 hover:text-green-800': selectedForm === 'Form2'
+          }"
+        >
+          Doctor
+        </button>
+
+        <button
+          type="button"
+          (click)="selectedForm = 'Form2'"
+          class="flex-1 text-sm font-semibold h-8 rounded-full transition-colors duration-300 z-10"
+          [ngClass]="{
+            'text-white': selectedForm === 'Form2',
+            'text-gray-700 hover:text-green-800': selectedForm === 'Form1'
+          }"
+        >
+          Patient
+        </button>
+      </div>
     </div>
 
-    <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px]">
-      <legend class="text-[10px] text-[#00B050]">Password</legend>
-      <input
-        type="password"
-        formControlName="password"
-        class="w-full p-[4px] text-sm text-black focus:outline-none"
-      />
-    </fieldset>
-    <div
-      class="text-red-500 text-xs"
-      *ngIf="doctorLoginForm.get('password')?.invalid && doctorLoginForm.get('password')?.touched"
+    <form
+      [formGroup]="loginForm"
+      (ngSubmit)="onSubmit()"
+      class="grid grid-cols-1 gap-5 p-2 animate-fadeIn"
     >
-      Password is required
+      <fieldset
+        class="border-2 border-green-500 rounded-lg p-2 h-14 bg-white transition-shadow duration-300 hover:shadow-lg focus-within:shadow-xl focus-within:border-green-700"
+      >
+        <legend class="text-xs font-medium text-green-600 px-1">
+          Phone Number
+        </legend>
+        <input
+          type="tel"
+          formControlName="mobile"
+          placeholder="Enter 10-digit mobile number"
+          class="w-full pt-0.5 text-base text-gray-700 focus:outline-none placeholder-gray-400 bg-transparent"
+        />
+      </fieldset>
+      <div
+        class="text-red-500 text-xs mt-[-10px] ml-1"
+        *ngIf="loginForm.get('mobile')?.invalid && loginForm.get('mobile')?.touched"
+      >
+        Please enter a valid 10-digit phone number.
+      </div>
+
+      <fieldset
+        class="border-2 border-green-500 rounded-lg p-2 h-14 bg-white transition-shadow duration-300 hover:shadow-lg focus-within:shadow-xl focus-within:border-green-700"
+      >
+        <legend class="text-xs font-medium text-green-600 px-1">Password</legend>
+        <input
+          type="password"
+          formControlName="password"
+          placeholder="Enter your password"
+          class="w-full pt-0.5 text-base text-gray-700 focus:outline-none placeholder-gray-400 bg-transparent"
+        />
+      </fieldset>
+      <div
+        class="text-red-500 text-xs mt-[-10px] ml-1"
+        *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+      >
+        Password is required.
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="loginForm.invalid"
+        class="mt-4 p-3 font-bold text-white text-lg rounded-xl shadow-lg transition-all duration-300 ease-in-out transform disabled:opacity-50 disabled:cursor-not-allowed enabled:hover:scale-[1.02] enabled:hover:shadow-xl bg-gradient-to-r from-green-500 to-green-700 enabled:hover:from-green-600 enabled:hover:to-green-800"
+      >
+        {{ selectedForm === 'Form1' ? 'Doctor Login' : 'Patient Login' }}
+      </button>
+    </form>
+
+    <p
+      class="text-center text-sm mt-4 font-medium"
+      [ngClass]="{
+        'text-green-600': msg.includes('successful'),
+        'text-red-500': msg.includes('Invalid') || msg.includes('Failed')
+      }"
+    >
+      {{ msg }}
+    </p>
+
+    <div class="text-center mt-6 pt-4 border-t border-gray-100">
+      <button
+        (click)="goToSignUp()"
+        class="text-sm text-blue-600 hover:text-blue-800 font-medium transition-colors duration-200"
+      >
+        Don't have an account? <span class="underline">Create an account here</span>.
+      </button>
     </div>
-
-    <input
-      title="Click here to Log In"
-      type="submit"
-      [disabled]="doctorLoginForm.invalid"
-      class="p-2 bg-[#00B050] text-white w-28 mx-auto text-sm cursor-pointer rounded hover:bg-green-700 transition"
-      value="Login"
-    />
-  </form>
-
-  <!-- Patient Login Form -->
-  <form
-    *ngIf="selectedForm === 'Form2'"
-    [formGroup]="patientLoginForm"
-    (ngSubmit)="onPatientSubmit()"
-    class="grid grid-cols-1 gap-4 p-4"
-  >
-    <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px]">
-      <legend class="text-[10px] text-[#00B050]">Phone Number</legend>
-      <input
-        type="tel"
-        formControlName="mobile"
-        class="w-full p-[4px] text-sm text-black focus:outline-none"
-      />
-    </fieldset>
-    <div
-      class="text-red-500 text-xs"
-      *ngIf="patientLoginForm.get('mobile')?.invalid && patientLoginForm.get('mobile')?.touched"
-    >
-      Invalid Phone Number
-    </div>
-
-    <fieldset class="border-2 bg-white p-1 border-[#00B050] h-[50px]">
-      <legend class="text-[10px] text-[#00B050]">Password</legend>
-      <input
-        type="password"
-        formControlName="password"
-        class="w-full p-[4px] text-sm text-black focus:outline-none"
-      />
-    </fieldset>
-    <div
-      class="text-red-500 text-xs"
-      *ngIf="patientLoginForm.get('password')?.invalid && patientLoginForm.get('password')?.touched"
-    >
-      Password is required
-    </div>
-
-    <input
-      title="Click here to Log In"
-      type="submit"
-      [disabled]="patientLoginForm.invalid"
-      class="p-2 bg-[#00B050] text-white w-28 mx-auto text-sm cursor-pointer rounded hover:bg-green-700 transition"
-      value="Login"
-    />
-  </form>
-
-  <!-- Message -->
-  <p class="text-center text-sm mt-2">{{ msg }}</p>
-
-  <!-- Sign Up Link -->
-  <div class="text-center mt-4">
-    <button
-      (click)="goToSignUp()"
-      class="underline text-blue-600 text-sm hover:text-blue-800 transition"
-    >
-      Don't have an account? Create an account here
-    </button>
   </div>
 </div>
