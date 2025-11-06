@@ -44,10 +44,6 @@ getNotificationByPatientId(patientId: number): Observable<ApiResponse<Notificati
 }
  
   markNotificationAsSeen(id: number, role:string): Observable<NotificationModel> {
-    console.log(id);
-    console.log(role);
-    
-    
     return this.http.patch<NotificationModel>(`${this.apiBaseUrl}/${role}/seen/${id}`, {
       isSeen: true,
     });
