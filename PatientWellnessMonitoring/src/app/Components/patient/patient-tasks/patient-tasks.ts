@@ -18,6 +18,7 @@ import { TaskStatus } from '../../../Models/TaskStatus';
 import { CreateRequest } from '../../../Models/CreateRequest';
 import { Request } from '../../../Models/Request';
 import { Category } from '../../../Models/Category';
+import { WellnessPlan } from '../../../Models/WellnessPlan';
 
 @Component({
   selector: 'app-patient-tasks',
@@ -60,6 +61,8 @@ export class PatientTasks implements OnInit {
   showRequestForm = signal<boolean>(false);
   newRequest: CreateRequest = {} as CreateRequest;
   categoryEnum = Category;
+
+  assignedPlan: WellnessPlan ={} as WellnessPlan;
 
   categories: { key: string; value: number }[] = [];
   taskStatusEnum = TaskStatus;
@@ -118,7 +121,8 @@ export class PatientTasks implements OnInit {
 
             if (this.hasDoctor && this.hasPlan) {
               this.todaysTasks = (response.data?.todayTasks as any[]) || [];
-
+              this.assignedPlan = response.data.wellnessPlan;
+              this.assignedPlan.tasks = this.removeFirstFromSubarrays(this.assignedPlan.tasks);
               this.errorMessage = '';
             }
           }
@@ -168,6 +172,12 @@ export class PatientTasks implements OnInit {
     this.taskToConfirm = task;
     this.statusToConfirm = newStatus;
     this.showConfirmationDialog.set(true);
+  }
+  removeFirstFromSubarrays(originalArray: string[][]): string[][] {
+    const newArray = originalArray.map((subarray) => {
+      return subarray.slice(1);
+    });
+    return newArray;
   }
 
   // --- NEW FUNCTION ---

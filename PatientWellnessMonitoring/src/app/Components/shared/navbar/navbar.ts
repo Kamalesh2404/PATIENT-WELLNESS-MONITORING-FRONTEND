@@ -56,11 +56,7 @@ export class Navbar implements OnInit {
   }
 
   logout() {
-    this.authService.setToken(' ');
-    localStorage.removeItem('currentDoctor');
-    localStorage.removeItem('currentPatient');
-    this.isLogged = '0';
-    this.router.navigateByUrl('auth/login');
+    this.authService.logout();
   }
   editProfile() {
     this.router.navigate(['edit'], { relativeTo: this.route });

@@ -216,7 +216,7 @@
       @if (!loading && hasPlan && todaysTasks.length > 0) {
       <div class="flex flex-col flex-grow">
         <h2 class="text-xl font-bold text-gray-700 mb-4 text-center">
-          Today's Wellness Tasks (Day {{ dayNumber }})
+          Today's Wellness Tasks
         </h2>
 
         <div class="space-y-4 flex-grow overflow-y-scroll max-h-[40vh] p-1">
@@ -340,7 +340,7 @@
       class="bg-gray-50 rounded-xl border border-gray-200 p-4 relative max-w-3xl mx-auto"
     >
       <app-wellness-plan-info
-        [wellnessPlan]="dashboardData!.wellnessPlan"
+        [wellnessPlan]="assignedPlan"
       ></app-wellness-plan-info>
       <button
         (click)="isShowPlan.set(false)"
