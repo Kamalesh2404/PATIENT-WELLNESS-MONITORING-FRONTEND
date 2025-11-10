@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { CanActivate, Router } from '@angular/router';
 import { jwtDecode } from 'jwt-decode';
+import { Authentication } from '../Services/authentication';
 
 const isTokenExpired = (token: string): boolean => {
   try {
@@ -14,12 +15,17 @@ const isTokenExpired = (token: string): boolean => {
 
 @Injectable({ providedIn: 'root' })
 export class PatientGuard implements CanActivate {
-  private router: Router = inject(Router);
+  router = inject(Router);
+  authService = inject(Authentication);
+
+  doctor = localStorage.getItem('currentDoctor');
+  patient = localStorage.getItem('currentPatient');
+  token = this.authService.getToken();
 
   canActivate(): boolean {
     const patientToken = localStorage.getItem('currentPatient');
-    
-    if (patientToken && !isTokenExpired(patientToken)) {
+
+    if (patientToken && !isTokenExpired(this.token)) {
       return true;
     } else {
       this.router.navigate(['/login']);
@@ -27,4 +33,3 @@ export class PatientGuard implements CanActivate {
     }
   }
 }
-
