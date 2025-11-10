@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { catchError, Observable, of } from 'rxjs';
 import { Doctor } from '../Models/Doctor';
 import { ApiResponse } from '../Models/ApiResponse';
-import { Patient } from '../Models/Patient';
+                                              
 import { Request } from '../Models/Request';
 import { Category } from '../Models/Category';
 import { DoctorDashboardResponse } from '../Models/DoctorDashboardResponse';

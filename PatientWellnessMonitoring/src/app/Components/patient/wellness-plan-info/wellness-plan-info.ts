@@ -26,7 +26,7 @@ export class WellnessPlanInfo implements OnInit {
           this.setDay(this.tasks[0], 0);
         }
       }
-    }, 100);
+    }, 300);
   }
   closeInfo() {}
   setDay(eachDayTasks: string[], index: number) {
