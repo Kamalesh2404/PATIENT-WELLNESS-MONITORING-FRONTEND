@@ -63,10 +63,7 @@ export class DoctorProfileEdit {
         .subscribe((reponse) => {
           this.msg = reponse.message;
           if (reponse.status) {
-            this.authService.setToken(' ');
-            localStorage.removeItem('currentDoctor');
-            localStorage.removeItem('currentPatient');
-            this.router.navigateByUrl("auth/login");
+           this.authService.logout();
           }
         });
     }

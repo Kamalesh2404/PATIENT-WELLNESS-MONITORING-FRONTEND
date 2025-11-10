@@ -13,12 +13,20 @@ import { DoctorSignupResponse } from '../Models/DoctorSignupResponse';
 import { DoctorLoginResponse } from '../Models/DoctorLoginResponse';
 import { PatientSignupResponse } from '../Models/PatientSignupResponse';
 import { PatientLoginResponse } from '../Models/PatientLoginResponse';
+import { Router } from '@angular/router';
 
 @Injectable({ providedIn: 'root' })
 export class Authentication {
-  private baseUrl = 'http://localhost:8081/api/v1/auth';
+  private baseUrl = 'http://localhost:8088/api/v1/auth';
   private http: HttpClient = inject(HttpClient);
+  private router = inject(Router);
 
+  logout() {
+    this.setToken(' ');
+    localStorage.removeItem('currentDoctor');
+    localStorage.removeItem('currentPatient');
+    this.router.navigateByUrl('auth/login');
+  }
   public setToken(token: string): void {
     localStorage.setItem('token', token);
   }
