@@ -17,7 +17,7 @@ import { Router } from '@angular/router';
 
 @Injectable({ providedIn: 'root' })
 export class Authentication {
-  private baseUrl = 'http://localhost:8088/api/v1/auth';
+  private baseUrl = 'http://localhost:8080/api/v1/auth';
   private http: HttpClient = inject(HttpClient);
   private router = inject(Router);
 
@@ -37,7 +37,7 @@ export class Authentication {
   private handleError<T>() {
     return (error: HttpErrorResponse): Observable<T> => {
       const errorResponse: any = {
-        success: false,
+        status: false,
         message: error.error?.message || `API error. Please try again.`,
         data: null,
       };

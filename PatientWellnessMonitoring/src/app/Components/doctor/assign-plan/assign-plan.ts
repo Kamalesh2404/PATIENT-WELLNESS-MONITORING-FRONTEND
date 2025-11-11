@@ -94,6 +94,7 @@ export class AssignPlan implements OnInit {
 
   removeTask(dayIndex: number, taskIndex: number) {
     this.newPlan.tasks[dayIndex].splice(taskIndex, 1);
+    this.checkForEmptyTasks();
   }
 
   createAndAssignPlan() {
@@ -116,6 +117,7 @@ export class AssignPlan implements OnInit {
       this.msg = response.message;
       if (response.status) {
         this.router.navigate(['doctor']);
+      }else{
       }
     });
   }

@@ -13,12 +13,12 @@ import { Patient } from '../Models/Patient';
 })
 export class PatientService {
   http = inject(HttpClient);
-  private baseUrl = 'http://localhost:8088/api/v1/patient';
+  private baseUrl = 'http://localhost:8080/api/v1/patient';
 
   private handleError<T>() {
     return (error: HttpErrorResponse): Observable<T> => {
       const errorResponse: any = {
-        success: false,
+        status: false,
         message: error.error?.message || `API error. Please try again.`,
         data: null,
       };
@@ -59,7 +59,7 @@ export class PatientService {
 
   updateTaskStatus(id: number, status: TaskStatus): Observable<ApiResponse<string>> {
     return this.http
-      .patch<ApiResponse<string>>(`http://localhost:8088/api/v1/task/update-status/${id}`, {
+      .patch<ApiResponse<string>>(`http://localhost:8080/api/v1/task/update-status/${id}`, {
         taskStatus: status,
       })
       .pipe(catchError(this.handleError<ApiResponse<string>>()));
