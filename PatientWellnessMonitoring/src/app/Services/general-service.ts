@@ -13,7 +13,7 @@ export class GeneralService {
   http = inject(HttpClient);
   authenticationService = inject(Authentication);
     
-  private apiBaseUrl = 'http://localhost:8080/api/v1/notifications';
+  private apiBaseUrl = 'http://localhost:8888/api/v1/notifications';
 
   private handleError<T>() {
     return (error: HttpErrorResponse): Observable<T> => {

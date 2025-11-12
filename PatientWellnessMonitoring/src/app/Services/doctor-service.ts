@@ -18,7 +18,7 @@ import { PatientOverviewDto } from '../Models/PatientOverview';
 })
 export class DoctorService {
   http = inject(HttpClient);
-  private baseUrl = 'http://localhost:8080/api/v1/doctor';
+  private baseUrl = 'http://localhost:8888/api/v1/doctor';
 
   private handleError<T>() {
     return (error: HttpErrorResponse): Observable<T> => {
