@@ -1,9 +1,32 @@
 <div class="bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen w-full p-4 sm:p-8">
+  @if(noPlanFound){
+  <div
+    class="text-center p-10 sm:p-16 border-4 border-dashed border-gray-300 rounded-2xl bg-gray-50 flex flex-col items-center justify-center min-h-[400px]"
+  >
+    <div class="relative mb-6">
+      <div
+        class="absolute -top-3 left-1/2 -translate-x-1/2 w-8 h-5 bg-gray-500 rounded-t-md border-2 border-b-0 border-gray-500 z-10"
+      ></div>
 
+      <div
+        class="w-20 h-28 bg-gray-200 rounded-lg border-4 border-gray-400 relative shadow-sm flex items-center justify-center"
+      >
+        <div class="w-10 h-2 bg-gray-500 rounded-full"></div>
+      </div>
+    </div>
+
+    <h2 class="text-2xl sm:text-3xl font-bold text-gray-700 mb-2">No Wellness Plan Assigned</h2>
+
+    <p class="text-lg text-gray-500 max-w-sm">
+      This patient does not currently have an active wellness plan.
+    </p>
+  </div>
+  } @else{
   <div class="container mx-auto bg-white shadow-2xl rounded-2xl p-6 sm:p-10 w-full max-w-5xl">
-    
     <header class="text-center border-b border-gray-200 pb-6 mb-6">
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
+      <h1
+        class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600"
+      >
         Patient Wellness Overview
       </h1>
       <p class="text-lg font-medium text-gray-600 mt-1">
@@ -12,50 +35,52 @@
     </header>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-
-      <div class="md:col-span-1 p-4 rounded-xl shadow-md border"
+      <div
+        class="md:col-span-1 p-4 rounded-xl shadow-md border"
         [ngClass]="{
           'bg-gray-100 border-blue-300': adherenceText == -1,
           'bg-yellow-50 border-yellow-400': adherenceText == -2,
-          'bg-green-50 border-green-500': adherenceText > 50.00,
-          'bg-red-50 border-red-500': adherenceText <= 50.00 && adherenceText != -1 && adherenceText != -2
+          'bg-green-50 border-green-500': adherenceText > 50.0,
+          'bg-red-50 border-red-500':
+            adherenceText <= 50.0 && adherenceText != -1 && adherenceText != -2
         }"
       >
         <label class="block text-sm font-semibold text-gray-600">Overall Adherence</label>
         <h2 class="text-3xl font-extrabold mt-1">
           @if(adherenceText == -1){
-            <span class="text-blue-500">No data</span>
+          <span class="text-blue-500">No data</span>
           } @else if(adherenceText == -2){
-            <span class="text-yellow-700">Expired</span>
+          <span class="text-yellow-700">Expired</span>
           }@else if(adherenceText > 50.00){
-            <span class="text-green-700">{{ adherenceText }}%</span>
+          <span class="text-green-700">{{ adherenceText }}%</span>
           } @else {
-            <span class="text-red-700">{{ adherenceText }}%</span>
+          <span class="text-red-700">{{ adherenceText }}%</span>
           }
         </h2>
       </div>
-      
-      <div class="md:col-span-2 p-4 rounded-xl shadow-md border border-gray-200 bg-gray-50 flex flex-col justify-center">
+
+      <div
+        class="md:col-span-2 p-4 rounded-xl shadow-md border border-gray-200 bg-gray-50 flex flex-col justify-center"
+      >
         <label class="block text-sm font-semibold text-gray-600 mb-2">Plan Progress</label>
-        
+
         <div class="w-full h-3 rounded-full bg-gray-300 overflow-hidden">
-          <div 
-            class="h-full rounded-full bg-gradient-to-r from-green-400 to-blue-500 transition-all duration-500" 
+          <div
+            class="h-full rounded-full bg-gradient-to-r from-green-400 to-blue-500 transition-all duration-500"
             [style]="progressBarWidth"
           ></div>
         </div>
-        
+
         <p class="text-lg font-medium text-gray-700 mt-2 text-right">
-          Day <span class="font-bold text-gray-900">{{ this.dayNumber }}</span> / 
+          Day <span class="font-bold text-gray-900">{{ this.dayNumber }}</span> /
           {{ this.currentPatientWellnessPlan.days || 'N/A' }} days completed
         </p>
       </div>
-
     </div>
 
     <section class="mt-8 pt-6 border-t border-gray-200">
       <h2 class="text-2xl font-bold text-gray-800 mb-4">Wellness Plan Details</h2>
-      
+
       <div class="w-full p-4 bg-white rounded-lg border border-gray-100 shadow-inner">
         <app-wellness-plan-info
           [wellnessPlan]="currentPatientWellnessPlan"
@@ -65,8 +90,9 @@
     </section>
 
     <p class="text-center text-sm mt-6 text-gray-500">
-      <span class="font-extrabold">*Note</span>: The table below is scrollable. You can click on any **Day** to see specific tasks and statuses.
+      <span class="font-extrabold">*Note</span>: The table below is scrollable. You can click on any
+      **Day** to see specific tasks and statuses.
     </p>
-
   </div>
+  }
 </div>
