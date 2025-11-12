@@ -74,6 +74,5 @@ export class DoctorProfileEdit {
     this.profileForm.reset(this.doctorDetails);
     this.profileForm.disable();
     this.msg = '';
-    console.log('Editing cancelled.');
   }
 }

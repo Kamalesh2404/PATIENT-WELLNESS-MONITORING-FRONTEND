@@ -50,7 +50,6 @@ export class PatientProfileEditComponent {
     this.profileForm.reset(this.originalPatientDetails); // Resets to original state
     this.profileForm.disable(); // Disables form again
     this.msg = '';
-    console.log('Editing cancelled.');
   }
 
 
@@ -92,7 +91,6 @@ export class PatientProfileEditComponent {
         });
     } else {
       this.msg = 'Form is invalid. Please check the fields.';
-      console.log('Form is Invalid');
     }
   }
 }

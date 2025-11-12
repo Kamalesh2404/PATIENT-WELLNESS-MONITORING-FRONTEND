@@ -30,7 +30,6 @@ export class Navbar implements OnInit {
       this.generalService
         .getNotificationByPatientId(this.patientDetails.id)
         .subscribe((response) => {
-          console.log(response.message);
           if (response.status) {
             this.notifications = response.data!.filter(
               (notification: NotificationModel) => notification.isSeen == false
@@ -40,7 +39,6 @@ export class Navbar implements OnInit {
         });
     } else {
       this.generalService.getNotificationByDoctorId(this.doctorDetails.id).subscribe((response) => {
-        console.log(response.message);
         if (response.status) {
           this.notifications = response.data!.filter(
             (notification: NotificationModel) => notification.isSeen == false

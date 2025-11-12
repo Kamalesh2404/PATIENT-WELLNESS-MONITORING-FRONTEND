@@ -98,7 +98,6 @@ export class Notification implements OnInit {
     if (this.patientDetails && this.patientDetails.id) {
       this.generalService.markNotificationAsSeen(notificationId, 'patient').subscribe({
         next: (response) => {
-          console.log(`Notification ${notificationId} marked as seen successfully.`);
         },
         error: (err: HttpErrorResponse) => {
           console.error(
@@ -116,7 +115,6 @@ export class Notification implements OnInit {
     } else if (this.doctorDetails && this.doctorDetails.id) {
       this.generalService.markNotificationAsSeen(notificationId, 'doctor').subscribe({
         next: (response) => {
-          console.log(`Notification ${notificationId} marked as seen successfully.`);
         },
         error: (err: HttpErrorResponse) => {
           console.error(

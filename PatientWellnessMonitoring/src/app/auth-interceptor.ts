@@ -8,7 +8,7 @@ import { Authentication } from './Services/authentication';
  * This is now a function, not a class.
  */
 export const authInterceptor: HttpInterceptorFn = (req: HttpRequest<unknown>, next: HttpHandlerFn) => {
-  console.log("working");
+
   
   // 1. Inject services
   const authService = inject(Authentication);
@@ -18,7 +18,6 @@ export const authInterceptor: HttpInterceptorFn = (req: HttpRequest<unknown>, ne
   const token = authService.getToken();
   const publicUrls = ['/auth'];
   const isPublicUrl = publicUrls.some(url => req.url.includes(url));
-  console.log(isPublicUrl);
   
 
   // 3. If public, skip everything
@@ -34,7 +33,7 @@ export const authInterceptor: HttpInterceptorFn = (req: HttpRequest<unknown>, ne
       }
     });
   }
-  console.log(authService.getToken());
+ 
   
 
   // 5. Pass to the next handler AND catch 401 errors
