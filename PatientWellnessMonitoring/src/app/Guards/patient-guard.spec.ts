@@ -1,11 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { CanActivateFn } from '@angular/router';
 
-import { patientGuardGuard } from './patient-guard';
+import { patientGuard } from './patient-guard';
 
-describe('patientGuardGuard', () => {
-  const executeGuard: CanActivateFn = (...guardParameters) => 
-      TestBed.runInInjectionContext(() => patientGuardGuard(...guardParameters));
+describe('patientGuard', () => {
+  const executeGuard: CanActivateFn = (...guardParameters) =>
+    TestBed.runInInjectionContext(() => patientGuard(...guardParameters));
 
   beforeEach(() => {
     TestBed.configureTestingModule({});

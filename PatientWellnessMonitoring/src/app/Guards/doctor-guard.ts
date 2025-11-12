@@ -1,9 +1,12 @@
-import { inject, Injectable } from '@angular/core';
-import { CanActivate, Router } from '@angular/router';
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
 import { jwtDecode } from 'jwt-decode';
 import { Authentication } from '../Services/authentication';
 
-const isTokenExpired = (token: string): boolean => {
+const isTokenExpired = (token: string | null): boolean => {
+  if (!token) {
+    return true;
+  }
   try {
     const decodedToken: { exp: number } = jwtDecode(token);
     const expirationTime = decodedToken.exp * 1000;
@@ -13,23 +16,19 @@ const isTokenExpired = (token: string): boolean => {
   }
 };
 
-@Injectable({ providedIn: 'root' })
-export class DoctorGuard implements CanActivate {
-  router = inject(Router);
-  authService = inject(Authentication);
+export const doctorGuard: CanActivateFn = (route, state) => {
+  const router = inject(Router);
+  const authService = inject(Authentication);
 
-  doctor = localStorage.getItem('currentDoctor');
-  patient = localStorage.getItem('currentPatient');
-  token = this.authService.getToken();
+  const token = authService.getToken();
+  const doctorToken = localStorage.getItem('currentDoctor');
 
-  canActivate(): boolean {
-    const doctorToken = localStorage.getItem('currentDoctor');
-
-    if (doctorToken && !isTokenExpired(this.token)) {
-      return true;
-    } else {
-      this.router.navigate(['/login']);
-      return false;
-    }
+  if (doctorToken && !isTokenExpired(token)) {
+    return true;
+  } else {
+    authService.setToken(' ');
+    localStorage.removeItem('currentDoctor');
+    localStorage.removeItem('currentPatient');
+    return router.createUrlTree(['/login']);
   }
-}
+};

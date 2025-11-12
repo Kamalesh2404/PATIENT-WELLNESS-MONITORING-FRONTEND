@@ -1,8 +1,7 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { jwtDecode } from 'jwt-decode'; 
+import { jwtDecode } from 'jwt-decode';
 import { Authentication } from '../Services/authentication';
-
 
 const isTokenExpired = (token: string | null): boolean => {
   if (!token) {
@@ -12,12 +11,10 @@ const isTokenExpired = (token: string | null): boolean => {
     const decodedToken: { exp: number } = jwtDecode(token);
     const expirationTime = decodedToken.exp * 1000;
     return expirationTime < Date.now();
-
   } catch (error) {
-    return true; 
+    return true;
   }
 };
-
 
 export const authGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
@@ -34,5 +31,8 @@ export const authGuard: CanActivateFn = (route, state) => {
   if (patient && !isTokenExpired(token)) {
     return router.createUrlTree(['/patient']);
   }
+  authService.setToken(' ');
+  localStorage.removeItem('currentDoctor');
+  localStorage.removeItem('currentPatient');
   return true;
 };

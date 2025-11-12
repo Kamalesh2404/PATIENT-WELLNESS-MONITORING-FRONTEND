@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './Guards/auth-guard';
-import { PatientGuard } from './Guards/patient-guard';
-import { DoctorGuard } from './Guards/doctor-guard';
+import { doctorGuard } from './Guards/doctor-guard';
+import { patientGuard } from './Guards/patient-guard';
 
 export const routes: Routes = [
   {
@@ -18,13 +18,13 @@ export const routes: Routes = [
 
   {
     path: 'doctor',
-    canActivate: [DoctorGuard],
+    canActivate: [doctorGuard],
     loadChildren: () => import('../app/Components/doctor/doctor.routes').then(m => m.DOCTOR_ROUTES),
   },
 
   {
     path: 'patient',
-    canActivate: [PatientGuard],
+    canActivate: [patientGuard],
     loadChildren: () => import('../app/Components/patient/patient.routes').then(m => m.PATIENT_ROUTES),
   },
 
